@@ -41,6 +41,7 @@ export default defineConfig({
         if (page.includes("/tags/") || page.endsWith("/tags") || page.endsWith("/tags/")) return false;
         if (page.includes("/search/") || page.endsWith("/search") || page.endsWith("/search/")) return false;
         if (page.includes("/advisor/") || page.endsWith("/advisor") || page.endsWith("/advisor/")) return false;
+        if (page.includes("/crypto-bot/") || page.endsWith("/crypto-bot") || page.endsWith("/crypto-bot/")) return false;
         if (config.features?.showArchives === false && page.endsWith("/archives/")) return false;
         return true;
       },

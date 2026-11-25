@@ -1,0 +1,725 @@
+---
+/**
+ * CryptoBotDashboard.astro
+ * Live Crypto Trading Portfolio & Execution History Dashboard (Private)
+ * Zero Emoji & Zero Strategy/Algorithm Leakage.
+ */
+---
+
+<div class="crypto-bot-dashboard my-4 flex flex-col gap-6 text-foreground">
+  <!-- 1. Top Status & Controls Banner -->
+  <section class="rounded-2xl border border-border bg-muted/20 p-4 sm:p-5 shadow-xs">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between border-b border-border/60 pb-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            id="cb-bot-badge"
+            class="rounded-md bg-accent/15 px-2.5 py-1 text-xs font-mono font-bold text-accent"
+          >
+            Bot 31 (AI Gen -)
+          </span>
+          <span
+            id="cb-live-status"
+            class="rounded-md bg-slate-700 px-2.5 py-1 text-xs font-bold text-white"
+          >
+            연결 중...
+          </span>
+          <span
+            id="cb-slot-badge"
+            class="rounded-md border border-border bg-background px-2.5 py-1 text-[11px] font-mono font-bold text-muted-foreground"
+          >
+            슬롯: - / - | -x
+          </span>
+        </div>
+        <div class="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-muted-foreground">
+          <span id="cb-updated-at">최종 갱신: -</span>
+          <span id="cb-last-scan">최근 스캔: -</span>
+          <span id="cb-next-close">다음 마감: -</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <span
+          id="cb-auto-timer"
+          class="rounded-lg border border-border/70 bg-background px-2.5 py-1.5 text-[11px] font-mono text-muted-foreground"
+        >
+          자동 새로고침: 30s
+        </span>
+        <button
+          id="cb-refresh-btn"
+          type="button"
+          class="rounded-xl bg-accent px-3.5 py-2 text-xs font-bold text-white hover:opacity-90 transition-opacity cursor-pointer"
+        >
+          수동 새로고침
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Account KPI Grid (Actual USD $) -->
+    <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div class="rounded-xl border border-border/60 bg-background p-3">
+        <div class="text-[11px] text-muted-foreground">현재 총 평가자산</div>
+        <div id="cb-equity" class="mt-1 text-lg font-extrabold font-mono">-</div>
+        <div id="cb-start-eq" class="mt-0.5 text-[11px] font-mono text-muted-foreground">
+          시작자산: -
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-border/60 bg-background p-3">
+        <div class="text-[11px] text-muted-foreground">지갑 잔고 (Wallet)</div>
+        <div id="cb-wallet" class="mt-1 text-lg font-extrabold font-mono">-</div>
+        <div id="cb-avail" class="mt-0.5 text-[11px] font-mono text-muted-foreground">
+          주문가능: -
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-border/60 bg-background p-3">
+        <div class="text-[11px] text-muted-foreground">Bot 31 누적 손익</div>
+        <div id="cb-cum-pnl" class="mt-1 text-lg font-extrabold font-mono">-</div>
+        <div id="cb-cum-roi" class="mt-0.5 text-[11px] font-mono text-muted-foreground">
+          수익률: -
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-border/60 bg-background p-3">
+        <div class="text-[11px] text-muted-foreground">오늘 손익 (Daily)</div>
+        <div id="cb-daily-pnl" class="mt-1 text-lg font-extrabold font-mono">-</div>
+        <div id="cb-daily-pct" class="mt-0.5 text-[11px] font-mono text-muted-foreground">
+          일일 변동: -
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-border/60 bg-background p-3">
+        <div class="text-[11px] text-muted-foreground">실현 누적 순손익</div>
+        <div id="cb-realized-pnl" class="mt-1 text-lg font-extrabold font-mono">-</div>
+        <div class="mt-0.5 text-[11px] font-mono text-muted-foreground">Bot 31 확정 손익</div>
+      </div>
+
+      <div class="rounded-xl border border-border/60 bg-background p-3">
+        <div class="text-[11px] text-muted-foreground">누적 수수료</div>
+        <div id="cb-total-fee" class="mt-1 text-lg font-extrabold font-mono">-</div>
+        <div class="mt-0.5 text-[11px] font-mono text-muted-foreground">Bot 31 왕복 수수료</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Bot 31 Standalone Performance & All-Bots Summary -->
+  <section class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <div class="rounded-2xl border border-border bg-muted/20 p-4 sm:p-5">
+      <div class="flex items-center justify-between border-b border-border/60 pb-3">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-accent font-bold">
+            CURRENT ACTIVE BOT
+          </span>
+          <h3 id="cb-b31-title" class="text-base font-bold mt-0.5">Bot 31 단독 성적</h3>
+        </div>
+        <span
+          id="cb-b31-pf"
+          class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-mono font-bold text-emerald-400"
+        >
+          PF -
+        </span>
+      </div>
+      <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="rounded-xl border border-border/60 bg-background p-3">
+          <div class="text-[11px] text-muted-foreground">전적</div>
+          <div id="cb-b31-record" class="mt-1 text-sm font-extrabold font-mono">-</div>
+        </div>
+        <div class="rounded-xl border border-border/60 bg-background p-3">
+          <div class="text-[11px] text-muted-foreground">승률</div>
+          <div id="cb-b31-wr" class="mt-1 text-sm font-extrabold font-mono text-emerald-400">-</div>
+        </div>
+        <div class="rounded-xl border border-border/60 bg-background p-3">
+          <div class="text-[11px] text-muted-foreground">실현 손익</div>
+          <div id="cb-b31-rpnl" class="mt-1 text-sm font-extrabold font-mono">-</div>
+        </div>
+        <div class="rounded-xl border border-border/60 bg-background p-3">
+          <div class="text-[11px] text-muted-foreground">누적 수익률</div>
+          <div id="cb-b31-roi" class="mt-1 text-sm font-extrabold font-mono">-</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-border bg-muted/20 p-4 sm:p-5">
+      <div class="flex items-center justify-between border-b border-border/60 pb-3">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-bold">
+            ALL LIVE HISTORY
+          </span>
+          <h3 class="text-base font-bold mt-0.5">실전 봇 통합 기록 요약</h3>
+        </div>
+        <span id="cb-all-total-badge" class="text-xs font-mono text-muted-foreground">
+          총 -건
+        </span>
+      </div>
+      <div id="cb-bot-breakdown" class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <div class="rounded-xl border border-border/60 bg-background p-3 text-xs text-muted-foreground">
+          불러오는 중...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Live Open Positions -->
+  <section class="rounded-2xl border border-border bg-muted/20 p-4 sm:p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-3">
+      <div>
+        <h3 class="text-base font-bold">현재 보유 중인 실시간 포지션</h3>
+        <p class="text-xs text-muted-foreground mt-0.5">
+          실시간 진입가, 현재가, 포지션 규모($) 및 미실현 손익 현황
+        </p>
+      </div>
+      <span id="cb-open-summary" class="text-xs font-mono font-bold text-muted-foreground">
+        보유 0건 | 미실현 합계 $0.00
+      </span>
+    </div>
+
+    <div id="cb-open-positions-wrap" class="mt-4">
+      <div class="rounded-xl border border-border/60 bg-background p-4 text-center text-xs text-muted-foreground">
+        보유 포지션 조회 중...
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Cumulative PnL Curve -->
+  <section class="rounded-2xl border border-border bg-muted/20 p-4 sm:p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-3">
+      <div>
+        <h3 class="text-base font-bold">누적 실현 손익 곡선 (Cumulative PnL)</h3>
+        <p id="cb-chart-subtitle" class="text-xs text-muted-foreground mt-0.5">
+          선택된 필터 기준 청산 거래 누적 손익 ($)
+        </p>
+      </div>
+      <div id="cb-chart-stat" class="text-xs font-mono font-bold text-muted-foreground">-</div>
+    </div>
+
+    <div class="mt-4 relative rounded-xl border border-border/60 bg-background p-3 sm:p-4">
+      <div id="cb-chart-container" class="w-full overflow-hidden">
+        <div class="py-12 text-center text-xs text-muted-foreground">차트 데이터 로딩 중...</div>
+      </div>
+      <div
+        id="cb-chart-tooltip"
+        class="pointer-events-none hidden rounded-lg border border-border bg-background/95 px-2.5 py-1.5 text-[11px] font-mono shadow-md mt-2"
+      ></div>
+    </div>
+  </section>
+
+  <!-- 6. Full Closed Trades History -->
+  <section class="rounded-2xl border border-border bg-muted/20 p-4 sm:p-5">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border/60 pb-3">
+      <div>
+        <h3 class="text-base font-bold">전체 실전 매매 청산 기록</h3>
+        <p class="text-xs text-muted-foreground mt-0.5">
+          최신 청산 순(#1이 가장 최근 매매)으로 모든 실전 봇의 거래 내역을 표시합니다.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="봇 필터">
+        <button
+          type="button"
+          data-filter="all"
+          class="cb-filter-tab rounded-lg border border-accent bg-accent px-3 py-1.5 text-xs font-bold text-white cursor-pointer transition-colors"
+        >
+          전체 매매 보기
+        </button>
+        <button
+          type="button"
+          data-filter="bot31"
+          class="cb-filter-tab rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+        >
+          Bot 31 (현재 가동)
+        </button>
+        <button
+          type="button"
+          data-filter="legacy"
+          class="cb-filter-tab rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+        >
+          이전 봇 (Bot 29 · Bot 9)
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-4 overflow-x-auto rounded-xl border border-border/60 bg-background">
+      <table class="w-full min-w-[780px] text-left border-collapse text-xs">
+        <thead>
+          <tr class="border-b border-border/70 bg-muted/40 text-muted-foreground font-mono">
+            <th class="px-3 py-2.5">#</th>
+            <th class="px-3 py-2.5">매매 봇</th>
+            <th class="px-3 py-2.5">종목</th>
+            <th class="px-3 py-2.5">방향</th>
+            <th class="px-3 py-2.5 text-right">규모 ($)</th>
+            <th class="px-3 py-2.5 text-right">진입가</th>
+            <th class="px-3 py-2.5 text-right">청산가</th>
+            <th class="px-3 py-2.5 text-right">순손익 ($)</th>
+            <th class="px-3 py-2.5 text-right">수익률</th>
+            <th class="px-3 py-2.5">청산 구분</th>
+            <th class="px-3 py-2.5">청산 시각 (KST)</th>
+          </tr>
+        </thead>
+        <tbody id="cb-trades-tbody" class="divide-y divide-border/50 font-mono">
+          <tr>
+            <td colspan="11" class="px-4 py-8 text-center text-muted-foreground">
+              매매 기록을 불러오는 중입니다...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script is:inline>
+  (function () {
+    const DATA_URL =
+      "https://pub-88fccd299b1d47fe97d43f35f238d0ce.r2.dev/data/tcl_live_portfolio_v1.json";
+
+    let portfolioData = null;
+    let currentFilter = "all";
+    let countdown = 30;
+    let timerId = null;
+
+    function fmtUsd(val, signed) {
+      const n = Number(val || 0);
+      const abs = Math.abs(n).toFixed(2);
+      if (signed) {
+        if (n > 0) return `+$${abs}`;
+        if (n < 0) return `-$${abs}`;
+        return `$0.00`;
+      }
+      return `$${abs}`;
+    }
+
+    function fmtUsd4(val, signed) {
+      const n = Number(val || 0);
+      const abs = Math.abs(n).toFixed(4);
+      if (signed) {
+        if (n > 0) return `+$${abs}`;
+        if (n < 0) return `-$${abs}`;
+        return `$0.0000`;
+      }
+      return `$${abs}`;
+    }
+
+    function fmtPct(val, signed) {
+      const n = Number(val || 0);
+      const abs = Math.abs(n).toFixed(2);
+      if (signed) {
+        if (n > 0) return `+${abs}%`;
+        if (n < 0) return `-${abs}%`;
+        return `0.00%`;
+      }
+      return `${n.toFixed(2)}%`;
+    }
+
+    function fmtPrice(val) {
+      const n = Number(val || 0);
+      if (n === 0) return "-";
+      if (n >= 100) return n.toFixed(2);
+      if (n >= 1) return n.toFixed(4);
+      return n.toFixed(6);
+    }
+
+    function pnlColorClass(val) {
+      const n = Number(val || 0);
+      if (n > 0) return "text-emerald-400";
+      if (n < 0) return "text-rose-400";
+      return "text-muted-foreground";
+    }
+
+    function botBadgeHtml(botId, botLabel) {
+      if (botId === "bot31") {
+        return `<span class="inline-flex items-center rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[11px] font-bold text-emerald-400">[${botLabel}]</span>`;
+      }
+      if (botId === "bot29") {
+        return `<span class="inline-flex items-center rounded-md bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[11px] font-bold text-amber-400">[${botLabel}]</span>`;
+      }
+      return `<span class="inline-flex items-center rounded-md bg-slate-500/15 border border-slate-500/30 px-2 py-0.5 text-[11px] font-bold text-slate-300">[${botLabel}]</span>`;
+    }
+
+    function dirBadgeHtml(dir) {
+      if (dir === "LONG") {
+        return `<span class="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-bold bg-emerald-500/15 text-emerald-400">LONG</span>`;
+      }
+      return `<span class="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-bold bg-rose-500/15 text-rose-400">SHORT</span>`;
+    }
+
+    function filterTrades(trades, filterKey) {
+      if (!Array.isArray(trades)) return [];
+      if (filterKey === "bot31") return trades.filter(t => t.bot_id === "bot31");
+      if (filterKey === "legacy") return trades.filter(t => t.bot_id === "bot29" || t.bot_id === "bot9");
+      return trades;
+    }
+
+    function renderAccountAndSummary(data) {
+      const acc = data.account || {};
+      const b31 = data.bot31_stats || {};
+      const all = data.all_bots_summary || {};
+      const byBot = all.by_bot || {};
+
+      document.getElementById("cb-bot-badge").textContent = acc.bot_display || "Bot 31";
+      const statusEl = document.getElementById("cb-live-status");
+      if (acc.circuit_breaker_tripped || acc.hard_floor_tripped) {
+        statusEl.textContent = "리스크 보호 정지";
+        statusEl.className = "rounded-md bg-rose-600 px-2.5 py-1 text-xs font-bold text-white";
+      } else if (acc.manual_entry_paused) {
+        statusEl.textContent = "신규 진입 일시정지";
+        statusEl.className = "rounded-md bg-amber-600 px-2.5 py-1 text-xs font-bold text-white";
+      } else if (acc.can_live_order) {
+        statusEl.textContent = "실전 가동 중 (LIVE)";
+        statusEl.className = "rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white";
+      } else {
+        statusEl.textContent = "대기 중";
+        statusEl.className = "rounded-md bg-slate-700 px-2.5 py-1 text-xs font-bold text-white";
+      }
+
+      document.getElementById("cb-slot-badge").textContent =
+        `슬롯: ${acc.open_count ?? 0} / ${acc.max_slots ?? 4} | ${acc.leverage ?? 2}x`;
+      document.getElementById("cb-updated-at").textContent = `최종 갱신: ${acc.updated_at_kst || "-"}`;
+      document.getElementById("cb-last-scan").textContent = `최근 스캔: ${acc.last_scan_kst || "-"}`;
+      document.getElementById("cb-next-close").textContent = `다음 15m 마감: ${acc.next_15m_close_kst || "-"}`;
+
+      // KPIs
+      document.getElementById("cb-equity").textContent = fmtUsd(acc.equity);
+      document.getElementById("cb-start-eq").textContent = `시작자산: ${fmtUsd(acc.starting_equity)}`;
+      document.getElementById("cb-wallet").textContent = fmtUsd(acc.wallet_balance);
+      document.getElementById("cb-avail").textContent = `주문가능: ${fmtUsd(acc.available_balance)}`;
+
+      const cumEl = document.getElementById("cb-cum-pnl");
+      cumEl.textContent = fmtUsd(acc.cum_pnl_usdt, true);
+      cumEl.className = `mt-1 text-lg font-extrabold font-mono ${pnlColorClass(acc.cum_pnl_usdt)}`;
+      document.getElementById("cb-cum-roi").textContent = `수익률: ${fmtPct(acc.cum_roi_pct, true)}`;
+
+      const dailyEl = document.getElementById("cb-daily-pnl");
+      dailyEl.textContent = fmtUsd(acc.daily_pnl_usdt, true);
+      dailyEl.className = `mt-1 text-lg font-extrabold font-mono ${pnlColorClass(acc.daily_pnl_usdt)}`;
+      document.getElementById("cb-daily-pct").textContent = `일일 변동: ${fmtPct(acc.daily_dd_pct, true)}`;
+
+      const rpnlEl = document.getElementById("cb-realized-pnl");
+      rpnlEl.textContent = fmtUsd(acc.realized_pnl_usdt, true);
+      rpnlEl.className = `mt-1 text-lg font-extrabold font-mono ${pnlColorClass(acc.realized_pnl_usdt)}`;
+      document.getElementById("cb-total-fee").textContent = fmtUsd(acc.total_fee_usdt);
+
+      // Bot 31 standalone card
+      document.getElementById("cb-b31-title").textContent = `${acc.bot_display || "Bot 31"} 단독 성적`;
+      document.getElementById("cb-b31-pf").textContent = `PF ${Number(b31.profit_factor || 0).toFixed(2)}`;
+      document.getElementById("cb-b31-record").textContent =
+        `${b31.total_trades ?? 0}전 ${b31.wins ?? 0}승 ${b31.losses ?? 0}패`;
+      document.getElementById("cb-b31-wr").textContent = `${Number(b31.win_rate_pct || 0).toFixed(1)}%`;
+
+      const b31Rpnl = document.getElementById("cb-b31-rpnl");
+      b31Rpnl.textContent = fmtUsd(b31.realized_pnl_usdt, true);
+      b31Rpnl.className = `mt-1 text-sm font-extrabold font-mono ${pnlColorClass(b31.realized_pnl_usdt)}`;
+
+      const b31Roi = document.getElementById("cb-b31-roi");
+      b31Roi.textContent = fmtPct(b31.cum_roi_pct, true);
+      b31Roi.className = `mt-1 text-sm font-extrabold font-mono ${pnlColorClass(b31.cum_roi_pct)}`;
+
+      // All bots breakdown
+      document.getElementById("cb-all-total-badge").textContent =
+        `총 ${all.total_trades ?? 0}건 (승률 ${Number(all.win_rate_pct || 0).toFixed(1)}%)`;
+
+      const botOrder = [
+        { id: "bot31", label: "Bot 31" },
+        { id: "bot29", label: "Bot 29" },
+        { id: "bot9", label: "Bot 9" },
+      ];
+      document.getElementById("cb-bot-breakdown").innerHTML = botOrder
+        .map(b => {
+          const st = byBot[b.id] || { trades: 0, wins: 0, losses: 0, win_rate_pct: 0, realized_pnl_usdt: 0 };
+          return `
+            <div class="rounded-xl border border-border/60 bg-background p-3">
+              <div class="flex items-center justify-between">
+                ${botBadgeHtml(b.id, b.label)}
+                <span class="text-[11px] font-mono text-muted-foreground">${st.trades}건 (${st.wins}W/${st.losses}L)</span>
+              </div>
+              <div class="mt-2 flex items-baseline justify-between font-mono">
+                <span class="text-sm font-extrabold ${pnlColorClass(st.realized_pnl_usdt)}">${fmtUsd(st.realized_pnl_usdt, true)}</span>
+                <span class="text-[11px] text-muted-foreground">WR ${Number(st.win_rate_pct || 0).toFixed(1)}%</span>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      // Update filter tab counts
+      const allTrades = data.trades || [];
+      const b31Count = allTrades.filter(t => t.bot_id === "bot31").length;
+      const legCount = allTrades.filter(t => t.bot_id === "bot29" || t.bot_id === "bot9").length;
+      document.querySelector('[data-filter="all"]').textContent = `전체 매매 보기 (${allTrades.length})`;
+      document.querySelector('[data-filter="bot31"]').textContent = `Bot 31 (현재 가동) (${b31Count})`;
+      document.querySelector('[data-filter="legacy"]').textContent = `이전 봇 (Bot 29 · Bot 9) (${legCount})`;
+    }
+
+    function renderOpenPositions(data) {
+      const list = data.open_positions || [];
+      const wrap = document.getElementById("cb-open-positions-wrap");
+      const sumEl = document.getElementById("cb-open-summary");
+      const totalUpnl = list.reduce((acc, p) => acc + Number(p.unrealized_pnl || 0), 0);
+      sumEl.innerHTML = `보유 ${list.length}건 | 미실현 합계 <span class="${pnlColorClass(totalUpnl)}">${fmtUsd(totalUpnl, true)}</span>`;
+
+      if (list.length === 0) {
+        wrap.innerHTML = `
+          <div class="rounded-xl border border-border/60 bg-background p-6 text-center text-xs text-muted-foreground">
+            현재 보유 중인 미결 포지션이 없습니다. (전액 USDT 대기 중)
+          </div>
+        `;
+        return;
+      }
+
+      wrap.innerHTML = `
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+          ${list
+            .map(p => {
+              const badges = [];
+              if (p.partial_tp_done) {
+                const ptUsd = p.partial_tp_pnl_usdt != null ? ` (${fmtUsd(p.partial_tp_pnl_usdt, true)})` : "";
+                badges.push(
+                  `<span class="rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-bold text-emerald-400">50% 분할익절 완료${ptUsd}</span>`
+                );
+              }
+              if (p.trail_armed) {
+                badges.push(
+                  `<span class="rounded bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-[10px] font-bold text-sky-400">트레일링 가동</span>`
+                );
+              } else if (p.be_armed) {
+                badges.push(
+                  `<span class="rounded bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[10px] font-bold text-amber-400">본절 잠금</span>`
+                );
+              }
+              return `
+                <div class="rounded-xl border border-border/70 bg-background p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      ${botBadgeHtml(p.bot_id || "bot31", p.bot_label || "Bot 31")}
+                      <span class="font-mono text-sm font-extrabold">${p.symbol}</span>
+                      ${dirBadgeHtml(p.direction)}
+                    </div>
+                    <div class="text-right font-mono">
+                      <span class="text-sm font-extrabold ${pnlColorClass(p.unrealized_pnl)}">${fmtUsd(p.unrealized_pnl, true)}</span>
+                      <span class="ml-1 text-xs ${pnlColorClass(p.unrealized_pnl_pct)}">(${fmtPct(p.unrealized_pnl_pct, true)})</span>
+                    </div>
+                  </div>
+                  <div class="mt-3 grid grid-cols-3 gap-2 text-[11px] font-mono">
+                    <div>
+                      <div class="text-muted-foreground">포지션 금액</div>
+                      <div class="font-bold mt-0.5">${fmtUsd(p.notional_usdt)}</div>
+                    </div>
+                    <div>
+                      <div class="text-muted-foreground">진입가</div>
+                      <div class="font-bold mt-0.5">${fmtPrice(p.entry_price)}</div>
+                    </div>
+                    <div>
+                      <div class="text-muted-foreground">현재가</div>
+                      <div class="font-bold mt-0.5">${fmtPrice(p.mark_price)}</div>
+                    </div>
+                  </div>
+                  ${
+                    badges.length > 0
+                      ? `<div class="mt-3 flex flex-wrap gap-1.5">${badges.join("")}</div>`
+                      : ""
+                  }
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+
+    function renderEquityChart(data) {
+      const filteredDesc = filterTrades(data.trades || [], currentFilter);
+      const asc = [...filteredDesc].reverse();
+      const container = document.getElementById("cb-chart-container");
+      const statEl = document.getElementById("cb-chart-stat");
+      const tooltipEl = document.getElementById("cb-chart-tooltip");
+      tooltipEl.classList.add("hidden");
+
+      if (asc.length === 0) {
+        container.innerHTML = `<div class="py-10 text-center text-xs text-muted-foreground">표시할 청산 데이터가 없습니다.</div>`;
+        statEl.textContent = "-";
+        return;
+      }
+
+      let cum = 0;
+      const pts = [{ idx: 0, label: "시작", bot: "-", sym: "-", pnl: 0, cum: 0, t: "-" }];
+      asc.forEach((tr, i) => {
+        cum = Number((cum + Number(tr.net_pnl_usdt || 0)).toFixed(4));
+        pts.push({
+          idx: i + 1,
+          label: `#${tr.seq}`,
+          bot: tr.bot_label,
+          sym: tr.symbol,
+          pnl: Number(tr.net_pnl_usdt || 0),
+          cum,
+          t: tr.closed_at_kst,
+        });
+      });
+
+      const finalCum = pts[pts.length - 1].cum;
+      statEl.innerHTML = `거래 ${asc.length}건 누적: <span class="${pnlColorClass(finalCum)}">${fmtUsd(finalCum, true)}</span>`;
+
+      const W = 800;
+      const H = 240;
+      const padL = 54;
+      const padR = 18;
+      const padT = 18;
+      const padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const vals = pts.map(p => p.cum);
+      let minV = Math.min(0, ...vals);
+      let maxV = Math.max(0, ...vals);
+      if (maxV - minV < 0.5) {
+        maxV += 0.5;
+        minV -= 0.5;
+      }
+      const rangeV = maxV - minV;
+
+      const xOf = i => padL + (pts.length > 1 ? (i / (pts.length - 1)) * plotW : plotW / 2);
+      const yOf = v => padT + ((maxV - v) / rangeV) * plotH;
+      const zeroY = yOf(0);
+
+      const polyPts = pts.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.cum).toFixed(1)}`).join(" ");
+      const areaPts = `${xOf(0).toFixed(1)},${zeroY.toFixed(1)} ${polyPts} ${xOf(pts.length - 1).toFixed(1)},${zeroY.toFixed(1)}`;
+      const lineColor = finalCum >= 0 ? "#10b981" : "#f43f5e";
+      const fillColor = finalCum >= 0 ? "rgba(16,185,129,0.16)" : "rgba(244,63,94,0.16)";
+
+      const yTicks = [maxV, (maxV + minV) / 2, minV];
+      const gridHtml = yTicks
+        .map(v => {
+          const y = yOf(v).toFixed(1);
+          return `
+            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3" />
+            <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" font-size="10" fill="currentColor" fill-opacity="0.6" font-family="monospace">${fmtUsd(v, true)}</text>
+          `;
+        })
+        .join("");
+
+      const circlesHtml = pts
+        .slice(1)
+        .map((p, idx) => {
+          const i = idx + 1;
+          const cx = xOf(i).toFixed(1);
+          const cy = yOf(p.cum).toFixed(1);
+          const cColor = p.pnl >= 0 ? "#10b981" : "#f43f5e";
+          return `<circle cx="${cx}" cy="${cy}" r="3.5" fill="${cColor}" stroke="#0f172a" stroke-width="1" class="cb-chart-pt cursor-pointer" data-pt-idx="${i}" />`;
+        })
+        .join("");
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto select-none">
+          ${gridHtml}
+          <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" />
+          <polygon points="${areaPts}" fill="${fillColor}" />
+          <polyline fill="none" stroke="${lineColor}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="${polyPts}" />
+          ${circlesHtml}
+        </svg>
+      `;
+
+      container.querySelectorAll(".cb-chart-pt").forEach(el => {
+        el.addEventListener("mouseenter", () => {
+          const pt = pts[Number(el.getAttribute("data-pt-idx"))];
+          if (!pt) return;
+          tooltipEl.innerHTML =
+            `<strong>${pt.label}</strong> [${pt.bot}] ${pt.sym} | ` +
+            `건별: <span class="${pnlColorClass(pt.pnl)}">${fmtUsd(pt.pnl, true)}</span> | ` +
+            `누적: <span class="${pnlColorClass(pt.cum)}">${fmtUsd(pt.cum, true)}</span> ` +
+            `<span class="text-muted-foreground">(${pt.t})</span>`;
+          tooltipEl.classList.remove("hidden");
+        });
+      });
+    }
+
+    function renderTradesTable(data) {
+      const rows = filterTrades(data.trades || [], currentFilter);
+      const tbody = document.getElementById("cb-trades-tbody");
+      if (rows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="11" class="px-4 py-8 text-center text-muted-foreground">
+              해당 필터에 일치하는 청산 내역이 없습니다.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = rows
+        .map(t => {
+          const pnlUsd = Number(t.net_pnl_usdt || 0);
+          const pnlPct = Number(t.net_pnl_pct || 0);
+          return `
+            <tr class="hover:bg-muted/30 transition-colors">
+              <td class="px-3 py-2.5 text-muted-foreground">#${t.seq}</td>
+              <td class="px-3 py-2.5 whitespace-nowrap">${botBadgeHtml(t.bot_id, t.bot_label)}</td>
+              <td class="px-3 py-2.5 font-bold whitespace-nowrap">${t.symbol}</td>
+              <td class="px-3 py-2.5 whitespace-nowrap">${dirBadgeHtml(t.direction)}</td>
+              <td class="px-3 py-2.5 text-right whitespace-nowrap">${fmtUsd(t.notional_usdt)}</td>
+              <td class="px-3 py-2.5 text-right whitespace-nowrap text-muted-foreground">${fmtPrice(t.entry_price)}</td>
+              <td class="px-3 py-2.5 text-right whitespace-nowrap text-muted-foreground">${fmtPrice(t.exit_price)}</td>
+              <td class="px-3 py-2.5 text-right font-bold whitespace-nowrap ${pnlColorClass(pnlUsd)}">${fmtUsd4(pnlUsd, true)}</td>
+              <td class="px-3 py-2.5 text-right font-bold whitespace-nowrap ${pnlColorClass(pnlPct)}">${fmtPct(pnlPct, true)}</td>
+              <td class="px-3 py-2.5 whitespace-nowrap">${t.exit_label || "-"}</td>
+              <td class="px-3 py-2.5 whitespace-nowrap text-muted-foreground">${t.closed_at_kst || "-"}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAll() {
+      if (!portfolioData) return;
+      renderAccountAndSummary(portfolioData);
+      renderOpenPositions(portfolioData);
+      renderEquityChart(portfolioData);
+      renderTradesTable(portfolioData);
+    }
+
+    async function fetchPortfolio() {
+      try {
+        const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        portfolioData = await res.json();
+        renderAll();
+        countdown = 30;
+      } catch (err) {
+        console.error("Failed to fetch live portfolio:", err);
+        const st = document.getElementById("cb-live-status");
+        if (st) {
+          st.textContent = "데이터 조회 오류";
+          st.className = "rounded-md bg-rose-600 px-2.5 py-1 text-xs font-bold text-white";
+        }
+      }
+    }
+
+    document.querySelectorAll(".cb-filter-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.getAttribute("data-filter") || "all";
+        document.querySelectorAll(".cb-filter-tab").forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? "cb-filter-tab rounded-lg border border-accent bg-accent px-3 py-1.5 text-xs font-bold text-white cursor-pointer transition-colors"
+            : "cb-filter-tab rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground cursor-pointer transition-colors";
+        });
+        renderAll();
+      });
+    });
+
+    document.getElementById("cb-refresh-btn")?.addEventListener("click", () => {
+      fetchPortfolio();
+    });
+
+    fetchPortfolio();
+    if (timerId) clearInterval(timerId);
+    timerId = setInterval(() => {
+      countdown -= 1;
+      if (countdown <= 0) {
+        fetchPortfolio();
+      } else {
+        const el = document.getElementById("cb-auto-timer");
+        if (el) el.textContent = `자동 새로고침: ${countdown}s`;
+      }
+    }, 1000);
+  })();
+</script>

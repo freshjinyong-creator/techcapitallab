@@ -1,0 +1,27 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import CryptoBotDashboard from "@/components/CryptoBotDashboard.astro";
+import config from "@/config";
+
+const pageTitle = "실전 크립토 트레이딩 포트폴리오 라이브 현황";
+const pageDesc =
+  "실전 운용 계좌 자산, 실시간 보유 포지션, 누적 수익 곡선 및 전체 청산 내역 대시보드";
+---
+
+<Layout
+  title={`${pageTitle} | ${config.site.title}`}
+  description={pageDesc}
+  robots="noindex, nofollow"
+  disableAds={true}
+>
+  <Header />
+
+  <Main pageTitle={pageTitle} pageDesc={pageDesc}>
+    <CryptoBotDashboard />
+  </Main>
+
+  <Footer />
+</Layout>
