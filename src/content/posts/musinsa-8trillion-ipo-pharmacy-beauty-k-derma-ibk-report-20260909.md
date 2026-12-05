@@ -3,7 +3,7 @@ title: "무신사 8조 IPO와 올리브영의 독점 균열: 400평 홍대 파�
 pubDatetime: 2026-09-08T23:55:00Z
 modDatetime: 2026-09-08T23:55:00Z
 featured: false
-draft: false
+draft: true
 tags:
   - 무신사
   - 무신사IPO

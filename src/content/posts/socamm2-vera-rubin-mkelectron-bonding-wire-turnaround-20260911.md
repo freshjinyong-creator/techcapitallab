@@ -3,7 +3,7 @@ title: "HBM 다음은 SoCAMM2일까? 엔비디아 베라 루빈 채택과 본딩
 pubDatetime: 2026-09-10T23:30:00Z
 modDatetime: 2026-09-10T23:30:00Z
 featured: true
-draft: false
+draft: true
 tags:
   - 엠케이전자
   - SoCAMM2

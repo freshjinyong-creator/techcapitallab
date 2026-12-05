@@ -3,7 +3,7 @@ title: "서진시스템 목표가 70000원, AI 전력망 ESS와 수소연료전�
 pubDatetime: 2026-09-28T02:00:00Z
 modDatetime: 2026-09-28T02:00:00Z
 featured: false
-draft: false
+draft: true
 tags: ["서진시스템", "178320", "ESS", "AI데이터센터", "SK증권", "블룸에너지", "반도체장비"]
 category: "3. 증권사 리포트 읽기"
 description: "SK증권 서진시스템(178320) 목표주가 70,000원 상향 리포트 심층 분석. 베트남 법인 불확실성 해소와 AI 데이터센터 ESS, 수소연료전지 메탈 플랫폼 턴어라운드 실체를 짚어봅니다."

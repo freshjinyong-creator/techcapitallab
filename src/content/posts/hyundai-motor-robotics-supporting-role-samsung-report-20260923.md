@@ -8,6 +8,7 @@ tags: ["현대차", "005380", "보스턴다이내믹스", "로봇", "삼성증�
 category: "3. 증권사 리포트 읽기"
 description: "삼성증권 보고서를 통해 테슬라 옵티머스와의 정면 승부를 피하고 로봇 사업의 조연과 계열사 분담을 선택한 현대차의 냉혹한 자금 조달 현실과 밸류에이션을 분석합니다."
 ogImage: "../../assets/images/hyundai-motor-robotics-supporting-role-samsung-report-20260923-og.png"
+author: "FreshJinyong"
 ---
 
 > <strong>30초 핵심 요약</strong><br>
@@ -119,7 +120,6 @@ AI 인프라 확산과 하드웨어 밸류체인의 구조적 변화에 대한 �
 <br>
 
 <strong>[추천 연관 글]</strong><br>
-- [삼성전기 주가 전망: CPU 아래 깔리는 ABF와 옆에 붙는 MLCC의 폭발적 슈퍼사이클 분석](/posts/samsung-electro-mechanics-abf-substrate-mlcc-ai-agent-meritz-report-20260923/)<br>
 - [AI 에이전트의 뇌가 될 CPU, 새로운 인프라 주도주로 우뚝 설 것인가](/posts/will-cpu-become-market-leader-ai-agent-meta-muse/)
 
 <br>

@@ -8,6 +8,7 @@ category: "2. 뉴스 속 경제"
 featured: false
 draft: false
 tags: [삼성전자, SK하이닉스, 엔비디아, 반도체, 디커플링, 잭슨홀, 반도체관세, 코스피]
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>
@@ -110,7 +111,6 @@ tags: [삼성전자, SK하이닉스, 엔비디아, 반도체, 디커플링, 잭�
 
 AI 생태계가 성숙해짐에 따라 엔비디아와 국내 메모리 반도체 기업 간의 주가 연동 방식도 한층 복잡해지고 있습니다. 단기적 추격 매도보다는 메모리 가격 수치와 정책 변수를 면밀히 점검하며 호흡을 조절할 시점입니다.
 
-- 연관 읽을거리: [미국 반도체 관세와 한은 금리 인상의 교차점](/posts/us-semiconductor-reshoring-tariff-and-bok-rate-hike/), [엔비디아 AI 서버 가격 인상과 실적 전망](/posts/nvidia-ai-server-15pct-price-hike-earnings-preview/), [미국 국채금리 발작과 국내 반도체 300조 주주환원](/posts/us-bond-yield-k-semiconductor-300trillion/)
 
 ---
 

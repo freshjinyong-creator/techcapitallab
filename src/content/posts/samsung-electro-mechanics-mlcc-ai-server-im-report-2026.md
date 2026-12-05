@@ -3,7 +3,7 @@ title: "삼성전기 목표가 210만원 상향: MLCC 품절 대란과 FC-BGA 20
 pubDatetime: 2026-09-18T00:30:00Z
 modDatetime: 2026-09-18T00:30:00Z
 featured: false
-draft: false
+draft: true
 tags: [삼성전기, MLCC, FCBGA, AI서버, 증권사리포트, iM증권]
 category: "3. 증권사 리포트 읽기"
 description: "iM증권이 삼성전기 목표주가를 210만 원으로 상향했습니다. 미국 AI 서버향 MLCC 폭발적 수요와 FC-BGA 기판 2029년 물량 예약 완료에 따른 이익 컨센서스 상향 재가속화 메커니즘을 심층 분석합니다."

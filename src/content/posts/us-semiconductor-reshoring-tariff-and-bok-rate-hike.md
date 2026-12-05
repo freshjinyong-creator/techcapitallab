@@ -5,7 +5,7 @@ pubDatetime: 2026-08-28T01:15:00Z
 ogImage: "../../assets/images/us-semiconductor-reshoring-tariff-and-bok-rate-hike.jpg"
 category: "2. 뉴스 속 경제"
 featured: true
-draft: false
+draft: true
 tags: [반도체, 미국관세, 한국은행, 기준금리, SK하이닉스, 삼성전자, 거시경제, 리쇼어링]
 ---
 

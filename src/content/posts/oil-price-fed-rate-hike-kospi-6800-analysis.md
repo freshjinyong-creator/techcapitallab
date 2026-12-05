@@ -3,7 +3,7 @@ title: "유가 급등과 원화 강세의 충돌, 코스피 6800선 지켜낼까
 pubDatetime: 2026-09-01T00:20:00Z
 modDatetime: 2026-09-01T00:20:00Z
 featured: true
-draft: false
+draft: true
 tags:
   - 코스피
   - 국제유가

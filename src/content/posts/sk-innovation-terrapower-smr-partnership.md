@@ -3,7 +3,7 @@ title: "차세대 SMR 시장 여는 SK이노베이션, 테라파워와 나트륨
 pubDatetime: 2026-08-15T13:30:00Z
 modDatetime: 2026-08-15T13:30:00Z
 featured: false
-draft: false
+draft: true
 tags:
   - SMR
   - 테라파워

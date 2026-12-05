@@ -3,7 +3,7 @@ title: "전장 부품사가 AI 서버 MLCC로 체질을 바꾼다면? 아모텍 
 pubDatetime: 2026-09-10T23:55:00Z
 modDatetime: 2026-09-10T23:55:00Z
 featured: true
-draft: false
+draft: true
 tags:
   - 아모텍
   - MLCC

@@ -8,6 +8,7 @@ tags: [미국금리, 환율, 엔캐리트레이드, 중국공급망, 코스피, 
 category: "1. 경제 기초 지식"
 ogImage: "../../assets/images/us-rate-kospi.svg"
 description: "미국 기준금리 인상, 일본 엔캐리 트레이드 청산, 중국 공급망 변화가 한국 주식시장에 미치는 구조적 메커니즘을 분석하고, 글로벌 매크로 충격을 기회로 바꾸는 가치투자 대응법을 정리합니다."
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

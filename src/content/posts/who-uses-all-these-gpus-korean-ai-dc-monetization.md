@@ -8,6 +8,7 @@ tags: [AI데이터센터, GPU, 반도체, 네이버, 삼성SDS, 증권사리포�
 category: "3. 증권사 리포트 읽기"
 description: "국내 AI 데이터센터 투자 열풍 속에 불거진 GPU 수요 회의론을 파헤칩니다. 정부·공공, 대기업 캡티브, 상업용 GPUaaS, 해외 유입 수요 등 4단계 레이어 분석과 4대 비즈니스 모델별 수익화 전략을 심층 정리했습니다."
 ogImage: "../../assets/images/korea-ai-datacenter-gpu-demand-monetization.png"
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>
@@ -143,6 +144,3 @@ NVIDIA GPU의 기술 수명이 2-3년 주기로 빨라짐에 따라, GPU를 직�
 ---
 
 ### 💡 연관 경제 & 반도체 심층 칼럼 보기
-* [SK하이닉스 40조원 자사주 매입 소각의 진짜 의미는? 3.6% 소각 효과와 245조 주주환원 분석](/posts/sk-hynix-40trillion-buyback-analysis/)
-* [미 국채금리 발작과 코스피 약세, K-반도체 300조 주주환원 기대감의 실체는?](/posts/us-bond-yield-k-semiconductor-300trillion/)
-* [트럼프 반도체 관세 카드 재부상, 삼성전자·SK하이닉스에 미칠 영향은?](/posts/us-semiconductor-tariff-trump-impact/)

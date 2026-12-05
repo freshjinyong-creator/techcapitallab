@@ -12,7 +12,7 @@ tags:
   - "로봇관련주"
   - "피지컬AI"
   - "로봇공급망"
-draft: false
+draft: true
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

@@ -4,7 +4,7 @@ description: "하나증권 10월 통신 3사(SK텔레콤, KT, LG유플러스) �
 pubDatetime: 2026-09-30T04:00:00Z
 modDatetime: 2026-09-30T04:00:00Z
 featured: true
-draft: false
+draft: true
 tags: ["SK텔레콤", "017670", "KT", "030200", "LG유플러스", "032640", "하나증권", "통신주", "10월전략", "AIDC"]
 category: "3. 증권사 리포트 읽기"
 ogImage: "../../assets/images/hana-securities-telecom-trio-october-strategy-2026-og.png"

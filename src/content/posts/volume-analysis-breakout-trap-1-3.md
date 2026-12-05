@@ -14,6 +14,7 @@ tags:
 category: "4. 실전 차트 분석"
 ogImage: "../../assets/images/volume-analysis-breakout-trap-1-3.png"
 description: "가격은 속여도 거래량은 속이지 못합니다. 거래량 동반 양봉/음봉의 물리적 원리와 거래절벽, 거래량 터진 위꼬리의 매집 vs 설거지 구별법, 거래량 기반 기준봉 눌림목 매매 시스템을 완벽 해부합니다."
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

@@ -4,7 +4,7 @@ pubDatetime: 2026-09-10T00:28:00Z
 modDatetime: 2026-09-10T00:28:00Z
 author: "TechCapitalLab"
 featured: false
-draft: false
+draft: true
 tags:
   - 태웅
   - 해상풍력

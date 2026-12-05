@@ -3,7 +3,7 @@ title: "미국 반도체 표적 관세 예고와 한국 테크 생태계의 사�
 pubDatetime: 2026-09-02T22:30:00Z
 modDatetime: 2026-09-02T22:30:00Z
 featured: false
-draft: false
+draft: true
 tags:
   - 반도체
   - 관세

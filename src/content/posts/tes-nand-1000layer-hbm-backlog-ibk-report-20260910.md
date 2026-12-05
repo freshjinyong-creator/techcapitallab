@@ -4,7 +4,7 @@ pubDatetime: 2026-09-10T00:19:00Z
 modDatetime: 2026-09-10T00:19:00Z
 author: "TechCapitalLab"
 featured: false
-draft: false
+draft: true
 tags:
   - 테스
   - 반도체소부장

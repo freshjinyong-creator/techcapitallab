@@ -14,6 +14,7 @@ tags:
   - 삼성전자
 ogImage: "../../assets/images/bubble-history-dotcom-japan-financial-crisis.jpg"
 draft: false
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

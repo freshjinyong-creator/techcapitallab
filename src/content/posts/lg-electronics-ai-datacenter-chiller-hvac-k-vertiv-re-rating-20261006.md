@@ -3,7 +3,7 @@ title: "LG전자, '세탁기 회사' 탈피하나: AI 데이터센터 쿨링과 
 pubDatetime: 2026-10-06T00:30:00Z
 modDatetime: 2026-10-06T00:30:00Z
 featured: true
-draft: false
+draft: true
 tags: ["LG전자", "066570", "AI데이터센터", "HVAC", "액체냉각", "증권사리포트"]
 category: "3. 증권사 리포트 읽기"
 description: "LG전자가 가전 기업의 한계를 넘어 AI 데이터센터 열관리(HVAC 및 칠러) 기업인 'K-Vertiv'로 재평가받고 있습니다. 액체냉각 기술과 B2B 냉난방공조 수주 모멘텀을 심층 분석합니다."

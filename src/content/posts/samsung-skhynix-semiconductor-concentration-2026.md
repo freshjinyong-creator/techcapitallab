@@ -3,7 +3,7 @@ title: "삼성전자 SK하이닉스 역대급 내년 실적 전망과 반도체 
 pubDatetime: 2026-08-17T05:40:00Z
 modDatetime: 2026-08-17T05:40:00Z
 featured: false
-draft: false
+draft: true
 tags: [삼성전자, SK하이닉스, 반도체업황, 한국경제, 코스피, 거시경제]
 category: "2. 뉴스 속 경제"
 ogImage: "../../assets/images/semiconductor-concentration.svg"

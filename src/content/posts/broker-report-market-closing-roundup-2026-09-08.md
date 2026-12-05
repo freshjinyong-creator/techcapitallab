@@ -4,7 +4,7 @@ pubDatetime: 2026-09-08T04:10:00Z
 modDatetime: 2026-09-08T04:10:00Z
 author: "TechCapitalLab"
 featured: false
-draft: false
+draft: true
 tags: [마감시황, 코스피7000, 증권사리포트, 신한투자증권, 유안타증권, KB증권, IBK투자증권, 반도체, 외환시장]
 category: "3. 증권사 리포트 읽기"
 description: "2026년 9월 8일 국내 주요 증권사(신한·유안타·KB·IBK·유진)의 마감시황 리포트를 바탕으로 코스피 7,170선 터치 후 7천선 하회 배경, 개인 3조 원 차익 매물과 주도 섹터 순환매를 심층 분석합니다."

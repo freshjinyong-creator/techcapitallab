@@ -14,6 +14,7 @@ tags:
   - 수급붕괴
 ogImage: "../../assets/images/stock-market-crash-mechanism-margin-call-panic-sell.png"
 draft: false
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

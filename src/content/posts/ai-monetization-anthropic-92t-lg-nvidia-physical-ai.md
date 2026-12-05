@@ -3,7 +3,7 @@ title: "AI 거품론 끝났을까? 앤트로픽 92조 매출과 엔비디아·LG
 pubDatetime: 2026-08-18T23:30:00Z
 modDatetime: 2026-08-18T23:30:00Z
 featured: false
-draft: false
+draft: true
 tags:
   - 앤트로픽
   - 엔비디아

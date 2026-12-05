@@ -197,9 +197,7 @@ const ogImage = ogImageUrl
 
     <BackToTopButton />
 
-    <ul class="mt-4 mb-8 flex flex-wrap gap-4 sm:my-8">
-      {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} size="sm" />)}
-    </ul>
+    {/* Tag links hidden to avoid pointing crawlers to Disallowed/noindex /tags/ pages */}
 
     <ShareLinks />
 

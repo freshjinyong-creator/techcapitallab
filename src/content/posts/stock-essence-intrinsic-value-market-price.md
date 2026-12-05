@@ -14,6 +14,7 @@ tags:
 category: 1. 경제 기초 지식
 ogImage: "../../assets/images/stock-essence-value-price.svg"
 description: 주식이란 무엇인가? 1602년 동인도회사에서 시작된 주식의 본질과 내재가치·시장가격의 차이, 버핏의 Mr. Market 비유로 배우는 가치투자 입문.
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>
@@ -172,7 +173,6 @@ description: 주식이란 무엇인가? 1602년 동인도회사에서 시작된 
 
 주식은 1602년 동인도회사에서 '위험과 이익을 나누는' 장치로 태어나, 400년이 지난 지금도 '기업의 일부를 소유하는 것'이라는 본질은 변하지 않았습니다. 투자의 정석은 <strong>내재가치를 계산해 시장가격이 크게 낮을 때 사서, 가격이 가치를 따라올 때까지 기다리는 것</strong>입니다. 한국 시장의 코리아 디스카운트라는 현실을 부정하지 않되, 방패(내재가치)와 무기(시장 심리)를 함께 쓰는 입체적 투자관이 필요합니다.
 
-- <strong>연관 읽을거리:</strong> [동전주·시총미달 36개사 관리종목 지정, 상장폐지 카운트다운](https://techcapitallab.com/posts/delisting-risk-penny-stocks-market-cap-2026/) — 내재가치가 없는 기업에 무슨 일이 벌어지는가
 
 ---
 

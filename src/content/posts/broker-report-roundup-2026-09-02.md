@@ -3,7 +3,7 @@ title: "2026년 9월 2일 증권사 리포트 총정리: 1조 원 AI MLCC 수주
 pubDatetime: 2026-09-01T23:00:00Z
 modDatetime: 2026-09-01T23:00:00Z
 featured: false
-draft: false
+draft: true
 tags:
   - 증권사리포트
   - 삼성전기

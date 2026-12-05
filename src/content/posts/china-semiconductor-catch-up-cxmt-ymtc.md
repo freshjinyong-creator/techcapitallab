@@ -14,6 +14,7 @@ tags:
 category: "2. 뉴스 속 경제"
 ogImage: "../../assets/images/china-semiconductor.svg"
 description: CXMT·YMTC가 키옥시아를 제치고 삼성전자·SK하이닉스 턱밑까지 추격했다. 중국 메모리 점유율 확대가 한국 반도체에 미치는 장기 위협과 투자 시사점을 분석한다.
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>
@@ -125,7 +126,6 @@ description: CXMT·YMTC가 키옥시아를 제치고 삼성전자·SK하이닉�
 
 중국 반도체(YMTC·CXMT)의 추격은 이제 '위협 가능성'이 아니라 '현재 진행형'입니다. 낸드에서는 마이크론 추월이 전망되고, D램에서도 키옥시아를 제치며 삼전닉스 턱밑까지 올라왔습니다. 하지만 메모리 반도체는 LCD와 달리 <strong>기술 해자</strong>(수율·HBM·고객 인증)가 깊고, 한국은 여전히 HBM에서 압도적 우위를 지키고 있습니다. 결국 관건은 <strong>한국이 첨단 공정으로 얼마나 빠르게 이동하느냐이</strong>며, 투자자는 점유율보다 <strong>수익성과 HBM 수주를</strong> 기준으로 판단해야 합니다.
 
-- <strong>연관 읽을거리:</strong> [8월 14일 증권사 리포트 총정리: 반도체 장비·보험·카지노 3대 수혜주](https://techcapitallab.com/posts/broker-report-roundup-2026-08-14/) — 반도체 장비 섹터의 수주 현황
 
 ---
 
@@ -138,4 +138,3 @@ description: CXMT·YMTC가 키옥시아를 제치고 삼성전자·SK하이닉�
 
 ### 💡 함께 읽으면 좋은 연관 칼럼
 * [엔비디아 호실적인데 삼성전자·SK하이닉스는 왜 하락? 반도체주 디커플링 원인 3가지](/posts/semiconductor-decoupling-nvidia-samsung-sk-hynix/)
-* [미국 반도체 리쇼어링 관세 압박과 한국은행 연속 금리 인상, 거시경제 이중 장벽 앞에 선 한국 반도체](/posts/us-semiconductor-reshoring-tariff-and-bok-rate-hike/)

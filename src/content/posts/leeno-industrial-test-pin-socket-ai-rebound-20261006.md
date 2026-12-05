@@ -3,7 +3,7 @@ title: "리노공업, 파업 악재 털고 반등 서막: 4분기 정상화와 A
 pubDatetime: 2026-10-06T00:35:00Z
 modDatetime: 2026-10-06T00:35:00Z
 featured: false
-draft: false
+draft: true
 tags: ["리노공업", "058470", "반도체소켓", "리노핀", "온디바이스AI", "증권사리포트"]
 category: "3. 증권사 리포트 읽기"
 description: "리노공업이 7월 전면파업에 따른 3분기 실적 부진 우려를 털어내고 반등의 서막을 열고 있습니다. 4분기 출하 정상화와 온디바이스 AI 칩 R&D 수요를 심층 분석합니다."

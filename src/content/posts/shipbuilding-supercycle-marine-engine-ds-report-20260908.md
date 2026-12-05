@@ -4,7 +4,7 @@ pubDatetime: 2026-09-08T03:50:00Z
 modDatetime: 2026-09-08T03:50:00Z
 author: "TechCapitalLab"
 featured: false
-draft: false
+draft: true
 tags: [조선주, 선박엔진, 한화엔진, HD현대마린엔진, 조선슈퍼사이클, 신조선가, 친환경선박, 이중연료, 증권사리포트]
 category: "3. 증권사 리포트 읽기"
 description: "DS투자증권의 조선·엔진 산업 리포트('한·중 상선 수주 초호황, 수혜의 중심은 엔진사')를 바탕으로 2007년 이후 19년 만에 역대 최대치를 경신하는 상선 발주량과 한화엔진·HD현대마린엔진의 중국향 독점 수혜 구조를 분석합니다."

@@ -3,7 +3,7 @@ title: "빌 게이츠 나트륨 원전, 현대건설이 짓는다: 4세대 SMR 8
 pubDatetime: 2026-08-16T02:00:00Z
 modDatetime: 2026-08-16T02:00:00Z
 featured: false
-draft: false
+draft: true
 tags:
   - 테라파워
   - 현대건설

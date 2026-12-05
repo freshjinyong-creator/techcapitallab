@@ -13,6 +13,7 @@ tags:
   - 유안타증권
   - 전력인프라
 ogImage: "../../assets/images/aidc-special-act-telecom-trio-data-center-monetization-og.png"
+draft: true
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

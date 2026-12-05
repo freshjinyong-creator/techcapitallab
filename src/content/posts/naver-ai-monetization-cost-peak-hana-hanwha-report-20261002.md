@@ -5,7 +5,7 @@ pubDatetime: 2026-10-02T01:00:00Z
 modDatetime: 2026-10-02T01:00:00Z
 author: "TechCapitalLab"
 featured: false
-draft: false
+draft: true
 tags: ["NAVER", "035420", "하나증권", "한화투자증권", "AI에이전트", "네오클라우드", "플랫폼", "증권사리포트"]
 category: "3. 증권사 리포트 읽기"
 ogImage: "../../assets/images/naver-ai-monetization-cost-peak-hana-hanwha-report-20261002-og.png"

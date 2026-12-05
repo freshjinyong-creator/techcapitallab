@@ -8,6 +8,7 @@ tags: ["리밸런싱", "자산배분", "포트폴리오", "국민연금", "섀�
 category: "1. 경제 기초 지식"
 description: "폭락장에서도 계좌를 지키고 변동성을 수익으로 바꾸는 포트폴리오 리밸런싱(Rebalancing)의 모든 것을 분석합니다. 섀넌의 도깨비 수학적 복리 원리부터 국민연금의 5% 밴드 자산배분, 세금 없는 실전 리밸런싱 꿀팁까지 완벽 정리했습니다."
 ogImage: "../../assets/images/portfolio-rebalancing-shannon-demon-nps-asset-allocation-20260914-og.png"
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

@@ -13,6 +13,7 @@ tags:
   - "트럼프관세"
   - "루이지애나전기로"
 draft: false
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>
@@ -142,8 +143,6 @@ draft: false
 
 다만 2029년 본격 가동 전까지 이어질 자본적 지출 부담과 현지 운영 변수는 꾸준히 점검해야 합니다. 제조업 리쇼어링과 글로벌 통상 재편의 맥락을 함께 이해하고자 한다면 아래 관련 분석 글들도 함께 살펴보시기 바랍니다.
 
-- 관련 글: [미국의 리쇼어링 관세 정책과 한국 산업 영향 분석](/posts/us-semiconductor-reshoring-tariff-and-bok-rate-hike/)
-- 관련 글: [글로벌 매크로 환경과 통상 공급망 재편의 핵심 이슈](/posts/global-macro-semiconductor-apple-transition-20260902/)
 
 ---
 

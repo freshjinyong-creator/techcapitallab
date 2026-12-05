@@ -4,7 +4,7 @@ pubDatetime: 2026-09-08T02:00:00Z
 modDatetime: 2026-09-08T02:00:00Z
 author: "TechCapitalLab"
 featured: false
-draft: false
+draft: true
 tags: [신세계, 백화점, 인바운드, 명동본점, 면세점, 센트럴시티, 일본백화점, 증권사리포트, 밸류에이션]
 category: "3. 증권사 리포트 읽기"
 description: "iM증권의 신세계 신규 커버리지 리포트를 바탕으로 명동 본점의 외국인 관광객 소비 폭증, 면세점 DF2 철수에 따른 마진 개선, 일본 백화점 피어 대비 PER 8.2배의 극단적 저평가 매력을 분석합니다."

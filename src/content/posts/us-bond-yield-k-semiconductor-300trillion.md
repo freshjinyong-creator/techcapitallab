@@ -3,7 +3,7 @@ title: "미 국채금리 발작과 코스피 약세, K-반도체 300조 주주�
 pubDatetime: 2026-08-21T01:30:00Z
 modDatetime: 2026-08-21T01:30:00Z
 featured: true
-draft: false
+draft: true
 tags: [삼성전자, SK하이닉스, 주주환원, 미국국채금리, 코스피, HBM, 잉여현금흐름]
 category: "2. 뉴스 속 경제"
 ogImage: "../../assets/images/us-bond-yield-k-semiconductor-300trillion.jpg"

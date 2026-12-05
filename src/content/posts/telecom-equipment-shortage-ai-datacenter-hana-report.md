@@ -13,6 +13,7 @@ tags:
   - AIRAN
   - 5GSA
 ogImage: "../../assets/images/telecom-equipment-shortage-ai-datacenter-hana-report-og.png"
+draft: true
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

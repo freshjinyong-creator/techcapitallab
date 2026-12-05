@@ -8,6 +8,7 @@ tags: ["나이키", "나이키주가", "DTC전략", "호카", "온러닝", "안�
 category: "2. 뉴스 속 경제"
 description: "글로벌 스포츠 브랜드의 제왕 나이키가 18년 만에 S&P100 지수에서 퇴출당하고 주가가 고점 대비 50% 이상 폭락했습니다. DTC 맹신, 기능성 러닝 혁신 실종, 중국 로컬 브랜드의 추격이라는 3대 패착과 신임 CEO 엘리엇 힐의 부활 과제를 정밀 분석합니다."
 ogImage: "../../assets/images/nike-stock-crash-dtc-failure-hoka-on-running-20260914-og.png"
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>
@@ -56,7 +57,7 @@ ogImage: "../../assets/images/nike-stock-crash-dtc-failure-hoka-on-running-20260
 2. <strong>경쟁사에게 바친 선반 공간(Shelf Space)</strong>: 나이키가 스스로 비워준 오프라인 유통 매장의 황금 매대는 신흥 브랜드들이 대중에게 인지도를 폭발시키는 결정적인 발판이 되었습니다.
 3. <strong>'충성도'의 환상 파괴</strong>: 소비자가 나이키를 찾았던 것은 신발 매장 어디에나 눈에 띄게 깔려 있었기 때문이지, 굳이 번거롭게 자사 앱을 깔아서 살 만큼 독점적이지 않았다는 뼈아픈 진실이 드러났습니다.
 
-기업의 유통 채널 전략과 플랫폼 의존도 변화는 [신세계 인바운드 소비 분석과 면세·백화점 턴어라운드](/posts/shinsegae-inbound-luxury-consumption-im-report-20260908/) 포스트에서 다룬 오프라인 유통 채널의 고객 접점 가치와 일맥상통합니다.
+기업의 유통 채널 전략과 플랫폼 의존도 변화는 신세계 인바운드 소비 분석과 면세·백화점 턴어라운드 포스트에서 다룬 오프라인 유통 채널의 고객 접점 가치와 일맥상통합니다.
 
 ---
 
@@ -129,7 +130,6 @@ ogImage: "../../assets/images/nike-stock-crash-dtc-failure-hoka-on-running-20260
 3. 32년 베테랑 엘리엇 힐 CEO가 구원투수로 등판했으나, 본원 경쟁력이 실적으로 증명되기까지는 인내심 있는 관찰이 필요합니다.
 
 - <strong>연관 읽을거리</strong>:
-  - [신세계 인바운드 소비 분석과 면세·백화점 턴어라운드](/posts/shinsegae-inbound-luxury-consumption-im-report-20260908/)
   - [손익계산서로 보는 영업이익률과 마진 분석 가이드](/posts/income-statement-operating-profit-margin-analysis/)
   - [워런 버핏과 피터 린치의 가치투자 5대 절대 원칙](/posts/five-essential-value-investing-rules/)
 

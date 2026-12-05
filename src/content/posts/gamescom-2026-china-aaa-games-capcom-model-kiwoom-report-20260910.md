@@ -139,7 +139,6 @@ description: "키움증권 게임 산업 인뎁스 리포트를 바탕으로 게
 ---
 
 ### 🔗 관련 글 함께 읽기 (TechCapitalLab 산업·테크 심층 분석)
-* [앤트로픽 92조 밸류와 피지컬 AI 로봇 생태계 분석](/posts/ai-monetization-anthropic-92t-lg-nvidia-physical-ai/)
 * [반도체 수급 해석의 변화: 가격과 플로우 채널의 분리](/posts/semiconductor-supply-channel-separation-sk-report-20260909/)
 * [주식의 본질: 내재가치와 시장가격의 괴리율 활용법](/posts/stock-essence-intrinsic-value-market-price/)
 * [손익계산서와 영업이익률(OPM) 분석으로 기업 체질 판별하기](/posts/income-statement-operating-profit-margin-analysis/)

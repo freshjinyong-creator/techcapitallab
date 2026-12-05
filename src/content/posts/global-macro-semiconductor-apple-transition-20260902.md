@@ -3,7 +3,7 @@ title: "글로벌 매크로 긴장과 반도체 독주: 미 국채금리 4.8% �
 pubDatetime: 2026-09-01T22:00:00Z
 modDatetime: 2026-09-01T22:00:00Z
 featured: false
-draft: false
+draft: true
 tags:
   - 반도체
   - 매크로

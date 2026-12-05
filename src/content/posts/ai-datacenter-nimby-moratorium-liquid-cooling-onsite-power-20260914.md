@@ -8,6 +8,7 @@ tags: ["AI데이터센터", "인공지능", "전력인프라", "액체냉각", "
 category: "2. 뉴스 속 경제"
 description: "미국 전역에서 1,500개 데이터센터 신설이 추진되는 가운데, 주민 70% 반대와 75개소 건설 중단(모라토리엄) 사태가 발생했습니다. 전력·냉각수 부족 문제와 차세대 액체냉각, 현장발전(SMR/연료전지) 수혜 인프라를 정밀 분석합니다."
 ogImage: "../../assets/images/ai-datacenter-nimby-moratorium-liquid-cooling-onsite-power-20260914-og.png"
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>
@@ -98,7 +99,7 @@ GPU 수만 장이 뿜어내는 극심한 열을 식히기 위해 전통적인 �
 2. <strong>고정밀 수소연료전지 (SOFC / PAFC)</strong>: 부지 면적을 적게 차지하면서도 소음과 유해 물질 배출 없이 즉각적인 전력을 공급하는 대용량 연료전지가 비상 발전 및 기저 부하로 대거 채택되고 있습니다.
 3. <strong>가스복합화력 브릿지 전원</strong>: 재생에너지와 전력망 연결 전까지 단기적으로 전력을 자급하기 위한 청정 천연가스 터빈 설치가 급증하고 있습니다.
 
-데이터센터 부지 내 연료전지 및 SMR 결합 모델의 경제성은 [두산퓨얼셀 PAFC 수소연료전지의 미국 AI 데이터센터 진출 분석](/posts/doosan-fuel-cell-us-ai-datacenter-pafc-sk-report-20260909/)과 [미국 AI 데이터센터 1000억 달러 원전 인프라 재평가](/posts/us-ai-datacenter-nuclear-power-100b-construction-re-rating-20260911/) 포스트에서 상세한 기술적 메커니즘을 확인하실 수 있습니다.
+데이터센터 부지 내 연료전지 및 SMR 결합 모델의 경제성은 두산퓨얼셀 PAFC 수소연료전지의 미국 AI 데이터센터 진출 분석과 미국 AI 데이터센터 1000억 달러 원전 인프라 재평가 포스트에서 상세한 기술적 메커니즘을 확인하실 수 있습니다.
 
 ---
 
@@ -125,8 +126,6 @@ GPU 수만 장이 뿜어내는 극심한 열을 식히기 위해 전통적인 �
 
 - <strong>연관 읽을거리</strong>:
   - [2040년 글로벌 AI 데이터센터 전력 수요와 송전망 증설 분석](/posts/ai-datacenter-power-demand-2040-utility-grid/)
-  - [두산퓨얼셀 PAFC 수소연료전지의 미국 AI 데이터센터 진출 분석](/posts/doosan-fuel-cell-us-ai-datacenter-pafc-sk-report-20260909/)
-  - [미국 AI 데이터센터 1000억 달러 원전 인프라 재평가](/posts/us-ai-datacenter-nuclear-power-100b-construction-re-rating-20260911/)
 
 ---
 

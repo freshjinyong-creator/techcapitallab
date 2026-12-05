@@ -3,7 +3,7 @@ title: "2026년 8월 18일 증권사 리포트 총정리: MLCC 대세 상승과 
 pubDatetime: 2026-08-18T00:00:00Z
 modDatetime: 2026-08-18T00:00:00Z
 featured: false
-draft: false
+draft: true
 tags: [증권사리포트, MLCC, 우주항공, 인텔리안테크, 상아프론테크, 비에이치아이, 삼양식품]
 category: "3. 증권사 리포트 읽기"
 ogImage: "../../assets/images/broker-report-0818.svg"

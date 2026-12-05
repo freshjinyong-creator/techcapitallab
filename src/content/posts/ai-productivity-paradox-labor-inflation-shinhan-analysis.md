@@ -12,6 +12,8 @@ tags:
   - 디스인플레이션
   - 거시경제
 ogImage: "../../assets/images/ai-productivity-paradox-labor-inflation-shinhan-analysis-og.png"
+draft: false
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>
@@ -162,7 +164,6 @@ ogImage: "../../assets/images/ai-productivity-paradox-labor-inflation-shinhan-an
 
 ### 함께 읽으면 좋은 관련 분석
 - [글로벌 AI 데이터센터 증설과 국내 인프라 수익화 모델 심층 점검](/posts/who-uses-all-these-gpus-korean-ai-dc-monetization/)
-- [미국 국채 10년물 금리 5% 돌파와 반도체 섹터 영향 분석](/posts/us-treasury-5pct-ai-pacing-shock-semiconductor-analysis/)
 - [증권사 리서치 리포트 심층 읽기 연구소 카테고리 바로가기](/category/report-lab/)
 
 ---

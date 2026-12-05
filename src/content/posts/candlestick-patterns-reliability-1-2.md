@@ -14,6 +14,7 @@ tags:
 category: "4. 실전 차트 분석"
 ogImage: "../../assets/images/candlestick-patterns-reliability-1-2.png"
 description: "망치형, 장대양봉, 십자형(Doji), 하락/상승 장악형, 흑운향 등 대표적인 단일 및 복합 캔들 패턴들의 기계적인 암기를 거부합니다. 15년 백테스트 데이터에 기반해 위치별 신뢰도를 판별하고 실전 타점을 잡는 법을 해부합니다."
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

@@ -3,7 +3,7 @@ title: "8월 14일 증권사 리포트 총정리: 코스피 7,000 시대, 반도
 pubDatetime: 2026-08-14T01:50:00Z
 modDatetime: 2026-08-14T01:50:00Z
 featured: false
-draft: false
+draft: true
 tags:
   - 증권사리포트
   - 테스

@@ -3,7 +3,7 @@ title: "SK하이닉스 목표가 320만원, HBM4 품질 논란과 노이즈 뒤�
 pubDatetime: 2026-09-28T01:50:00Z
 modDatetime: 2026-09-28T01:50:00Z
 featured: false
-draft: false
+draft: true
 tags: ["SK하이닉스", "000660", "HBM4", "반도체", "대신증권", "AI반도체", "DRAM"]
 category: "3. 증권사 리포트 읽기"
 description: "대신증권 SK하이닉스(000660) 목표주가 3,200,000원 리포트 심층 분석. HBM4 수율 우려와 솔리다임 IPO 노이즈를 뚫고 전개되는 270조 영업이익 슈퍼사이클의 실체를 짚어봅니다."

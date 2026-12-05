@@ -14,6 +14,7 @@ tags:
 category: "1. 경제 기초 지식"
 ogImage: "../../assets/images/market-cycle-sector-rotation-uragami-four-seasons.png"
 description: "하워드 막스의 시계추 원리와 우라가미 구니오의 증시 4계절(금융·실적·역금융·역실적장세)을 바탕으로 한국 증시의 순환 주기와 섹터별 자금 이동 공식을 분석합니다."
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

@@ -3,7 +3,7 @@ title: "미 국채금리 폭등에 코스피 사이드카 발동, AI 반도체 �
 pubDatetime: 2026-08-19T01:00:00Z
 modDatetime: 2026-08-19T01:00:00Z
 featured: false
-draft: false
+draft: true
 tags: [코스피, 미국국채금리, AI반도체, 증권사리포트, 시황분석]
 category: "3. 증권사 리포트 읽기"
 ogImage: "../../assets/images/kospi-sidecar-ai-crash.svg"

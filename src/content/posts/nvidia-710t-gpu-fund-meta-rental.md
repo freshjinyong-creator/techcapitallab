@@ -3,7 +3,7 @@ title: "엔비디아 710조 펀드 vs 메타 GPU 임대, 반도체주 어떻게 
 pubDatetime: 2026-08-13T12:30:00Z
 modDatetime: 2026-08-13T12:30:00Z
 featured: false
-draft: false
+draft: true
 tags:
   - 엔비디아
   - 메타

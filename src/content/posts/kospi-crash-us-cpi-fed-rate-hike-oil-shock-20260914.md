@@ -3,7 +3,7 @@ title: "코스피 6600선 무너질까? 미국 8월 CPI 충격과 9월 FOMC 금�
 pubDatetime: 2026-09-14T10:00:00Z
 modDatetime: 2026-09-14T10:00:00Z
 featured: false
-draft: false
+draft: true
 tags: ["코스피", "미국CPI", "FOMC", "금리인상", "국제유가", "원달러환율", "거시경제"]
 category: "2. 뉴스 속 경제"
 description: "2026년 9월 14일 코스피가 3.26% 급락하며 6,680선으로 밀렸습니다. 미국 8월 CPI 서프라이즈로 촉발된 연준의 9월 금리 인상론과 유가 90달러 돌파에 따른 거시경제 파급력을 정밀 분석합니다."

@@ -11,7 +11,7 @@ tags:
   - 반도체
   - HBM4
   - TSMC
-draft: false
+draft: true
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

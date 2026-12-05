@@ -3,7 +3,7 @@ title: "LG AI 엑사원은 어떻게 22개월 걸릴 탈모 신소재를 하루 
 pubDatetime: 2026-09-14T14:40:00Z
 modDatetime: 2026-09-14T14:40:00Z
 featured: false
-draft: false
+draft: true
 tags: [LG, AI, 엑사원, 탈모, 바이오, 람시딜, 테크]
 category: "2. 뉴스 속 경제"
 description: "LG AI연구원의 엑사원 디스커버리가 42만 개 후보 물질을 단 하루 만에 분석해 탈모 신소재 람시딜과 비스테로이드 여성형 탈모 성분을 발굴했습니다. DKK1 및 ERα 메커니즘 분석."

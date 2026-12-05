@@ -14,6 +14,7 @@ tags:
 category: "1. 경제 기초 지식"
 ogImage: "../../assets/images/income-statement-operating-profit-margin-analysis.png"
 description: "손익계산서의 5단계 폭포수 구조를 통해 매출액, 영업이익, 당기순이익의 실질적 차이를 이해하고, 한국 상장사의 일회성 착시 이익을 필터링하는 3대 마진 분석법을 설명합니다."
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

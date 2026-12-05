@@ -14,6 +14,7 @@ tags:
 category: "4. 실전 차트 분석"
 ogImage: "../../assets/images/candlestick-chart-basics-1-1.png"
 description: "주식 차트의 기본인 캔들스틱의 구조(OHLC)를 야구 경기에 비유하여 쉽게 풀어보고, 15년 일봉 데이터로 검증한 바닥권 역망치형 매집 패턴의 승률과 손익비 타점을 정밀 분석합니다."
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

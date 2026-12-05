@@ -3,7 +3,7 @@ title: "2차전지 주가 반등의 열쇠는 전기차가 아니라 ESS다? 삼
 pubDatetime: 2026-09-14T14:40:00Z
 modDatetime: 2026-09-14T14:40:00Z
 featured: false
-draft: false
+draft: true
 tags: [2차전지, ESS, 삼성SDI, SK이노베이션, AI데이터센터, 전력망, 주가전망]
 category: "2. 뉴스 속 경제"
 description: "전기차 캐즘 속에서 2차전지의 주도권이 ESS(에너지저장장치)로 이동하고 있습니다. 삼성SDI의 흑자전환과 AI 데이터센터 전력망 수혜의 실체 분석."

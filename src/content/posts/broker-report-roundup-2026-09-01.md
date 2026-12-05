@@ -3,7 +3,7 @@ title: "2026년 9월 1일 증권사 리포트 총정리: 통신 AI 과금화와 
 pubDatetime: 2026-09-01T01:30:00Z
 modDatetime: 2026-09-01T01:30:00Z
 featured: false
-draft: false
+draft: true
 tags:
   - 증권사리포트
   - SK텔레콤

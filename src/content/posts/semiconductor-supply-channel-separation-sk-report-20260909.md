@@ -17,6 +17,7 @@ tags:
 category: "3. 증권사 리포트 읽기"
 ogImage: "../../assets/images/semiconductor-supply-channel-separation-sk-report-20260909-og.png"
 description: "SK증권이 분석한 반도체 섹터의 새로운 수급 구조. 전통적인 '현물 가격' 논리에서 벗어나 역외 선물/ETF의 '수급 채널'과 국내 시초가 갭으로 전이되는 2채널 메커니즘을 심층 분석합니다. 반도체 대형주 대량 매매를 위한 최적의 창구 선정 전략과 정량적 데이터를 확인하세요."
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>
@@ -107,9 +108,7 @@ SK증권은 반도체 수급을 두 개의 완전히 분리된 경로로 해석�
 ### 관련 글 둘러보기
 
 - [/posts/ai-datacenter-power-demand-2040-utility-grid/](/posts/ai-datacenter-power-demand-2040-utility-grid/) : 2040년 글로벌 AI 데이터센터 전력 수요와 분산 에너지 혁명
-- [/posts/nvidia-ai-server-15pct-price-hike-earnings-preview/](/posts/nvidia-ai-server-15pct-price-hike-earnings-preview/) : 엔비디아 AI 서버 가격 인상과 반도체 밸류체인 실적 가시성
 - [/posts/candlestick-chart-basics-1-1/](/posts/candlestick-chart-basics-1-1/) : 캔들(OHLC) 속 세력 심리와 매매 타점 정밀 분석
-- [/posts/broker-report-market-closing-roundup-2026-09-08/](/posts/broker-report-market-closing-roundup-2026-09-08/) : 9월 8일 증권사 마감시황 총정리 및 수급 전략
 
 ---
 

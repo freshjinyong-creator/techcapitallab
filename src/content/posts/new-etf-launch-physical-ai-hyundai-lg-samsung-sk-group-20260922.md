@@ -3,7 +3,7 @@ title: "피지컬AI·삼성SK 연합 ETF 상장: 현대차·LG전자 50% 고정�
 pubDatetime: 2026-09-22T00:40:00Z
 modDatetime: 2026-09-22T00:40:00Z
 featured: false
-draft: false
+draft: true
 tags: [ETF, 피지컬AI, 현대차, LG전자, 삼성전자, SK하이닉스, RISE삼성SK그룹, TIGER피지컬AI, 퇴직연금, 증권사리포트]
 category: "3. 증권사 리포트 읽기"
 description: "2026년 9월 22일 국내 증시에 신규 상장된 ETF 4종(TIGER 현대차LG전자 피지컬AI, RISE 삼성SK그룹, 파워 SK그룹, IBK 한미대표기업TOP2+ 채권혼합)의 구성 종목, 편입 비중, 운용 보수, 투자 포인트 및 퇴직연금 활용법을 심층 분석합니다."

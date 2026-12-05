@@ -4,7 +4,7 @@ pubDatetime: 2026-09-12T09:00:00Z
 modDatetime: 2026-09-12T09:00:00Z
 author: "TechCapitalLab"
 featured: false
-draft: false
+draft: true
 tags:
   - 환율
   - 원달러환율

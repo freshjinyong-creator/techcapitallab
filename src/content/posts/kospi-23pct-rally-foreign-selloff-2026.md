@@ -3,7 +3,7 @@ title: "외국인 185조 원 팔았는데… 코스피는 왜 열흘 새 23% 급
 pubDatetime: 2026-08-14T01:20:00Z
 modDatetime: 2026-08-14T01:20:00Z
 featured: false
-draft: false
+draft: true
 tags:
   - 코스피
   - 외국인순매도

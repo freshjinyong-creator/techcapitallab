@@ -3,7 +3,7 @@ title: "동전주·시총미달 36개사 관리종목 지정, 상장폐지 카�
 pubDatetime: 2026-08-14T03:00:00Z
 modDatetime: 2026-08-14T03:00:00Z
 featured: false
-draft: false
+draft: true
 tags:
   - 관리종목
   - 상장폐지

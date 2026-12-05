@@ -3,7 +3,7 @@ title: "AI 데이터센터 전력 부족인데 왜 원전주가 뜰까? 대미 1
 pubDatetime: 2026-09-10T23:50:00Z
 modDatetime: 2026-09-10T23:50:00Z
 featured: true
-draft: false
+draft: true
 tags:
   - 건설주
   - 원전관련주

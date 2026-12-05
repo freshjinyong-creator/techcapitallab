@@ -8,6 +8,7 @@ tags: ["전력기기", "AI데이터센터", "산일전기", "062040", "일진전
 category: "3. 증권사 리포트 읽기"
 description: "AI 데이터센터 전력 인프라 지형이 765kV 초고압 송전망을 넘어 배전망과 현장 직결 특수변압기(BTM)로 급격히 확장되고 있습니다. 산일전기, 가온전선, 일진전기, 대한전선 4사의 3Q26 실적 및 수주 모멘텀을 증권사 리포트로 정밀 분석합니다."
 ogImage: "../../assets/images/ai-datacenter-power-distribution-transformer-supercycle-20261007-og.png"
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 요약</strong><br>
@@ -110,8 +111,6 @@ AI 데이터센터 전력 테마를 바라보는 시장의 눈높이가 한 단�
 
 관련 인프라 및 에너지 스토리에 대한 심층 분석은 아래 포스트들을 함께 참고하시기 바랍니다.
 
-- <strong>[LG전자 AI 데이터센터 냉각 칠러 분석](/posts/lg-electronics-ai-datacenter-chiller-hvac-k-vertiv-re-rating-20261006/)</strong>
-- <strong>[미국 AI 데이터센터 원전 전력망 100조 인프라 분석](/posts/us-ai-datacenter-nuclear-power-100b-construction-re-rating-20260911/)</strong>
 - <strong>[AI 데이터센터 전력 모라토리엄과 온사이트 발전](/posts/ai-datacenter-nimby-moratorium-liquid-cooling-onsite-power-20260914/)</strong>
 
 ---

@@ -14,6 +14,7 @@ tags:
 category: "4. 실전 차트 분석"
 ogImage: "../../assets/images/backtest-cagr-mdd-winrate-risk-reward-guide.png"
 description: "한국 주식 15년 수정주가 데이터를 기반으로 백테스터 성과 지표(CAGR, MDD, 승률, 손익비)를 정량 계산하고 감정을 배제한 나만의 기계적 매매 시스템을 구축하는 종합 가이드입니다."
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

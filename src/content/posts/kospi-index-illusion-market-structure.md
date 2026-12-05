@@ -8,6 +8,7 @@ tags: [코스피, 시장구조, 시가총액가중방식, 등락비율, 삼성�
 category: "1. 경제 기초 지식"
 ogImage: "../../assets/images/kospi-index-illusion.svg"
 description: "코스피 지수가 7,100선을 돌파해도 내 종목이 오르지 않는 시가총액 가중방식의 왜곡 구조를 밝히고, 시장의 진짜 건전도를 측정하는 3대 지표와 가치투자 대응 전략을 제시합니다."
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>
@@ -153,7 +154,6 @@ ADR (%) = (상승 종목 수 ÷ 하락 종목 수) × 100
 
 ### 연관 학습 읽을거리
 - [제5강: 워렌 버핏부터 이세옥까지, 성공 투자를 완성하는 가치투자 5계명](/posts/five-essential-value-investing-rules/)
-- [삼성전자 SK하이닉스 역대급 내년 실적 전망과 반도체 쏠림 현상의 명과 암](/posts/samsung-skhynix-semiconductor-concentration-2026/)
 - [제1강: 주식의 본질과 내재가치, 시장가격의 작동 원리](/posts/stock-essence-intrinsic-value-market-price/)
 - [제4강: 공포와 탐욕의 순환, 행동경제학 3대 함정 극복법](/posts/market-psychology-behavioral-economics-traps/)
 

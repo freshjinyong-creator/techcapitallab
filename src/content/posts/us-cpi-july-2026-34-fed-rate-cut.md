@@ -3,7 +3,7 @@ title: "2026년 7월 미국 CPI 3.4% 발표, 연준 금리 인하 신호 해석"
 pubDatetime: 2026-08-13T15:00:00Z
 modDatetime: 2026-08-13T15:00:00Z
 featured: false
-draft: false
+draft: true
 tags:
   - 미국CPI
   - 연준

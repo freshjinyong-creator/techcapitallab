@@ -12,6 +12,7 @@ tags:
   - 시황분석
   - 주식투자전략
 ogImage: "../../assets/images/kospi-6600-support-us-treasury-5pct-oil-shock-analysis-og.png"
+draft: true
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

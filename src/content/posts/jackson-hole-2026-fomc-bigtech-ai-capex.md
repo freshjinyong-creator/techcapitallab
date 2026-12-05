@@ -3,7 +3,7 @@ title: "잭슨홀 미팅 끝났는데 내 주식은 왜 안 오를까? 9월 FOMC
 pubDatetime: 2026-08-30T23:00:00Z
 modDatetime: 2026-08-30T23:00:00Z
 featured: false
-draft: false
+draft: true
 tags: [잭슨홀, FOMC, 금리인하, 빅테크, AICAPEX, 나스닥]
 category: "2. 뉴스 속 경제"
 description: "2026년 8월 잭슨홀 심포지엄의 연준 파월 의장 발언 분석 및 9월 FOMC 금리 경로 전망, 빅테크 2,500억 달러 AI CAPEX의 주가 파급력 심층 보고서."

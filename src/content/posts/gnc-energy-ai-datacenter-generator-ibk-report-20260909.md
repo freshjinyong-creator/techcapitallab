@@ -3,7 +3,7 @@ title: "지엔씨에너지 목표주가 7만원: 8.4GW AI 데이터센터 증설
 pubDatetime: 2026-09-08T23:30:00Z
 modDatetime: 2026-09-08T23:30:00Z
 featured: false
-draft: false
+draft: true
 tags:
   - 지엔씨에너지
   - AI데이터센터

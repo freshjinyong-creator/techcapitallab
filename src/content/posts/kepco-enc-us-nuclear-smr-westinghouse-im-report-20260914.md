@@ -5,6 +5,7 @@ description: "iM증권 이상헌 연구원의 한전기술(052690) 리포트 분
 ogImage: "../../assets/images/kepco-enc-us-nuclear-smr-westinghouse-im-report-20260914-og.png"
 category: "3. 증권사 리포트 읽기"
 tags: ["한전기술", "052690", "원전관련주", "SMR", "웨스팅하우스", "체코원전", "iM증권", "증권사리포트"]
+draft: true
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

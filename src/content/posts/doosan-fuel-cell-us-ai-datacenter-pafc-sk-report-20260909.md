@@ -3,7 +3,7 @@ title: "두산퓨얼셀 목표주가 7.4만원: 5천억 대미 PAFC 수출과 �
 pubDatetime: 2026-09-08T23:45:00Z
 modDatetime: 2026-09-08T23:45:00Z
 featured: false
-draft: false
+draft: true
 tags:
   - 두산퓨얼셀
   - PAFC

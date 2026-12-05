@@ -30,18 +30,21 @@ export default defineConfig({
     "/chart-analysis": "/category/chart-analysis/",
     "/rss.xml/": "/rss.xml",
     "/fed-rate-cut-2026-global-liquidity": "/posts/us-interest-rate-yen-carry-china-supply-chain-kospi/",
-    "/bigtech-fcf-shareholder-return": "/posts/nvidia-ai-server-15pct-price-hike-earnings-preview/",
+    "/bigtech-fcf-shareholder-return": "/posts/ai-datacenter-power-demand-2040-utility-grid/",
     "/ai-semiconductor-hbm-roadmap": "/posts/semiconductor-decoupling-nvidia-samsung-sk-hynix/",
-    "/posts/broker-report-market-closing-roundup-2026-09-10": "/posts/broker-report-market-closing-roundup-2026-09-08/",
+    "/posts/broker-report-market-closing-roundup-2026-09-10": "/posts/",
   },
   integrations: [
     mdx(),
     sitemap({
       filter: page => {
         if (page.includes("/tags/") || page.endsWith("/tags") || page.endsWith("/tags/")) return false;
+        if (page.includes("/category/") || page.endsWith("/category") || page.endsWith("/category/")) return false;
+        if (page.includes("/chart/") || page.endsWith("/chart") || page.endsWith("/chart/")) return false;
         if (page.includes("/search/") || page.endsWith("/search") || page.endsWith("/search/")) return false;
         if (page.includes("/advisor/") || page.endsWith("/advisor") || page.endsWith("/advisor/")) return false;
         if (page.includes("/crypto-bot/") || page.endsWith("/crypto-bot") || page.endsWith("/crypto-bot/")) return false;
+        if (/\/posts\/\d+\/?$/.test(page)) return false;
         if (config.features?.showArchives === false && page.endsWith("/archives/")) return false;
         return true;
       },

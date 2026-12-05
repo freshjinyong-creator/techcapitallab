@@ -8,6 +8,7 @@ tags: [CPU, AI에이전트, 메타뮤즈, 반도체, 미국주식]
 category: "2. 뉴스 속 경제"
 description: "메타의 AI 에이전트 뮤즈(Muse) 출시로 인공지능 인프라 시장이 GPU 독점 체제에서 CPU와 고성능 메모리의 협업 체제로 전환되는 지각변동을 분석합니다."
 ogImage: "../../assets/images/will-cpu-become-market-leader-ai-agent-meta-muse-og.png"
+author: "FreshJinyong"
 ---
 
 > <strong>30초 핵심 요약</strong><br>

@@ -13,6 +13,8 @@ tags:
   - 키움증권
   - 자산배분
 ogImage: "../../assets/images/kiwoom-etf-pension-strategy-irp-isa-guide-og.png"
+draft: false
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>
@@ -179,8 +181,6 @@ ogImage: "../../assets/images/kiwoom-etf-pension-strategy-irp-isa-guide-og.png"
 ---
 
 ### 함께 읽으면 좋은 관련 분석
-- [AIDC 특별법 통과와 통신 3사 AI 데이터센터 수익화 모델 심층 점검](/posts/aidc-special-act-telecom-trio-data-center-monetization/)
-- [하나증권 2027년 통신장비 쇼티지와 RFHIC·KMW 수혜 분석](/posts/telecom-equipment-shortage-ai-datacenter-hana-report/)
 - [증권사 리서치 리포트 심층 읽기 연구소 카테고리 바로가기](/category/report-lab/)
 
 ---

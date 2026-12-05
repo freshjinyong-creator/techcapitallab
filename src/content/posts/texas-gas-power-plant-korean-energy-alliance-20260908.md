@@ -4,7 +4,7 @@ pubDatetime: 2026-09-08T01:10:00Z
 modDatetime: 2026-09-08T01:10:00Z
 author: "TechCapitalLab"
 featured: true
-draft: false
+draft: true
 tags: [대미투자, 가스발전소, 텍사스, 원자력발전소, AI전력망, 한미경제협력, 에너지인프라]
 category: "2. 뉴스 속 경제"
 description: "한국 기업의 대미 투자 1호 프로젝트로 유력한 30조 원 규모 텍사스 6.3GW 가스복합화력발전소와 후속 대형 원전 8기 협력 방안의 경제적 파급효과와 시공 리스크를 심층 분석합니다."

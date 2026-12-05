@@ -8,6 +8,7 @@ tags: [전력망, AI데이터센터, 전력수요, 증권사리포트, ESS배터
 category: "3. 증권사 리포트 읽기"
 ogImage: "../../assets/images/ai-datacenter-power-demand-2040.jpg"
 description: "하나증권 8월 21일 유틸리티 및 ESS 리포트 분석. 2040년 대한민국 전력소비량 전망치가 최대 885TWh로 대폭 상향된 배경과 AI 데이터센터, 반도체 클러스터, 지역별 도매가격제(LMP) 영향 및 전력망 관련주 투자 체크포인트를 정리합니다."
+author: "FreshJinyong"
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>
@@ -144,7 +145,6 @@ description: "하나증권 8월 21일 유틸리티 및 ESS 리포트 분석. 204
 관련 산업의 세부 리포트 분석과 기업별 가치평가에 대한 추가 정보는 블로그의 다른 리서치 포스트를 참조하시기 바랍니다.
 
 - [증권사 리포트 읽기 카테고리 바로가기](/category/report-lab/)
-- [관련 포스트: 엔비디아 710조 AI 펀드와 데이터센터 리스 시장 분석](/posts/nvidia-710t-gpu-fund-meta-rental/)
 
 ---
 
@@ -155,4 +155,3 @@ description: "하나증권 8월 21일 유틸리티 및 ESS 리포트 분석. 204
 
 ### 💡 함께 읽으면 좋은 연관 칼럼
 * [누가 이 많은 GPU를 다 쓸까? 국내 AI 데이터센터 수요 4단계 레이어와 수익화 전략 분석](/posts/who-uses-all-these-gpus-korean-ai-dc-monetization/)
-* [미 국채금리 폭등에 코스피 사이드카 발동, AI 반도체 폭락 속 증권사가 지목한 수혜주는?](/posts/kospi-crash-us-bond-yield-ai-report-20260819/)

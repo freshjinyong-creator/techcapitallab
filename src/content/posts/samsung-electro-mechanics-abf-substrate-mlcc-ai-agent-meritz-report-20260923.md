@@ -3,7 +3,7 @@ title: "삼성전기 주가 전망: CPU 아래 깔리는 ABF와 옆에 붙는 ML
 pubDatetime: 2026-09-23T01:00:00Z
 modDatetime: 2026-09-23T01:00:00Z
 featured: false
-draft: false
+draft: true
 tags: ["삼성전기", "009150", "MLCC", "ABF기판", "메리츠증권", "양승수", "AI에이전트"]
 category: "3. 증권사 리포트 읽기"
 description: "메타의 AI 에이전트 혁명으로 부상한 CPU 시장에서 삼성전기가 ABF 기판과 초소형 MLCC를 앞세워 3분기 영업이익 6571억 원의 어닝 서프라이즈를 기록할 전망을 분석합니다."
