@@ -211,6 +211,36 @@
       </div>
     </div>
 
+    <div id="cb-shadow-controls" class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-background px-2.5 py-1 font-mono text-[11px] font-bold text-foreground">
+          <span class="inline-block h-0.5 w-4 rounded bg-emerald-400"></span>
+          실전 (Live)
+        </span>
+        <button
+          type="button"
+          data-shadow-toggle="shadow_a"
+          class="cb-shadow-toggle-btn inline-flex items-center gap-1.5 rounded-lg border border-sky-500/60 bg-sky-500/15 px-2.5 py-1 font-mono text-[11px] font-bold text-sky-400 cursor-pointer transition-colors"
+        >
+          <span class="inline-block h-0 w-4 border-t-2 border-dashed border-sky-400"></span>
+          Shadow A
+        </button>
+        <button
+          type="button"
+          data-shadow-toggle="shadow_b"
+          class="cb-shadow-toggle-btn inline-flex items-center gap-1.5 rounded-lg border border-purple-500/60 bg-purple-500/15 px-2.5 py-1 font-mono text-[11px] font-bold text-purple-400 cursor-pointer transition-colors"
+        >
+          <span class="inline-block h-0 w-4 border-t-2 border-dashed border-purple-400"></span>
+          Shadow B
+        </button>
+      </div>
+      <span id="cb-shadow-note" class="text-[11px] text-muted-foreground">
+        섀도우 곡선은 각 시작 시점의 실전 누적 손익에서 분기 표시
+      </span>
+    </div>
+
+    <div id="cb-shadow-summary-grid" class="mt-3 hidden grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+
     <div class="mt-4 relative rounded-xl border border-border/60 bg-background p-3 sm:p-4">
       <div id="cb-chart-container" class="w-full overflow-hidden">
         <div class="py-12 text-center text-xs text-muted-foreground">차트 데이터 로딩 중...</div>
@@ -294,6 +324,8 @@
     let portfolioData = null;
     let currentFilter = "all";
     let currentChartMode = "trades";
+    let showShadowA = true;
+    let showShadowB = true;
     let countdown = 30;
     let timerId = null;
 
@@ -555,9 +587,179 @@
       `;
     }
 
+    const SHADOW_CONFIG = [
+      {
+        id: "shadow_a",
+        label: "Shadow A",
+        color: "#0ea5e9",
+        dash: "6,3",
+        badgeClass: "text-sky-400",
+        ringBg: "rgba(14,165,233,0.18)",
+        isEnabled: () => showShadowA,
+      },
+      {
+        id: "shadow_b",
+        label: "Shadow B",
+        color: "#a855f7",
+        dash: "3,2",
+        badgeClass: "text-purple-400",
+        ringBg: "rgba(168,85,247,0.18)",
+        isEnabled: () => showShadowB,
+      },
+    ];
+
+    function parseKstMs(kstStr) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2}):(\d{2})/.exec(String(kstStr || "").trim());
+      if (!m) return NaN;
+      return Date.UTC(
+        Number(m[1]),
+        Number(m[2]) - 1,
+        Number(m[3]),
+        Number(m[4]),
+        Number(m[5]),
+        Number(m[6])
+      ) - 9 * 3600 * 1000;
+    }
+
+    function buildShadowSeries(data, ascLiveTrades) {
+      if (currentFilter === "legacy") return [];
+      const sbs = data.shadow_bots || {};
+      const out = [];
+      SHADOW_CONFIG.forEach(cfg => {
+        const sb = sbs[cfg.id];
+        if (!sb || !cfg.isEnabled()) return;
+        const startMs = parseKstMs(sb.started_at_kst);
+        const startDateKey = extractDateKey(sb.started_at_kst);
+        let anchorY = 0;
+        if (!Number.isNaN(startMs)) {
+          ascLiveTrades.forEach(tr => {
+            const tm = parseKstMs(tr.closed_at_kst);
+            if (!Number.isNaN(tm) && tm <= startMs) {
+              anchorY = Number((anchorY + Number(tr.net_pnl_usdt || 0)).toFixed(4));
+            }
+          });
+        }
+        const pts = [
+          {
+            isStart: true,
+            seq: 0,
+            sym: "-",
+            dir: "",
+            exitLabel: "추적 시작",
+            pnl: 0,
+            ownCum: 0,
+            yVal: Number(anchorY.toFixed(4)),
+            t: sb.started_at_kst || "-",
+            ms: startMs,
+            dateKey: startDateKey,
+          },
+        ];
+        let ownCum = 0;
+        (sb.trades || []).forEach(tr => {
+          const pnl = Number(tr.net_pnl_usdt || 0);
+          ownCum = Number((ownCum + pnl).toFixed(4));
+          pts.push({
+            isStart: false,
+            seq: tr.seq,
+            sym: tr.symbol || "-",
+            dir: tr.direction || "",
+            exitLabel: tr.exit_label || "-",
+            pnl,
+            ownCum,
+            yVal: Number((anchorY + ownCum).toFixed(4)),
+            t: tr.closed_at_kst || "-",
+            ms: parseKstMs(tr.closed_at_kst),
+            dateKey: extractDateKey(tr.closed_at_kst),
+          });
+        });
+        out.push({
+          ...cfg,
+          sb,
+          startMs,
+          startDateKey,
+          anchorY: Number(anchorY.toFixed(4)),
+          pts,
+        });
+      });
+      return out;
+    }
+
+    function renderShadowSummary(data) {
+      const grid = document.getElementById("cb-shadow-summary-grid");
+      const controls = document.getElementById("cb-shadow-controls");
+      const note = document.getElementById("cb-shadow-note");
+      if (!grid) return;
+
+      const sbs = data.shadow_bots || {};
+      const available = SHADOW_CONFIG.filter(cfg => Boolean(sbs[cfg.id]));
+      if (controls) {
+        controls.classList.toggle("hidden", available.length === 0);
+      }
+      if (note) {
+        note.textContent =
+          currentFilter === "legacy"
+            ? "이전 봇 필터에서는 섀도우 오버레이를 표시하지 않습니다"
+            : "섀도우 곡선은 각 시작 시점의 실전 누적 손익에서 분기 표시";
+      }
+
+      if (available.length === 0) {
+        grid.classList.add("hidden");
+        grid.innerHTML = "";
+        return;
+      }
+
+      const b31Asc = [...(data.trades || [])]
+        .filter(t => t.bot_id === "bot31")
+        .reverse();
+
+      grid.classList.remove("hidden");
+      grid.innerHTML = available
+        .map(cfg => {
+          const sb = sbs[cfg.id];
+          const startDate = fmtShortDate(extractDateKey(sb.started_at_kst));
+          const startMs = parseKstMs(sb.started_at_kst);
+          let liveSinceStart = 0;
+          if (!Number.isNaN(startMs)) {
+            b31Asc.forEach(tr => {
+              const tm = parseKstMs(tr.closed_at_kst);
+              if (!Number.isNaN(tm) && tm > startMs) {
+                liveSinceStart += Number(tr.net_pnl_usdt || 0);
+              }
+            });
+          }
+          liveSinceStart = Number(liveSinceStart.toFixed(4));
+          const shRealized = Number(sb.realized_pnl_usdt || 0);
+          const diffVsLive = Number((shRealized - liveSinceStart).toFixed(4));
+
+          return `
+            <div class="rounded-xl border border-border/60 bg-background p-3">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="inline-block h-2 w-2 rounded-full" style="background:${cfg.color}"></span>
+                  <span class="text-xs font-extrabold ${cfg.badgeClass}">${cfg.label} (모의)</span>
+                </div>
+                <span class="text-[10px] font-mono text-muted-foreground">${startDate} 시작 · 보유 ${sb.open_count ?? 0}건</span>
+              </div>
+              <div class="mt-2 flex flex-wrap items-baseline justify-between gap-2 font-mono">
+                <span class="text-[11px] text-muted-foreground">
+                  ${sb.total_trades ?? 0}전 ${sb.wins ?? 0}승 ${sb.losses ?? 0}패 · WR ${Number(sb.win_rate_pct || 0).toFixed(1)}% · PF ${Number(sb.profit_factor || 0).toFixed(2)}
+                </span>
+                <span class="text-xs font-extrabold ${pnlColorClass(shRealized)}">${fmtUsd(shRealized, true)}</span>
+              </div>
+              <div class="mt-1 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-muted-foreground">
+                <span>가상자산 ${fmtUsd(sb.equity)} (${fmtPct(sb.cum_roi_pct, true)})</span>
+                <span>실전 대비: <span class="font-bold ${pnlColorClass(diffVsLive)}">${fmtUsd(diffVsLive, true)}</span></span>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
     function renderEquityChart(data) {
       const filteredDesc = filterTrades(data.trades || [], currentFilter);
       const asc = [...filteredDesc].reverse();
+      const shadowSeries = buildShadowSeries(data, asc);
       const container = document.getElementById("cb-chart-container");
       const statEl = document.getElementById("cb-chart-stat");
       const subtitleEl = document.getElementById("cb-chart-subtitle");
@@ -581,13 +783,11 @@
 
       if (currentChartMode === "daily") {
         if (subtitleEl) {
-          subtitleEl.textContent = "선택된 필터 기준 일자별 실현 손익 막대 및 누적 손익 곡선 ($)";
+          subtitleEl.textContent = "선택된 필터 기준 일자별 실현 손익 막대 및 누적 손익 곡선 ($) · 섀도우 점선 오버레이";
         }
 
         const dayMap = new Map();
-        asc.forEach(tr => {
-          const dateKey = extractDateKey(tr.closed_at_kst) || "기타";
-          const pnl = Number(tr.net_pnl_usdt || 0);
+        const ensureDay = dateKey => {
           let entry = dayMap.get(dateKey);
           if (!entry) {
             entry = {
@@ -601,23 +801,93 @@
             };
             dayMap.set(dateKey, entry);
           }
+          return entry;
+        };
+
+        asc.forEach(tr => {
+          const dateKey = extractDateKey(tr.closed_at_kst) || "기타";
+          const pnl = Number(tr.net_pnl_usdt || 0);
+          const entry = ensureDay(dateKey);
           entry.count += 1;
           if (pnl > 0) entry.wins += 1;
           else entry.losses += 1;
           entry.dailyPnl = Number((entry.dailyPnl + pnl).toFixed(4));
         });
 
+        shadowSeries.forEach(sh => {
+          if (sh.startDateKey) ensureDay(sh.startDateKey);
+          sh.pts.forEach(pt => {
+            if (pt.dateKey) ensureDay(pt.dateKey);
+          });
+        });
+
+        const sortedKeys = Array.from(dayMap.keys()).sort();
         let cum = 0;
-        const days = Array.from(dayMap.values());
-        days.forEach(d => {
+        const days = sortedKeys.map(k => {
+          const d = dayMap.get(k);
           cum = Number((cum + d.dailyPnl).toFixed(4));
           d.cum = cum;
+          return d;
+        });
+
+        // Build per-shadow daily cumulative points aligned to union date keys
+        const shadowDailyMap = new Map();
+        const shadowDailyPlots = shadowSeries.map(sh => {
+          const shByDate = new Map();
+          sh.pts.slice(1).forEach(pt => {
+            if (!pt.dateKey) return;
+            let row = shByDate.get(pt.dateKey);
+            if (!row) {
+              row = { dailyPnl: 0, count: 0, wins: 0, losses: 0 };
+              shByDate.set(pt.dateKey, row);
+            }
+            row.dailyPnl = Number((row.dailyPnl + pt.pnl).toFixed(4));
+            row.count += 1;
+            if (pt.pnl > 0) row.wins += 1;
+            else row.losses += 1;
+          });
+
+          let ownCum = 0;
+          const dPts = [];
+          days.forEach((d, dayIdx) => {
+            if (sh.startDateKey && d.dateKey < sh.startDateKey) return;
+            const hit = shByDate.get(d.dateKey) || { dailyPnl: 0, count: 0, wins: 0, losses: 0 };
+            ownCum = Number((ownCum + hit.dailyPnl).toFixed(4));
+            const yVal = Number((sh.anchorY + ownCum).toFixed(4));
+            const dp = {
+              dayIdx,
+              dateKey: d.dateKey,
+              isStart: d.dateKey === sh.startDateKey,
+              dailyPnl: hit.dailyPnl,
+              count: hit.count,
+              wins: hit.wins,
+              losses: hit.losses,
+              ownCum,
+              yVal,
+            };
+            dPts.push(dp);
+            if (!shadowDailyMap.has(d.dateKey)) shadowDailyMap.set(d.dateKey, []);
+            shadowDailyMap.get(d.dateKey).push({ label: sh.label, badgeClass: sh.badgeClass, ownCum, yVal });
+          });
+          return { ...sh, dPts };
         });
 
         const finalCum = days[days.length - 1].cum;
-        statEl.innerHTML = `총 ${days.length}일 (${asc.length}건) 누적: <span class="${pnlColorClass(finalCum)}">${fmtUsd(finalCum, true)}</span>`;
+        const statParts = [
+          `총 ${days.length}일 (${asc.length}건) 실전: <span class="${pnlColorClass(finalCum)}">${fmtUsd(finalCum, true)}</span>`,
+        ];
+        shadowDailyPlots.forEach(sh => {
+          const ownFinal = sh.dPts.length > 0 ? sh.dPts[sh.dPts.length - 1].ownCum : 0;
+          statParts.push(
+            `<span class="${sh.badgeClass}">${sh.label}</span>: <span class="${pnlColorClass(ownFinal)}">${fmtUsd(ownFinal, true)}</span>`
+          );
+        });
+        statEl.innerHTML = statParts.join(" · ");
 
         const vals = [...days.map(d => d.cum), ...days.map(d => d.dailyPnl)];
+        shadowDailyPlots.forEach(sh => {
+          sh.dPts.forEach(dp => vals.push(dp.yVal));
+        });
         let minV = Math.min(0, ...vals);
         let maxV = Math.max(0, ...vals);
         if (maxV - minV < 0.5) {
@@ -668,6 +938,30 @@
           })
           .join("");
 
+        const shadowSvgHtml = shadowDailyPlots
+          .map((sh, sIdx) => {
+            if (sh.dPts.length === 0) return "";
+            const lineHtml =
+              sh.dPts.length >= 2
+                ? `<polyline fill="none" stroke="${sh.color}" stroke-width="2" stroke-dasharray="${sh.dash}" stroke-linejoin="round" stroke-linecap="round" points="${sh.dPts
+                    .map(dp => `${xOf(dp.dayIdx).toFixed(1)},${yOf(dp.yVal).toFixed(1)}`)
+                    .join(" ")}" />`
+                : "";
+            const dotsHtml = sh.dPts
+              .map((dp, pIdx) => {
+                const cx = xOf(dp.dayIdx).toFixed(1);
+                const cy = yOf(dp.yVal).toFixed(1);
+                const ring = dp.isStart
+                  ? `<circle cx="${cx}" cy="${cy}" r="6" fill="${sh.ringBg}" stroke="${sh.color}" stroke-width="1.5" />`
+                  : "";
+                const r = dp.count > 0 || dp.isStart ? "3.5" : "2.4";
+                return `${ring}<circle cx="${cx}" cy="${cy}" r="${r}" fill="${sh.color}" stroke="#0f172a" stroke-width="1" class="cb-chart-shadow-day-el cursor-pointer" data-sh-idx="${sIdx}" data-dp-idx="${pIdx}" />`;
+              })
+              .join("");
+            return lineHtml + dotsHtml;
+          })
+          .join("");
+
         let lastLabelX = -Infinity;
         const xLabelsHtml = days
           .map((d, i) => {
@@ -686,6 +980,7 @@
             ${barsHtml}
             <polyline fill="none" stroke="${lineColor}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="${polyPts}" />
             ${pointsHtml}
+            ${shadowSvgHtml}
             ${xLabelsHtml}
           </svg>
         `;
@@ -693,10 +988,35 @@
         const showDayTooltip = el => {
           const d = days[Number(el.getAttribute("data-day-idx"))];
           if (!d) return;
+          let extra = "";
+          const shRows = shadowDailyMap.get(d.dateKey) || [];
+          if (shRows.length > 0) {
+            extra =
+              " | " +
+              shRows
+                .map(
+                  r =>
+                    `<span class="${r.badgeClass}">${r.label}</span>: <span class="${pnlColorClass(r.ownCum)}">${fmtUsd(r.ownCum, true)}</span>`
+                )
+                .join(" · ");
+          }
           tooltipEl.innerHTML =
             `<strong>${d.dateKey}</strong> | ` +
             `일일 손익: <span class="${pnlColorClass(d.dailyPnl)}">${fmtUsd(d.dailyPnl, true)}</span> (${d.count}건: ${d.wins}승 ${d.losses}패) | ` +
-            `누적: <span class="${pnlColorClass(d.cum)}">${fmtUsd(d.cum, true)}</span>`;
+            `누적: <span class="${pnlColorClass(d.cum)}">${fmtUsd(d.cum, true)}</span>${extra}`;
+          tooltipEl.classList.remove("hidden");
+        };
+
+        const showShadowDayTooltip = el => {
+          const sh = shadowDailyPlots[Number(el.getAttribute("data-sh-idx"))];
+          if (!sh) return;
+          const dp = sh.dPts[Number(el.getAttribute("data-dp-idx"))];
+          if (!dp) return;
+          tooltipEl.innerHTML =
+            `<strong class="${sh.badgeClass}">[${sh.label}]</strong> ${dp.dateKey} | ` +
+            `일일: <span class="${pnlColorClass(dp.dailyPnl)}">${fmtUsd(dp.dailyPnl, true)}</span> (${dp.count}건: ${dp.wins}승 ${dp.losses}패) | ` +
+            `섀도우 누적: <span class="${pnlColorClass(dp.ownCum)}">${fmtUsd(dp.ownCum, true)}</span> | ` +
+            `분기점 기준: <span class="${pnlColorClass(dp.yVal)}">${fmtUsd(dp.yVal, true)}</span>`;
           tooltipEl.classList.remove("hidden");
         };
 
@@ -704,15 +1024,19 @@
           el.addEventListener("mouseenter", () => showDayTooltip(el));
           el.addEventListener("click", () => showDayTooltip(el));
         });
+        container.querySelectorAll(".cb-chart-shadow-day-el").forEach(el => {
+          el.addEventListener("mouseenter", () => showShadowDayTooltip(el));
+          el.addEventListener("click", () => showShadowDayTooltip(el));
+        });
         return;
       }
 
       if (subtitleEl) {
-        subtitleEl.textContent = "선택된 필터 기준 청산 거래 누적 손익 ($) · X축 날짜 경계 표시";
+        subtitleEl.textContent = "선택된 필터 기준 청산 거래 누적 손익 ($) · X축 날짜 경계 표시 · 섀도우 점선 오버레이";
       }
 
       let cum = 0;
-      const pts = [{ idx: 0, label: "시작", bot: "-", sym: "-", pnl: 0, cum: 0, t: "-", dateKey: "" }];
+      const pts = [{ idx: 0, label: "시작", bot: "-", sym: "-", pnl: 0, cum: 0, t: "-", ms: NaN, dateKey: "" }];
       asc.forEach((tr, i) => {
         cum = Number((cum + Number(tr.net_pnl_usdt || 0)).toFixed(4));
         pts.push({
@@ -723,14 +1047,28 @@
           pnl: Number(tr.net_pnl_usdt || 0),
           cum,
           t: tr.closed_at_kst,
+          ms: parseKstMs(tr.closed_at_kst),
           dateKey: extractDateKey(tr.closed_at_kst),
         });
       });
 
       const finalCum = pts[pts.length - 1].cum;
-      statEl.innerHTML = `거래 ${asc.length}건 누적: <span class="${pnlColorClass(finalCum)}">${fmtUsd(finalCum, true)}</span>`;
+      const statParts = [
+        `실전 ${asc.length}건 누적: <span class="${pnlColorClass(finalCum)}">${fmtUsd(finalCum, true)}</span>`,
+      ];
+      shadowSeries.forEach(sh => {
+        const ownFinal = sh.pts.length > 0 ? sh.pts[sh.pts.length - 1].ownCum : 0;
+        const cnt = Math.max(0, sh.pts.length - 1);
+        statParts.push(
+          `<span class="${sh.badgeClass}">${sh.label}</span> (${cnt}건): <span class="${pnlColorClass(ownFinal)}">${fmtUsd(ownFinal, true)}</span>`
+        );
+      });
+      statEl.innerHTML = statParts.join(" · ");
 
       const vals = pts.map(p => p.cum);
+      shadowSeries.forEach(sh => {
+        sh.pts.forEach(p => vals.push(p.yVal));
+      });
       let minV = Math.min(0, ...vals);
       let maxV = Math.max(0, ...vals);
       if (maxV - minV < 0.5) {
@@ -739,9 +1077,46 @@
       }
       const rangeV = maxV - minV;
 
-      const xOf = i => padL + (pts.length > 1 ? (i / (pts.length - 1)) * plotW : plotW / 2);
+      const lastLiveMs = pts.length > 1 ? pts[pts.length - 1].ms : NaN;
+      const postLiveSet = new Set();
+      if (!Number.isNaN(lastLiveMs)) {
+        shadowSeries.forEach(sh => {
+          sh.pts.forEach(p => {
+            if (!Number.isNaN(p.ms) && p.ms > lastLiveMs) postLiveSet.add(p.ms);
+          });
+        });
+      }
+      const uniquePostLiveMs = Array.from(postLiveSet).sort((a, b) => a - b);
+      const extraSteps = Math.min(uniquePostLiveMs.length, 8);
+      const maxPostLiveMs = uniquePostLiveMs.length > 0 ? uniquePostLiveMs[uniquePostLiveMs.length - 1] : lastLiveMs;
+      const totalDenom = Math.max(1, pts.length - 1 + extraSteps);
+
+      const xOf = i => padL + (i / totalDenom) * plotW;
       const yOf = v => padT + ((maxV - v) / rangeV) * plotH;
       const zeroY = yOf(0);
+
+      const mapMsToX = ms => {
+        const lastIdx = pts.length - 1;
+        if (pts.length <= 1 || Number.isNaN(ms)) return xOf(lastIdx);
+        const firstMs = pts[1].ms;
+        if (!Number.isNaN(firstMs) && ms <= firstMs) return xOf(1);
+        if (!Number.isNaN(lastLiveMs) && ms >= lastLiveMs) {
+          if (extraSteps > 0 && maxPostLiveMs > lastLiveMs) {
+            const frac = (ms - lastLiveMs) / (maxPostLiveMs - lastLiveMs);
+            return xOf(lastIdx + Math.max(0, Math.min(1, frac)) * extraSteps);
+          }
+          return xOf(lastIdx);
+        }
+        for (let i = 1; i < lastIdx; i += 1) {
+          const t0 = pts[i].ms;
+          const t1 = pts[i + 1].ms;
+          if (!Number.isNaN(t0) && !Number.isNaN(t1) && ms >= t0 && ms <= t1) {
+            const frac = t1 > t0 ? (ms - t0) / (t1 - t0) : 0;
+            return xOf(i + frac);
+          }
+        }
+        return xOf(lastIdx);
+      };
 
       const polyPts = pts.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.cum).toFixed(1)}`).join(" ");
       const areaPts = `${xOf(0).toFixed(1)},${zeroY.toFixed(1)} ${polyPts} ${xOf(pts.length - 1).toFixed(1)},${zeroY.toFixed(1)}`;
@@ -803,6 +1178,38 @@
         })
         .join("");
 
+      const shadowSvgHtml = shadowSeries
+        .map((sh, sIdx) => {
+          const mapped = sh.pts.map((p, pIdx) => ({
+            p,
+            pIdx,
+            x: mapMsToX(p.ms),
+            y: yOf(p.yVal),
+          }));
+          const lineHtml =
+            mapped.length >= 2
+              ? `<polyline fill="none" stroke="${sh.color}" stroke-width="2" stroke-dasharray="${sh.dash}" stroke-linejoin="round" stroke-linecap="round" points="${mapped
+                  .map(m => `${m.x.toFixed(1)},${m.y.toFixed(1)}`)
+                  .join(" ")}" />`
+              : "";
+          const sr = mapped.length > 80 ? "2.3" : "3.2";
+          const ptsHtml = mapped
+            .map(m => {
+              const cx = m.x.toFixed(1);
+              const cy = m.y.toFixed(1);
+              if (m.p.isStart) {
+                return (
+                  `<circle cx="${cx}" cy="${cy}" r="6" fill="${sh.ringBg}" stroke="${sh.color}" stroke-width="1.6" class="cb-chart-shadow-pt cursor-pointer" data-sh-idx="${sIdx}" data-sp-idx="${m.pIdx}" />` +
+                  `<circle cx="${cx}" cy="${cy}" r="2.6" fill="${sh.color}" pointer-events="none" />`
+                );
+              }
+              return `<circle cx="${cx}" cy="${cy}" r="${sr}" fill="${sh.color}" stroke="#0f172a" stroke-width="0.9" class="cb-chart-shadow-pt cursor-pointer" data-sh-idx="${sIdx}" data-sp-idx="${m.pIdx}" />`;
+            })
+            .join("");
+          return lineHtml + ptsHtml;
+        })
+        .join("");
+
       container.innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto select-none">
           ${gridHtml}
@@ -812,6 +1219,7 @@
           <polygon points="${areaPts}" fill="${fillColor}" />
           <polyline fill="none" stroke="${lineColor}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="${polyPts}" />
           ${circlesHtml}
+          ${shadowSvgHtml}
           ${xLabelsHtml}
         </svg>
       `;
@@ -827,9 +1235,34 @@
         tooltipEl.classList.remove("hidden");
       };
 
+      const showShadowTooltip = el => {
+        const sh = shadowSeries[Number(el.getAttribute("data-sh-idx"))];
+        if (!sh) return;
+        const sp = sh.pts[Number(el.getAttribute("data-sp-idx"))];
+        if (!sp) return;
+        if (sp.isStart) {
+          tooltipEl.innerHTML =
+            `<strong class="${sh.badgeClass}">[${sh.label}]</strong> 추적 시작 | ` +
+            `분기점 실전 누적: <span class="${pnlColorClass(sp.yVal)}">${fmtUsd(sp.yVal, true)}</span> ` +
+            `<span class="text-muted-foreground">(${sp.t})</span>`;
+        } else {
+          tooltipEl.innerHTML =
+            `<strong class="${sh.badgeClass}">[${sh.label}]</strong> #${sp.seq} ${sp.sym} ${sp.dir} | ` +
+            `건별: <span class="${pnlColorClass(sp.pnl)}">${fmtUsd(sp.pnl, true)}</span> | ` +
+            `섀도우 누적: <span class="${pnlColorClass(sp.ownCum)}">${fmtUsd(sp.ownCum, true)}</span> | ` +
+            `분기점 기준: <span class="${pnlColorClass(sp.yVal)}">${fmtUsd(sp.yVal, true)}</span> ` +
+            `<span class="text-muted-foreground">(${sp.t})</span>`;
+        }
+        tooltipEl.classList.remove("hidden");
+      };
+
       container.querySelectorAll(".cb-chart-pt").forEach(el => {
         el.addEventListener("mouseenter", () => showTradeTooltip(el));
         el.addEventListener("click", () => showTradeTooltip(el));
+      });
+      container.querySelectorAll(".cb-chart-shadow-pt").forEach(el => {
+        el.addEventListener("mouseenter", () => showShadowTooltip(el));
+        el.addEventListener("click", () => showShadowTooltip(el));
       });
     }
 
@@ -874,6 +1307,7 @@
       if (!portfolioData) return;
       renderAccountAndSummary(portfolioData);
       renderOpenPositions(portfolioData);
+      renderShadowSummary(portfolioData);
       renderEquityChart(portfolioData);
       renderTradesTable(portfolioData);
     }
@@ -917,6 +1351,31 @@
             ? "cb-chart-mode-btn rounded-lg border border-accent bg-accent px-2.5 py-1 text-xs font-bold text-white cursor-pointer transition-colors"
             : "cb-chart-mode-btn rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-bold text-muted-foreground hover:text-foreground cursor-pointer transition-colors";
         });
+        if (portfolioData) renderEquityChart(portfolioData);
+      });
+    });
+
+    function syncShadowToggleBtns() {
+      document.querySelectorAll(".cb-shadow-toggle-btn").forEach(btn => {
+        const sid = btn.getAttribute("data-shadow-toggle");
+        if (sid === "shadow_a") {
+          btn.className = showShadowA
+            ? "cb-shadow-toggle-btn inline-flex items-center gap-1.5 rounded-lg border border-sky-500/60 bg-sky-500/15 px-2.5 py-1 font-mono text-[11px] font-bold text-sky-400 cursor-pointer transition-colors"
+            : "cb-shadow-toggle-btn inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1 font-mono text-[11px] font-bold text-muted-foreground opacity-60 cursor-pointer transition-colors";
+        } else if (sid === "shadow_b") {
+          btn.className = showShadowB
+            ? "cb-shadow-toggle-btn inline-flex items-center gap-1.5 rounded-lg border border-purple-500/60 bg-purple-500/15 px-2.5 py-1 font-mono text-[11px] font-bold text-purple-400 cursor-pointer transition-colors"
+            : "cb-shadow-toggle-btn inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1 font-mono text-[11px] font-bold text-muted-foreground opacity-60 cursor-pointer transition-colors";
+        }
+      });
+    }
+
+    document.querySelectorAll(".cb-shadow-toggle-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sid = btn.getAttribute("data-shadow-toggle");
+        if (sid === "shadow_a") showShadowA = !showShadowA;
+        else if (sid === "shadow_b") showShadowB = !showShadowB;
+        syncShadowToggleBtns();
         if (portfolioData) renderEquityChart(portfolioData);
       });
     });
