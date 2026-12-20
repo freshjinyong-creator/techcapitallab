@@ -74,7 +74,7 @@
       </div>
 
       <div class="rounded-xl border border-border/60 bg-background p-3">
-        <div class="text-[11px] text-muted-foreground">Bot 31 누적 손익</div>
+        <div id="cb-kpi-cum-label" class="text-[11px] text-muted-foreground">현재 봇 누적 손익</div>
         <div id="cb-cum-pnl" class="mt-1 text-lg font-extrabold font-mono">-</div>
         <div id="cb-cum-roi" class="mt-0.5 text-[11px] font-mono text-muted-foreground">
           수익률: -
@@ -92,13 +92,13 @@
       <div class="rounded-xl border border-border/60 bg-background p-3">
         <div class="text-[11px] text-muted-foreground">실현 누적 순손익</div>
         <div id="cb-realized-pnl" class="mt-1 text-lg font-extrabold font-mono">-</div>
-        <div class="mt-0.5 text-[11px] font-mono text-muted-foreground">Bot 31 확정 손익</div>
+        <div id="cb-kpi-rpnl-sub" class="mt-0.5 text-[11px] font-mono text-muted-foreground">확정 손익</div>
       </div>
 
       <div class="rounded-xl border border-border/60 bg-background p-3">
         <div class="text-[11px] text-muted-foreground">누적 수수료</div>
         <div id="cb-total-fee" class="mt-1 text-lg font-extrabold font-mono">-</div>
-        <div class="mt-0.5 text-[11px] font-mono text-muted-foreground">Bot 31 왕복 수수료</div>
+        <div id="cb-kpi-fee-sub" class="mt-0.5 text-[11px] font-mono text-muted-foreground">왕복 수수료</div>
       </div>
     </div>
   </section>
@@ -111,7 +111,7 @@
           <span class="text-[11px] font-mono uppercase tracking-wider text-accent font-bold">
             CURRENT ACTIVE BOT
           </span>
-          <h3 id="cb-b31-title" class="text-base font-bold mt-0.5">Bot 31 단독 성적</h3>
+          <h3 id="cb-b31-title" class="text-base font-bold mt-0.5">현재 가동 봇 단독 성적</h3>
         </div>
         <span
           id="cb-b31-pf"
@@ -152,7 +152,7 @@
           총 -건
         </span>
       </div>
-      <div id="cb-bot-breakdown" class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+      <div id="cb-bot-breakdown" class="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
         <div class="rounded-xl border border-border/60 bg-background p-3 text-xs text-muted-foreground">
           불러오는 중...
         </div>
@@ -209,6 +209,37 @@
           </button>
         </div>
       </div>
+    </div>
+
+    <div class="mt-3 flex flex-wrap items-center gap-1.5" role="tablist" aria-label="차트 봇 필터">
+      <button
+        type="button"
+        data-filter="all"
+        class="cb-filter-tab rounded-lg border border-accent bg-accent px-3 py-1.5 text-xs font-bold text-white cursor-pointer transition-colors"
+      >
+        전체 매매 보기
+      </button>
+      <button
+        type="button"
+        data-filter="bot32"
+        class="cb-filter-tab rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+      >
+        Bot 32 (현재 가동)
+      </button>
+      <button
+        type="button"
+        data-filter="bot31"
+        class="cb-filter-tab rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+      >
+        Bot 31 (이전)
+      </button>
+      <button
+        type="button"
+        data-filter="legacy"
+        class="cb-filter-tab rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+      >
+        이전 봇 (Bot 29 · Bot 9)
+      </button>
     </div>
 
     <div id="cb-shadow-controls" class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -272,10 +303,17 @@
         </button>
         <button
           type="button"
+          data-filter="bot32"
+          class="cb-filter-tab rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+        >
+          Bot 32 (현재 가동)
+        </button>
+        <button
+          type="button"
           data-filter="bot31"
           class="cb-filter-tab rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
         >
-          Bot 31 (현재 가동)
+          Bot 31 (이전)
         </button>
         <button
           type="button"
@@ -388,6 +426,9 @@
     }
 
     function botBadgeHtml(botId, botLabel) {
+      if (botId === "bot32") {
+        return `<span class="inline-flex items-center rounded-md bg-cyan-500/15 border border-cyan-500/30 px-2 py-0.5 text-[11px] font-bold text-cyan-400">[${botLabel}]</span>`;
+      }
       if (botId === "bot31") {
         return `<span class="inline-flex items-center rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[11px] font-bold text-emerald-400">[${botLabel}]</span>`;
       }
@@ -406,6 +447,7 @@
 
     function filterTrades(trades, filterKey) {
       if (!Array.isArray(trades)) return [];
+      if (filterKey === "bot32") return trades.filter(t => t.bot_id === "bot32");
       if (filterKey === "bot31") return trades.filter(t => t.bot_id === "bot31");
       if (filterKey === "legacy") return trades.filter(t => t.bot_id === "bot29" || t.bot_id === "bot9");
       return trades;
@@ -413,11 +455,19 @@
 
     function renderAccountAndSummary(data) {
       const acc = data.account || {};
-      const b31 = data.bot31_stats || {};
+      const b31 = data.active_bot_stats || data.bot31_stats || {};
       const all = data.all_bots_summary || {};
       const byBot = all.by_bot || {};
+      const activeId = acc.active_bot_id || "bot31";
+      const activeLabel = acc.active_bot_label || (activeId === "bot32" ? "Bot 32" : "Bot 31");
 
-      document.getElementById("cb-bot-badge").textContent = acc.bot_display || "Bot 31";
+      document.getElementById("cb-bot-badge").textContent = acc.bot_display || activeLabel;
+      const kpiCumLbl = document.getElementById("cb-kpi-cum-label");
+      if (kpiCumLbl) kpiCumLbl.textContent = `${activeLabel} 누적 손익`;
+      const kpiRpnlSub = document.getElementById("cb-kpi-rpnl-sub");
+      if (kpiRpnlSub) kpiRpnlSub.textContent = `${activeLabel} 확정 손익`;
+      const kpiFeeSub = document.getElementById("cb-kpi-fee-sub");
+      if (kpiFeeSub) kpiFeeSub.textContent = `${activeLabel} 왕복 수수료`;
       const statusEl = document.getElementById("cb-live-status");
       if (acc.circuit_breaker_tripped || acc.hard_floor_tripped) {
         statusEl.textContent = "리스크 보호 정지";
@@ -437,7 +487,7 @@
         `슬롯: ${acc.open_count ?? 0} / ${acc.max_slots ?? 4} | ${acc.leverage ?? 2}x`;
       document.getElementById("cb-updated-at").textContent = `최종 갱신: ${acc.updated_at_kst || "-"}`;
       document.getElementById("cb-last-scan").textContent = `최근 스캔: ${acc.last_scan_kst || "-"}`;
-      document.getElementById("cb-next-close").textContent = `다음 15m 마감: ${acc.next_15m_close_kst || "-"}`;
+      document.getElementById("cb-next-close").textContent = activeId === "bot32" ? `다음 점검: ${acc.next_15m_close_kst || "-"}` : `다음 15m 마감: ${acc.next_15m_close_kst || "-"}`;
 
       // KPIs
       document.getElementById("cb-equity").textContent = fmtUsd(acc.equity);
@@ -480,6 +530,7 @@
         `총 ${all.total_trades ?? 0}건 (승률 ${Number(all.win_rate_pct || 0).toFixed(1)}%)`;
 
       const botOrder = [
+        { id: "bot32", label: "Bot 32" },
         { id: "bot31", label: "Bot 31" },
         { id: "bot29", label: "Bot 29" },
         { id: "bot9", label: "Bot 9" },
@@ -502,13 +553,15 @@
         })
         .join("");
 
-      // Update filter tab counts
+      // Update filter tab counts across ALL synchronized tab bars (chart + table)
       const allTrades = data.trades || [];
+      const b32Count = allTrades.filter(t => t.bot_id === "bot32").length;
       const b31Count = allTrades.filter(t => t.bot_id === "bot31").length;
       const legCount = allTrades.filter(t => t.bot_id === "bot29" || t.bot_id === "bot9").length;
-      document.querySelector('[data-filter="all"]').textContent = `전체 매매 보기 (${allTrades.length})`;
-      document.querySelector('[data-filter="bot31"]').textContent = `Bot 31 (현재 가동) (${b31Count})`;
-      document.querySelector('[data-filter="legacy"]').textContent = `이전 봇 (Bot 29 · Bot 9) (${legCount})`;
+      document.querySelectorAll('[data-filter="all"]').forEach(el => { el.textContent = `전체 매매 보기 (${allTrades.length})`; });
+      document.querySelectorAll('[data-filter="bot32"]').forEach(el => { el.textContent = `Bot 32 (현재 가동) (${b32Count})`; });
+      document.querySelectorAll('[data-filter="bot31"]').forEach(el => { el.textContent = `Bot 31 (이전) (${b31Count})`; });
+      document.querySelectorAll('[data-filter="legacy"]').forEach(el => { el.textContent = `이전 봇 (Bot 29 · Bot 9) (${legCount})`; });
     }
 
     function renderOpenPositions(data) {
@@ -622,7 +675,7 @@
     }
 
     function buildShadowSeries(data, ascLiveTrades) {
-      if (currentFilter === "legacy") return [];
+      if (currentFilter === "legacy" || currentFilter === "bot32") return [];
       const sbs = data.shadow_bots || {};
       const out = [];
       SHADOW_CONFIG.forEach(cfg => {
@@ -697,8 +750,8 @@
       }
       if (note) {
         note.textContent =
-          currentFilter === "legacy"
-            ? "이전 봇 필터에서는 섀도우 오버레이를 표시하지 않습니다"
+          currentFilter === "legacy" || currentFilter === "bot32"
+            ? "현재 필터에서는 Bot 31 섀도우 오버레이를 표시하지 않습니다"
             : "섀도우 곡선은 각 시작 시점의 실전 누적 손익에서 분기 표시";
       }
 
@@ -767,6 +820,52 @@
       tooltipEl.classList.add("hidden");
 
       if (asc.length === 0) {
+        if (currentFilter === "bot32") {
+          const openB32 = (data.open_positions || []).filter(p => p.bot_id === "bot32");
+          const totalUpnl = Number(openB32.reduce((acc, p) => acc + Number(p.unrealized_pnl || 0), 0).toFixed(4));
+          if (subtitleEl) {
+            subtitleEl.textContent = "Bot 32 단독 그래프 · 첫 청산 전에는 시작점($0.00) 대비 실시간 미실현 손익을 표시합니다";
+          }
+          statEl.innerHTML = `Bot 32 청산 0건 | 보유 ${openB32.length}건 미실현: <span class="${pnlColorClass(totalUpnl)}">${fmtUsd4(totalUpnl, true)}</span>`;
+          const W0 = 800;
+          const H0 = 240;
+          const pL = 60;
+          const pR = 28;
+          const pT = 24;
+          const pB = 34;
+          const pW = W0 - pL - pR;
+          const pH = H0 - pT - pB;
+          const span = Math.max(0.25, Math.abs(totalUpnl) * 1.6);
+          const minV0 = -span;
+          const maxV0 = span;
+          const yOf0 = v => pT + ((maxV0 - v) / (maxV0 - minV0)) * pH;
+          const xStart = pL + 40;
+          const xEnd = W0 - pR - 40;
+          const yZero = yOf0(0);
+          const yNow = yOf0(totalUpnl);
+          const lineCol = totalUpnl >= 0 ? "#06b6d4" : "#f43f5e";
+          const yTicks0 = [maxV0, 0, minV0];
+          const grid0 = yTicks0
+            .map(v => {
+              const yy = yOf0(v).toFixed(1);
+              return `<line x1="${pL}" y1="${yy}" x2="${W0 - pR}" y2="${yy}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3" />` +
+                     `<text x="${pL - 8}" y="${Number(yy) + 4}" text-anchor="end" font-size="10" fill="currentColor" fill-opacity="0.6" font-family="monospace">${fmtUsd(v, true)}</text>`;
+            })
+            .join("");
+          container.innerHTML = `
+            <svg viewBox="0 0 ${W0} ${H0}" class="w-full h-auto select-none">
+              ${grid0}
+              <line x1="${pL}" y1="${yZero.toFixed(1)}" x2="${W0 - pR}" y2="${yZero.toFixed(1)}" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" />
+              <line x1="${xStart}" y1="${yZero.toFixed(1)}" x2="${xEnd}" y2="${yNow.toFixed(1)}" stroke="${lineCol}" stroke-width="2.6" stroke-dasharray="6,3" stroke-linecap="round" />
+              <circle cx="${xStart}" cy="${yZero.toFixed(1)}" r="4.5" fill="#06b6d4" stroke="#0f172a" stroke-width="1.2" />
+              <circle cx="${xEnd}" cy="${yNow.toFixed(1)}" r="6" fill="rgba(6,182,212,0.22)" stroke="${lineCol}" stroke-width="1.6" />
+              <circle cx="${xEnd}" cy="${yNow.toFixed(1)}" r="3.2" fill="${lineCol}" stroke="#0f172a" stroke-width="1" />
+              <text x="${xStart}" y="${H0 - 10}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.65" font-family="monospace">시작 ($0.00)</text>
+              <text x="${xEnd}" y="${H0 - 10}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.65" font-family="monospace">현재 (${fmtUsd4(totalUpnl, true)})</text>
+            </svg>
+          `;
+          return;
+        }
         container.innerHTML = `<div class="py-10 text-center text-xs text-muted-foreground">표시할 청산 데이터가 없습니다.</div>`;
         statEl.textContent = "-";
         return;
@@ -1333,7 +1432,7 @@
       btn.addEventListener("click", () => {
         currentFilter = btn.getAttribute("data-filter") || "all";
         document.querySelectorAll(".cb-filter-tab").forEach(b => {
-          const active = b === btn;
+          const active = (b.getAttribute("data-filter") || "all") === currentFilter;
           b.className = active
             ? "cb-filter-tab rounded-lg border border-accent bg-accent px-3 py-1.5 text-xs font-bold text-white cursor-pointer transition-colors"
             : "cb-filter-tab rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground cursor-pointer transition-colors";
