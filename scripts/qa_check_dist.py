@@ -11,6 +11,7 @@ Checks built HTML pages under dist/ and exits 1 if any check fails:
      - Global list across all checked pages
      - /category/ list across /category/ and /category/** pages
   4. Missing local <img src="/..."> assets under dist/
+  5. Duplicate <img> filename stems within the same post HTML
 """
 
 from __future__ import annotations
@@ -18,7 +19,8 @@ from __future__ import annotations
 import re
 import sys
 from html.parser import HTMLParser
-from pathlib import Path
+from collections import defaultdict
+from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -222,9 +224,34 @@ def inspect_page(html_path: Path) -> PageInspector:
     return parser
 
 
+def image_stem(src: str) -> str:
+    """Return normalized image filename stem, stripping Astro hashes under /_astro/."""
+    if not src or src.lower().startswith("data:"):
+        return ""
+    path = unquote(urlsplit(src).path)
+    name = PurePosixPath(path).name
+    if not name:
+        return ""
+    stem = PurePosixPath(name).stem
+    if path.startswith("/_astro/"):
+        stem = re.sub(r"\.[A-Za-z0-9_-]{6,}$", "", stem)
+    return stem.lower()
+
+
+def find_duplicate_image_stems(imgs: list[str]) -> dict[str, list[str]]:
+    """Return mapping of normalized image stem -> srcs when a stem appears >= 2 times."""
+    by_stem: dict[str, list[str]] = defaultdict(list)
+    for src in imgs:
+        stem = image_stem(src)
+        if stem:
+            by_stem[stem].append(src)
+    return {stem: srcs for stem, srcs in sorted(by_stem.items()) if len(srcs) >= 2}
+
+
 def check_page(html_path: Path, inspector: PageInspector) -> list[str]:
     rel = html_path.relative_to(DIST_DIR).as_posix()
     is_category = rel == "category/index.html" or rel.startswith("category/")
+    is_post = bool(re.match(r"^posts/([^/]+)/index\.html$", rel))
     failures: list[str] = []
 
     # 1. <del> tag check (exclude code/pre)
@@ -270,6 +297,16 @@ def check_page(html_path: Path, inspector: PageInspector) -> list[str]:
         unique_missing = sorted(set(missing_imgs))
         failures.append(f"누락된 로컬 이미지 {len(unique_missing)}건: {', '.join(unique_missing)}")
 
+    # 5. Duplicate <img> filename stem check within the same post HTML
+    if is_post:
+        dup_stems = find_duplicate_image_stems(inspector.imgs())
+        if dup_stems:
+            details = "; ".join(
+                f"{stem} x{len(srcs)} ({', '.join(srcs)})"
+                for stem, srcs in dup_stems.items()
+            )
+            failures.append(f"중복 이미지 stem {len(dup_stems)}건: {details}")
+
     return failures
 
 
@@ -285,7 +322,7 @@ def main() -> int:
         return 1
 
     failed_pages: list[tuple[str, list[str]]] = []
-    post_scan_rows: list[tuple[str, str, int, int]] = []
+    post_scan_rows: list[tuple[str, str, int, int, int]] = []
 
     for html_path in targets:
         rel = html_path.relative_to(DIST_DIR).as_posix()
@@ -301,7 +338,8 @@ def main() -> int:
             kind = "NOINDEX" if flags["noindex"] else "INDEX"
             del_cnt = len(inspector.dels())
             star_cnt = inspector.main_text().count("**")
-            post_scan_rows.append((slug, kind, del_cnt, star_cnt))
+            dup_img_cnt = len(find_duplicate_image_stems(inspector.imgs()))
+            post_scan_rows.append((slug, kind, del_cnt, star_cnt, dup_img_cnt))
 
     passed_count = len(targets) - len(failed_pages)
     print(f"=== dist QA 게이트 결과: 총 {len(targets)}페이지 | 통과 {passed_count} | 실패 {len(failed_pages)} ===")
@@ -309,10 +347,10 @@ def main() -> int:
     if post_scan_rows:
         idx_rows = [r for r in post_scan_rows if r[1] == "INDEX"]
         ni_rows = [r for r in post_scan_rows if r[1] == "NOINDEX"]
-        print(f"\n[포스트 <del> / '**' 전수 스캔] 색인 대상 {len(idx_rows)}건 / noindex {len(ni_rows)}건 (총 {len(post_scan_rows)}건)")
-        for slug, kind, del_cnt, star_cnt in sorted(post_scan_rows, key=lambda x: (x[1] != "INDEX", x[0])):
-            mark = "FAIL" if (del_cnt or star_cnt) else "OK"
-            print(f"  - [{kind:7s}] [{mark:4s}] del={del_cnt} star={star_cnt}  {slug}")
+        print(f"\n[포스트 <del> / '**' / 중복 이미지 전수 스캔] 색인 대상 {len(idx_rows)}건 / noindex {len(ni_rows)}건 (총 {len(post_scan_rows)}건)")
+        for slug, kind, del_cnt, star_cnt, dup_img_cnt in sorted(post_scan_rows, key=lambda x: (x[1] != "INDEX", x[0])):
+            mark = "FAIL" if (del_cnt or star_cnt or dup_img_cnt) else "OK"
+            print(f"  - [{kind:7s}] [{mark:4s}] del={del_cnt} star={star_cnt} dup_img={dup_img_cnt}  {slug}")
 
     if failed_pages:
         print("\n[실패 목록]")
