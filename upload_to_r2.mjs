@@ -86,13 +86,34 @@ function sha256Hex(buffer) {
   return crypto.createHash("sha256").update(buffer).digest("hex");
 }
 
+const CONTENT_TYPES = {
+  ".json": "application/json",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".webp": "image/webp",
+};
+
+function getUploadMetadata(key) {
+  const ext = path.extname(key).toLowerCase();
+  const contentType = CONTENT_TYPES[ext] || "application/octet-stream";
+  const cacheControl =
+    ext === ".json"
+      ? "public, max-age=300"
+      : "public, max-age=31536000, immutable";
+  return { contentType, cacheControl };
+}
+
 async function uploadBuffer(content, key) {
+  const { contentType, cacheControl } = getUploadMetadata(key);
   const command = new PutObjectCommand({
     Bucket: BUCKET_NAME,
     Key: key,
     Body: content,
-    ContentType: "application/json",
-    CacheControl: "public, max-age=300",
+    ContentType: contentType,
+    CacheControl: cacheControl,
   });
   await s3.send(command);
 }

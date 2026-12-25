@@ -12,6 +12,23 @@ draft: false
 
 그런데 막상 결제 버튼을 누르기 전에 <strong>딱 한 가지를 놓치면 본전도 못 찾는 경우</strong>가 생깁니다. 세액공제는 현금을 꽂아 주는 지원금이 아니라 <strong>“올해 내가 내야 할 세금에서 깎아 주는 제도”</strong>이기 때문입니다.
 
+<figure style="max-width: 310px; margin: 1.5rem auto; padding: 0.75rem; border: 1px solid var(--border); border-radius: 16px; background: var(--background); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);">
+  <figcaption style="margin: 0 0 0.5rem; font-size: 0.875rem; font-weight: 700; text-align: center; opacity: 1;">40초 핵심 요약 영상</figcaption>
+  <video
+    controls
+    playsinline
+    preload="none"
+    poster="/images/hometown-01/hometown-shorts-01-v2-poster.jpg"
+    width="1080"
+    height="1920"
+    aria-label="2026년 고향사랑기부제 40초 핵심 요약 영상"
+    style="display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; margin: 0; border-radius: 12px; background: #000;"
+  >
+    <source src="https://pub-88fccd299b1d47fe97d43f35f238d0ce.r2.dev/media/hometown-01/hometown_shorts_01_v2_1080x1920.mp4" type="video/mp4" />
+    브라우저가 동영상을 지원하지 않습니다. <a href="https://pub-88fccd299b1d47fe97d43f35f238d0ce.r2.dev/media/hometown-01/hometown_shorts_01_v2_1080x1920.mp4">40초 요약 영상 직접 열기</a>
+  </video>
+</figure>
+
 이 글에서는 고향사랑e음 공식 안내(2026년 12월 25일 기준)와 실제 이용자 후기·FAQ에서 자주 나오는 실수를 묶어, 결제 전에 확인해야 할 핵심 기준만 깔끔하게 정리했습니다.
 
 ---
