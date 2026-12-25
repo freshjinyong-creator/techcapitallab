@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Post-build QA gate for TechCapitalLab dist/ output.
 
+Uses Python standard library only (no external bs4 dependency) so it runs in
+Cloudflare Pages build environments out of the box.
+
 Checks built HTML pages under dist/ and exits 1 if any check fails:
   1. <del> tags anywhere in rendered body (blocks GFM single-~ strikethrough bug)
   2. Exposed '**' markdown asterisks in <main> visible text (excluding code/pre/script/style)
@@ -12,13 +15,11 @@ Checks built HTML pages under dist/ and exits 1 if any check fails:
 
 from __future__ import annotations
 
-import os
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
-
-from bs4 import BeautifulSoup
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DIST_DIR = REPO_ROOT / "dist"
@@ -46,6 +47,123 @@ CATEGORY_BANNED_PHRASES = [
 ]
 
 IGNORED_TEXT_TAGS = {"script", "style", "pre", "code", "noscript", "svg", "template"}
+VOID_TAGS = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr",
+}
+
+
+class PageInspector(HTMLParser):
+    """Lightweight stdlib HTML parser extracting exactly what the QA gate checks."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.stack: list[str] = []
+        self.has_body = False
+        self.has_main = False
+
+        self.body_text_parts: list[str] = []
+        self.main_text_parts: list[str] = []
+        self.meta_parts: list[str] = []
+        self.ld_parts: list[str] = []
+        self._in_ld_json = False
+        self._ld_buf: list[str] = []
+
+        self.dels_body: list[str] = []
+        self.dels_all: list[str] = []
+        self._del_depth_stack: list[list[str]] = []
+
+        self.body_imgs: list[str] = []
+        self.main_imgs: list[str] = []
+
+    def _in_tag(self, tag: str) -> bool:
+        return tag in self.stack
+
+    def _in_ignored(self) -> bool:
+        return any(t in IGNORED_TEXT_TAGS for t in self.stack)
+
+    def _in_code_or_pre(self) -> bool:
+        return "pre" in self.stack or "code" in self.stack
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        t = tag.lower()
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+
+        if t == "body":
+            self.has_body = True
+        elif t == "main":
+            self.has_main = True
+        elif t == "meta":
+            name = attr_map.get("name", "").lower()
+            prop = attr_map.get("property", "").lower()
+            if name == "description" or prop in {"og:description", "twitter:description"}:
+                content = attr_map.get("content", "")
+                if content:
+                    self.meta_parts.append(content)
+        elif t == "script":
+            if attr_map.get("type", "").lower() == "application/ld+json":
+                self._in_ld_json = True
+                self._ld_buf = []
+        elif t == "del" and not self._in_code_or_pre():
+            self._del_depth_stack.append([])
+        elif t == "img":
+            src = attr_map.get("src", "").strip()
+            if src:
+                if self._in_tag("body") or not self.has_body:
+                    self.body_imgs.append(src)
+                if self._in_tag("main"):
+                    self.main_imgs.append(src)
+
+        if t not in VOID_TAGS:
+            self.stack.append(t)
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        if t == "script" and self._in_ld_json:
+            text = "".join(self._ld_buf).strip()
+            if text:
+                self.ld_parts.append(text)
+            self._in_ld_json = False
+            self._ld_buf = []
+        elif t == "del" and self._del_depth_stack:
+            del_text = " ".join("".join(self._del_depth_stack.pop()).split())
+            self.dels_all.append(del_text)
+            if self._in_tag("body") or not self.has_body:
+                self.dels_body.append(del_text)
+
+        # Pop stack down to matching tag (handles slightly malformed HTML gracefully)
+        if t in self.stack:
+            while self.stack:
+                popped = self.stack.pop()
+                if popped == t:
+                    break
+
+    def handle_data(self, data: str) -> None:
+        if self._in_ld_json:
+            self._ld_buf.append(data)
+            return
+        if self._del_depth_stack:
+            self._del_depth_stack[-1].append(data)
+        if self._in_ignored():
+            return
+        if not data:
+            return
+        if self._in_tag("body") or not self.has_body:
+            self.body_text_parts.append(data)
+        if self._in_tag("main"):
+            self.main_text_parts.append(data)
+
+    def body_text(self) -> str:
+        return " ".join(" ".join(self.body_text_parts).split())
+
+    def main_text(self) -> str:
+        return " ".join(" ".join(self.main_text_parts).split()) if self.has_main else self.body_text()
+
+    def dels(self) -> list[str]:
+        return self.dels_body if self.has_body else self.dels_all
+
+    def imgs(self) -> list[str]:
+        return self.main_imgs if self.has_main else self.body_imgs
 
 
 def load_post_flags() -> dict[str, dict[str, bool]]:
@@ -68,18 +186,15 @@ def collect_target_htmls() -> list[Path]:
     targets: set[Path] = set()
     if (DIST_DIR / "index.html").is_file():
         targets.add(DIST_DIR / "index.html")
-    # Top-level single pages (about, contact, privacy, search, chart, archives, etc.)
     for child in sorted(DIST_DIR.iterdir()):
         if child.is_dir() and child.name not in {"_astro", "pagefind", "images", "data"}:
             idx = child / "index.html"
             if idx.is_file():
                 targets.add(idx)
-    # All category pages
     category_dir = DIST_DIR / "category"
     if category_dir.is_dir():
         for html in sorted(category_dir.rglob("index.html")):
             targets.add(html)
-    # All post detail pages (excluding numeric pagination like /posts/2/)
     posts_dir = DIST_DIR / "posts"
     if posts_dir.is_dir():
         for child in sorted(posts_dir.iterdir()):
@@ -88,13 +203,6 @@ def collect_target_htmls() -> list[Path]:
                 if idx.is_file():
                     targets.add(idx)
     return sorted(targets)
-
-
-def extract_visible_text(node) -> str:
-    clone = BeautifulSoup(str(node), "html.parser")
-    for tag in clone.find_all(IGNORED_TEXT_TAGS):
-        tag.decompose()
-    return clone.get_text(" ", strip=True)
 
 
 def snippet(text: str, needle: str, radius: int = 30) -> str:
@@ -106,61 +214,45 @@ def snippet(text: str, needle: str, radius: int = 30) -> str:
     return text[start:end].replace("\n", " ").strip()
 
 
-def check_page(html_path: Path) -> list[str]:
+def inspect_page(html_path: Path) -> PageInspector:
+    raw = html_path.read_text(encoding="utf-8", errors="replace")
+    parser = PageInspector()
+    parser.feed(raw)
+    parser.close()
+    return parser
+
+
+def check_page(html_path: Path, inspector: PageInspector) -> list[str]:
     rel = html_path.relative_to(DIST_DIR).as_posix()
     is_category = rel == "category/index.html" or rel.startswith("category/")
-    raw = html_path.read_text(encoding="utf-8", errors="replace")
-    soup = BeautifulSoup(raw, "html.parser")
-
     failures: list[str] = []
 
-    body = soup.body or soup
-    main = soup.find("main") or body
-
     # 1. <del> tag check (exclude code/pre)
-    dels = []
-    for d in body.find_all("del"):
-        if d.find_parent(["pre", "code"]):
-            continue
-        dels.append(d.get_text(" ", strip=True))
+    dels = inspector.dels()
     if dels:
         sample = "; ".join(repr(s[:40]) for s in dels[:3])
         failures.append(f"<del> 태그 {len(dels)}건 ({sample})")
 
     # 2. Exposed '**' in <main> visible text
-    main_text = extract_visible_text(main)
+    main_text = inspector.main_text()
     if "**" in main_text:
         count = main_text.count("**")
         failures.append(f"<main> 노출 '**' {count}건 ({snippet(main_text, '**')!r})")
 
     # 3. Legacy branding phrase check (visible body + meta description + JSON-LD)
-    meta_parts: list[str] = []
-    for meta in soup.find_all("meta"):
-        name = (meta.get("name") or "").lower()
-        prop = (meta.get("property") or "").lower()
-        if name == "description" or prop in {"og:description", "twitter:description"}:
-            if meta.get("content"):
-                meta_parts.append(str(meta["content"]))
-    for ld in soup.find_all("script", attrs={"type": "application/ld+json"}):
-        if ld.string:
-            meta_parts.append(ld.string)
-    body_text = extract_visible_text(body)
-    haystack = "\n".join([body_text, *meta_parts])
-
+    haystack = "\n".join([inspector.body_text(), *inspector.meta_parts, *inspector.ld_parts])
     banned = list(GLOBAL_BANNED_PHRASES)
     if is_category:
         for p in CATEGORY_BANNED_PHRASES:
             if p not in banned:
                 banned.append(p)
-
     for phrase in banned:
         if phrase in haystack:
             failures.append(f"금지 옛 문구 잔존: {phrase!r}")
 
     # 4. Local <img src="/..."> asset existence check
     missing_imgs: list[str] = []
-    for img in main.find_all("img"):
-        src = (img.get("src") or "").strip()
+    for src in inspector.imgs():
         if not src.startswith("/") or src.startswith("//"):
             continue
         clean_path = unquote(urlsplit(src).path).lstrip("/")
@@ -193,26 +285,22 @@ def main() -> int:
         return 1
 
     failed_pages: list[tuple[str, list[str]]] = []
-    post_scan_rows: list[tuple[str, str, int, int]] = []  # (slug, kind, del_cnt, star_cnt)
+    post_scan_rows: list[tuple[str, str, int, int]] = []
 
     for html_path in targets:
         rel = html_path.relative_to(DIST_DIR).as_posix()
-        issues = check_page(html_path)
+        inspector = inspect_page(html_path)
+        issues = check_page(html_path, inspector)
         if issues:
             failed_pages.append((rel, issues))
 
-        # Collect per-post <del> / '**' metrics for transparent reporting
         m = re.match(r"^posts/([^/]+)/index\.html$", rel)
         if m:
             slug = m.group(1)
             flags = post_flags.get(slug, {"draft": False, "noindex": False})
             kind = "NOINDEX" if flags["noindex"] else "INDEX"
-            raw = html_path.read_text(encoding="utf-8", errors="replace")
-            soup = BeautifulSoup(raw, "html.parser")
-            body = soup.body or soup
-            main = soup.find("main") or body
-            del_cnt = sum(1 for d in body.find_all("del") if not d.find_parent(["pre", "code"]))
-            star_cnt = extract_visible_text(main).count("**")
+            del_cnt = len(inspector.dels())
+            star_cnt = inspector.main_text().count("**")
             post_scan_rows.append((slug, kind, del_cnt, star_cnt))
 
     passed_count = len(targets) - len(failed_pages)
