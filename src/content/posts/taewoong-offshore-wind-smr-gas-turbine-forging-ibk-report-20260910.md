@@ -14,7 +14,7 @@ tags:
   - 가스터빈
   - 증권사리포트
   - IBK투자증권
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 ogImage: "../../assets/images/taewoong-offshore-wind-smr-gas-turbine-forging-ibk-report-20260910-og.png"
 description: "IBK투자증권이 신규 커버리지로 제시한 태웅(044490)의 11.5m 초대형 링 롤링밀 선제 증설, 테라파워 SMR 주기기 수주, 미쓰비시 가스터빈 로터샤프트 파트너십, 2026년 영업익 328% 턴어라운드 근거를 심층 분석합니다."
 ---

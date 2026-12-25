@@ -5,7 +5,7 @@ modDatetime: 2026-09-21T02:30:00Z
 featured: false
 draft: true
 tags: [방산주, K방산, UAE, 한화에어로스페이스, 한화시스템, LIG넥스원, 한국항공우주, LSAM, 천궁2, K9자주포, 증권사리포트, DS투자증권]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "DS투자증권이 UAE와 한국의 350억 달러(약 48조 원) 규모 방산 협력 기본계약과 10월 정상회담 모멘텀을 심층 분석했습니다. L-SAM 최초 수출과 천궁-II, K9, KF-21 공동개발 수혜주를 데이터 중심으로 정리합니다."
 ogImage: "../../assets/images/uae-48trillion-defense-contract-lsam-k9-kf21-ds-report-20260921-og.png"
 ---

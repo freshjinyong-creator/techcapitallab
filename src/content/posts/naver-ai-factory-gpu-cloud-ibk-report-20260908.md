@@ -6,7 +6,7 @@ author: "TechCapitalLab"
 featured: false
 draft: true
 tags: [NAVER, 네이버, AI팩토리, GPU클라우드, 네오클라우드, 코어위브, 네비우스, 소버린AI, 증권사리포트]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "IBK투자증권의 NAVER 분석 리포트를 바탕으로 200MW 규모 AI 팩토리의 Asset-Light 비즈니스 구조와 MW당 200억 원의 계약 가치, 코어위브 대비 차별화된 소프트웨어 경쟁력을 심층 분석합니다."
 ogImage: "../../assets/images/naver-ai-factory-gpu-cloud-ibk-report-20260908-og.png"
 ---

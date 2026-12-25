@@ -5,7 +5,7 @@ modDatetime: 2026-09-30T00:40:00Z
 featured: true
 draft: true
 tags: ["SK텔레콤", "KT", "LG유플러스", "017670", "030200", "032640", "통신3사", "하나증권", "증권사리포트"]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "하나증권이 통신 3사 10월 전략 리포트를 발간했습니다. SK텔레콤의 연간 영업익 2조 돌파와 앤트로픽 5조 지분 가치, 4분기 주당 1050원 비과세 배당, KT와 LGU+의 배당 전략 심층 분석."
 ogImage: "../../assets/images/telecom-trio-october-strategy-anthropic-dividend-hana-report-og.png"
 ---

@@ -5,7 +5,7 @@ modDatetime: 2026-08-31T01:45:00Z
 featured: false
 draft: false
 tags: [AI데이터센터, GPU, 반도체, 네이버, 삼성SDS, 증권사리포트]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "국내 AI 데이터센터 투자 열풍 속에 불거진 GPU 수요 회의론을 파헤칩니다. 정부·공공, 대기업 캡티브, 상업용 GPUaaS, 해외 유입 수요 등 4단계 레이어 분석과 4대 비즈니스 모델별 수익화 전략을 심층 정리했습니다."
 ogImage: "../../assets/images/korea-ai-datacenter-gpu-demand-monetization.png"
 author: "FreshJinyong"
@@ -144,3 +144,11 @@ NVIDIA GPU의 기술 수명이 2-3년 주기로 빨라짐에 따라, GPU를 직�
 ---
 
 ### 💡 연관 경제 & 반도체 심층 칼럼 보기
+
+---
+
+## 참고 자료
+
+- [과학기술정보통신부 — 정부 GPU 확보·구축·운용지원 사업(2.08조) 선정 결과](https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3187410)
+- [과학기술정보통신부 — 첨단 GPU 1만 장 확보 협력 보도참고](https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3185798)
+- [Meta IR — 2026년 자본지출($135B–$145B) 공시 보도자료](https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Announces-Launch-of-Offering-of-Depositary-Shares-Representing-Series-A-Mandatory-Convertible-Preferred-Stock-and-Offering-of-Class-A-Common-Stock-in-Connection-with-Forward-Sale-Agreements/default.aspx)

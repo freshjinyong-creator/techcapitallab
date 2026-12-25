@@ -5,7 +5,7 @@ modDatetime: 2026-09-21T04:00:00Z
 featured: false
 draft: true
 tags: [알테오젠, "196170", 키트루다SC, 머크, 할로자임, ALTB4, 피하주사, 바이오시밀러, 엔허투, 증권사리포트, IBK투자증권]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "IBK투자증권이 알테오젠에 대해 목표주가 40만 원과 매수 의견으로 신규 커버리지를 개시했습니다. 경쟁사 할로자임의 2027년 특허 만료와 알테오젠의 2043년 독점 특허, 그리고 키트루다SC 로열티 폭증 구조를 심층 분석합니다."
 ogImage: "../../assets/images/alteogen-400k-target-keytruda-sc-halozyme-patent-ibk-report-20260921-og.png"
 ---

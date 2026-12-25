@@ -5,7 +5,7 @@ modDatetime: 2026-09-14T12:00:00Z
 featured: false
 draft: false
 tags: ["리밸런싱", "자산배분", "포트폴리오", "국민연금", "섀넌의도깨비", "가치투자", "재테크"]
-category: "1. 경제 기초 지식"
+category: "생활경제·제도"
 description: "폭락장에서도 계좌를 지키고 변동성을 수익으로 바꾸는 포트폴리오 리밸런싱(Rebalancing)의 모든 것을 분석합니다. 섀넌의 도깨비 수학적 복리 원리부터 국민연금의 5% 밴드 자산배분, 세금 없는 실전 리밸런싱 꿀팁까지 완벽 정리했습니다."
 ogImage: "../../assets/images/portfolio-rebalancing-shannon-demon-nps-asset-allocation-20260914-og.png"
 author: "FreshJinyong"
@@ -169,3 +169,11 @@ author: "FreshJinyong"
 ---
 
 *본 포스트는 금융수학적 이론(섀넌의 도깨비), 국민연금 자산운용 가이드라인, 뱅가드(Vanguard) 글로벌 자산배분 연구 보고서를 바탕으로 작성된 교육용 콘텐츠입니다. 본 자료는 객관적인 자산관리 방법론을 설명하며, 특정 종목이나 금융상품의 매수 또는 매도를 권유하는 투자 자문이 아닙니다. 모든 투자 판단과 자산운용의 최종 책임은 투자자 본인에게 있습니다.*
+
+---
+
+## 참고 자료
+
+- [국민연금 기금운용본부 — 투자정책·자산배분](https://fund.nps.or.kr/oprtplcy/astaprtplcy/getOHEC0005M0.do)
+- [보건복지부 — 제5차 국민연금기금운용위원회 개최(2027–2031 중기자산배분안)](https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1490661&tag=&nPage=1)
+- [보건복지부 — 국민연금 2025년 말 자산군별 목표비중 발표](https://www.mohw.go.kr/gallery.es?mid=a10605040000&bid=0003&act=view&list_no=379156)

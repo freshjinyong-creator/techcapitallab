@@ -5,7 +5,7 @@ modDatetime: 2026-09-29T01:00:00Z
 featured: true
 draft: true
 tags: ["삼성전자", "005930", "유진투자증권", "HBM4", "턴키솔루션", "증권사리포트"]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "유진투자증권이 삼성전자 목표주가를 56만 원으로 대폭 상향했습니다. 3분기 DS 부문 104조 원 폭증, 2026년 연간 영업익 365조 원, HBM4와 Groq 3 파운드리 턴키 분석."
 ogImage: "../../assets/images/samsung-electronics-long-term-turnkey-560k-target-eugene-report-og.png"
 ---

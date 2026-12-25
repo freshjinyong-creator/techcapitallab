@@ -3,9 +3,9 @@ title: "AI 데이터센터 2차 전력 전쟁: 초고압 송전에서 빅테크 
 pubDatetime: 2026-10-07T01:30:00Z
 modDatetime: 2026-10-07T01:30:00Z
 featured: false
-draft: false
+draft: true
 tags: ["전력기기", "AI데이터센터", "산일전기", "062040", "일진전기", "103590", "가온전선", "000500", "대한전선", "001440"]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "AI 데이터센터 전력 인프라 지형이 765kV 초고압 송전망을 넘어 배전망과 현장 직결 특수변압기(BTM)로 급격히 확장되고 있습니다. 산일전기, 가온전선, 일진전기, 대한전선 4사의 3Q26 실적 및 수주 모멘텀을 증권사 리포트로 정밀 분석합니다."
 ogImage: "../../assets/images/ai-datacenter-power-distribution-transformer-supercycle-20261007-og.png"
 author: "FreshJinyong"

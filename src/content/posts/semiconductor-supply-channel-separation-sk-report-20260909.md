@@ -14,7 +14,7 @@ tags:
   - 매크로
   - 증권사리포트
   - SK증권
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 ogImage: "../../assets/images/semiconductor-supply-channel-separation-sk-report-20260909-og.png"
 description: "SK증권이 분석한 반도체 섹터의 새로운 수급 구조. 전통적인 '현물 가격' 논리에서 벗어나 역외 선물/ETF의 '수급 채널'과 국내 시초가 갭으로 전이되는 2채널 메커니즘을 심층 분석합니다. 반도체 대형주 대량 매매를 위한 최적의 창구 선정 전략과 정량적 데이터를 확인하세요."
 author: "FreshJinyong"

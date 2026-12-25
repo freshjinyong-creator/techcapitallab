@@ -5,7 +5,7 @@ modDatetime: 2026-09-23T00:30:00Z
 featured: false
 draft: false
 tags: [CPU, AI에이전트, 메타뮤즈, 반도체, 미국주식]
-category: "2. 뉴스 속 경제"
+category: "산업·테크"
 description: "메타의 AI 에이전트 뮤즈(Muse) 출시로 인공지능 인프라 시장이 GPU 독점 체제에서 CPU와 고성능 메모리의 협업 체제로 전환되는 지각변동을 분석합니다."
 ogImage: "../../assets/images/will-cpu-become-market-leader-ai-agent-meta-muse-og.png"
 author: "FreshJinyong"
@@ -117,3 +117,11 @@ CPU의 부상이 기존 메모리 반도체 기업들의 몰락을 뜻하지는 
 
 <strong>면책 고지 (Disclaimer)</strong><br>
 본 글은 신뢰할 수 있는 정보를 바탕으로 개인적인 학습과 기록 목적으로 작성되었으나, 정보의 정확성과 완전성을 100퍼센트 보장하지는 않습니다. 수록된 분석과 의견은 투자 권유나 추천이 아니며, 본 정보를 바탕으로 행해진 어떠한 투자 결과에 대해서도 법적 책임 소지의 증빙 자료로 사용될 수 없습니다. 모든 투자의 최종 의사결정과 책임은 투자자 본인에게 귀속됩니다.
+
+---
+
+## 참고 자료
+
+- [AMD Newsroom — EPYC 9006 Series for Agentic AI Stack](https://newsroom.amd.com/news/amd-epyc-cpus-deliver-every-layer-agentic-ai-stack/)
+- [Intel Newsroom — Boosting Agentic AI Throughput with Intel Xeon CPUs](https://www.intel.com/content/www/us/en/newsroom/news/data-center/boosting-agentic-ai-throughput-with-intel-xeon-cpus.html)
+- [Engineering at Meta — Building Meta's GenAI Infrastructure](https://engineering.fb.com/2024/03/12/data-center-engineering/building-metas-genai-infrastructure/)

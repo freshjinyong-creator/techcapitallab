@@ -5,7 +5,7 @@ modDatetime: 2026-09-29T01:00:00Z
 featured: true
 draft: true
 tags: ["삼성전기", "009150", "FC-BGA", "증권사리포트", "AI반도체"]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "삼성전기가 6.78조 원(실투자 최대 10조 원) 규모의 역대급 FC-BGA 증설을 발표했습니다. 고객사 70% 재원 분담과 56주 리드타임 공급난 속 증권사 목표주가 상향 분석."
 ogImage: "../../assets/images/samsung-electro-mechanics-fcbga-investment-analyst-reports-og.png"
 ---

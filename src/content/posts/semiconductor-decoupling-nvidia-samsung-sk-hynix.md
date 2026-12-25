@@ -4,7 +4,7 @@ description: "8월 28일 엔비디아 호실적 다음 날 삼성전자 -3.38%, 
 pubDatetime: 2026-08-28T12:00:00Z
 modDatetime: 2026-08-28T12:30:00Z
 ogImage: "../../assets/images/og-semiconductor-decoupling-2026-08-28.png"
-category: "2. 뉴스 속 경제"
+category: "산업·테크"
 featured: false
 draft: false
 tags: [삼성전자, SK하이닉스, 엔비디아, 반도체, 디커플링, 잭슨홀, 반도체관세, 코스피]
@@ -111,7 +111,6 @@ author: "FreshJinyong"
 
 AI 생태계가 성숙해짐에 따라 엔비디아와 국내 메모리 반도체 기업 간의 주가 연동 방식도 한층 복잡해지고 있습니다. 단기적 추격 매도보다는 메모리 가격 수치와 정책 변수를 면밀히 점검하며 호흡을 조절할 시점입니다.
 
-
 ---
 
 > <strong>작성 기준일:</strong> 2026년 8월 28일
@@ -119,3 +118,11 @@ AI 생태계가 성숙해짐에 따라 엔비디아와 국내 메모리 반도�
 > <strong>출처:</strong> 연합뉴스 특징주(2026-08-28), MTN 마감시황(2026-08-28), 비즈니스포스트(2026-08-28), 매일경제(2026-08-28)
 >
 > <strong>면책 고지:</strong> 본 글은 특정 종목의 매매를 권유하는 투자 권유가 아닙니다. 본 자료에 기초한 투자 판단과 최종 책임은 투자자 본인에게 있습니다.
+
+---
+
+## 참고 자료
+
+- [NVIDIA — FY2026 Q4 및 연간 실적 보도자료(Data Center $193.7B)](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026)
+- [삼성전자 뉴스룸 — 2026년 3분기 실적 발표(DS부문·HBM4)](https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-2026%EB%85%84-3%EB%B6%84%EA%B8%B0-%EC%8B%A4%EC%A0%81-%EB%B0%9C%ED%91%9C)
+- [SK하이닉스 IR — 실적발표 자료실(Earnings Release)](https://www.skhynix.com/ir/UI-FR-IR06/)

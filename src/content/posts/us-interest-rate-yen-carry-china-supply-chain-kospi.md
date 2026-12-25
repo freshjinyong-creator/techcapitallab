@@ -5,7 +5,7 @@ modDatetime: 2026-08-19T02:00:00Z
 featured: false
 draft: false
 tags: [미국금리, 환율, 엔캐리트레이드, 중국공급망, 코스피, 가치투자, 거시경제]
-category: "1. 경제 기초 지식"
+category: "뉴스·거시경제"
 ogImage: "../../assets/images/us-rate-kospi.svg"
 description: "미국 기준금리 인상, 일본 엔캐리 트레이드 청산, 중국 공급망 변화가 한국 주식시장에 미치는 구조적 메커니즘을 분석하고, 글로벌 매크로 충격을 기회로 바꾸는 가치투자 대응법을 정리합니다."
 author: "FreshJinyong"
@@ -171,8 +171,16 @@ author: "FreshJinyong"
 - [주식의 본질: 기업의 지분과 내재가치 바로 알기](/posts/stock-essence-intrinsic-value-market-price/)
 - [코스피 7100인데 내 주식은 왜 안 오를까? 지수 착시와 시가총액 가중방식의 함정](/posts/kospi-index-illusion-market-structure/)
 - [중국 반도체 굴기(CXMT, YMTC)와 한국 반도체의 지정학적 과제](/posts/china-semiconductor-catch-up-cxmt-ymtc/)
-- [경제 기초 지식 카테고리 전체 글 보기](/category/economy-basics/)
+- [뉴스·거시경제 카테고리 전체 글 보기](/category/news-macro/)
 
 ---
 
 *본 자료는 특정 종목에 대한 매수 또는 매도 추천이 아니며, 공개된 경제 지표와 기업 공시를 바탕으로 작성된 교육 및 정보 제공 목적의 분석 글입니다. 모든 투자의 최종 결정과 책임은 투자자 본인에게 있습니다.*
+
+---
+
+## 참고 자료
+
+- [Federal Reserve — FOMC 성명 원문 (2026-12-09, PDF)](https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf)
+- [Bank of Japan — 2026년 통화정책 성명 모음(MPM Statements)](https://www.boj.or.jp/en/mopo/mpmdeci/state_2026/index.htm)
+- [한국은행(영문) — 기준금리·물가안정목표 메인](https://www.bok.or.kr/eng/main/main.do)

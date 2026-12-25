@@ -5,7 +5,7 @@ modDatetime: 2026-10-08T01:00:00Z
 featured: false
 draft: true
 tags: ["LG에너지솔루션", "373220", "2차전지", "ESS", "원통형배터리", "46시리즈", "신한투자증권", "증권사리포트"]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "전기차 캐즘의 그늘에 가려졌던 LG에너지솔루션이 ESS 팩 병목 해소와 테슬라 원통형 배터리 호조에 힘입어 극적인 턴어라운드를 시작합니다. 3Q26 영업이익 3,275억 원 달성과 2027년 4조 원대 영업이익 체력 회복 시나리오를 신한투자증권 리포트로 정밀 해부합니다."
 ogImage: "../../assets/images/lg-energy-solution-3q26-turnaround-ess-46series-shinhan-report-20261008-og.png"
 ---

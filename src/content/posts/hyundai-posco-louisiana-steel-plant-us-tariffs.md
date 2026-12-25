@@ -3,7 +3,7 @@ title: "트럼프 철강 관세 50%인데 현대차는 어떻게 대응할까? �
 pubDatetime: 2026-09-06T22:30:00.000Z
 ogImage: "../../assets/images/hyundai-posco-louisiana-steel-plant-us-tariffs.png"
 description: "미국 외국산 철강 50% 관세 장벽에 맞서 현대제철과 포스코가 루이지애나에 8조 원 규모 전기로 제철소를 세웁니다. 지분 구조와 공급망 내재화, 투자 관점의 핵심 변수를 짚어봅니다."
-category: "2. 뉴스 속 경제"
+category: "뉴스·거시경제"
 tags:
   - "철강관세"
   - "현대제철"
@@ -143,7 +143,14 @@ author: "FreshJinyong"
 
 다만 2029년 본격 가동 전까지 이어질 자본적 지출 부담과 현지 운영 변수는 꾸준히 점검해야 합니다. 제조업 리쇼어링과 글로벌 통상 재편의 맥락을 함께 이해하고자 한다면 아래 관련 분석 글들도 함께 살펴보시기 바랍니다.
 
-
 ---
 
 > <strong>면책 고지:</strong> 본 글은 공개된 보도자료 및 공시 데이터를 바탕으로 산업 동향을 분석한 자료이며, 특정 종목에 대한 매수 또는 매도 추천이 아닙니다. 모든 투자의 책임은 투자자 본인에게 있습니다.
+
+---
+
+## 참고 자료
+
+- [Hyundai Steel / HTWO 공식 — 루이지애나 HPLS 착공(58억 달러·2029년·270만 톤)](https://www.htwo.hyundai.com/en/worldwide/press-releases/article/hyundai-steel-hpls-electric-arc-furnace-groundbreaking)
+- [Hyundai Motor Group 공식 — POSCO 지분투자 MOU](https://www.hyundai.com/worldwide/en/newsroom/detail/0000000945.html?category=future-mobility&topic=fm-technology-innovation)
+- [White House — 철강 Section 232 관세 50% 팩트시트](https://www.whitehouse.gov/fact-sheets/2026/04/fact-sheet-president-donald-j-trump-strengthens-tariffs-on-steel-aluminum-and-copper-imports)

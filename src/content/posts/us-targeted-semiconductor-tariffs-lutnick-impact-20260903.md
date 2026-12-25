@@ -11,7 +11,7 @@ tags:
   - 삼성전자
   - SK하이닉스
   - 매크로
-category: "2. 뉴스 속 경제"
+category: "뉴스·거시경제"
 ogImage: "../../assets/images/us-semiconductor-tariff-trump-impact.png"
 description: "하워드 러트닉 미국 상무장관이 해외 생산 반도체에 대한 강력한 표적 관세 부과를 공식 예고했습니다. 대통령실의 조기 진화 조치 이면에 가려진 한-미 반도체 통상 압박의 팩트와 한국 메모리 거인들이 마주한 마진 붕괴 위기를 정교한 매커니즘으로 심층 분석합니다."
 ---

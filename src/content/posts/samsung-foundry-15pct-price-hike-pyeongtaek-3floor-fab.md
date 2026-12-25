@@ -2,7 +2,7 @@
 title: "삼성전자 파운드리 15% 인상과 평택 3층 팹 확대, 반도체 턴어라운드 신호탄일까? 파운드리 가격 결정력과 팹 공간 혁신의 구조적 의미"
 description: "삼성전자의 파운드리 공급 가격 최대 15% 인상 추진과 평택캠퍼스 신설공장 3층 팹 설계 확대의 팩트, 배경, HBM4 턴키 시너지 및 실전 투자 체크포인트를 심층 분석합니다."
 pubDatetime: 2026-08-19T22:48:20.000Z
-category: "2. 뉴스 속 경제"
+category: "뉴스·거시경제"
 ogImage: "../../assets/images/samsung-foundry-pyeongtaek-fab.jpg"
 tags:
   - 삼성전자

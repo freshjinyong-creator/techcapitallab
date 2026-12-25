@@ -5,7 +5,7 @@ modDatetime: 2026-09-28T02:10:00Z
 featured: false
 draft: true
 tags: ["두산", "000150", "CCL", "엔비디아", "베라루빈", "하나증권", "AI반도체", "광모듈"]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "하나증권 두산(000150) 목표주가 2,420,000원 리포트 심층 분석. 엔비디아 Vera Rubin 양산과 전자BG 동박적층판(CCL) 1조 원 증설, 영업이익률 29.3% 슈퍼마진의 비밀을 파헤칩니다."
 ogImage: "../../assets/images/doosan-ai-accelerator-ccl-vera-rubin-hana-report-20260928-og.png"
 ---

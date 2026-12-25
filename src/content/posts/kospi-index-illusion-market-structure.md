@@ -5,7 +5,7 @@ modDatetime: 2026-08-18T00:15:00Z
 featured: false
 draft: false
 tags: [코스피, 시장구조, 시가총액가중방식, 등락비율, 삼성전자, 가치투자]
-category: "1. 경제 기초 지식"
+category: "뉴스·거시경제"
 ogImage: "../../assets/images/kospi-index-illusion.svg"
 description: "코스피 지수가 7,100선을 돌파해도 내 종목이 오르지 않는 시가총액 가중방식의 왜곡 구조를 밝히고, 시장의 진짜 건전도를 측정하는 3대 지표와 가치투자 대응 전략을 제시합니다."
 author: "FreshJinyong"
@@ -142,12 +142,6 @@ ADR (%) = (상승 종목 수 ÷ 하락 종목 수) × 100
 
 ---
 
-## 출처 및 참고 자료
-
-- 한국거래소 KRX 정보데이터시스템 (시가총액 비중)
-- 라이센스뉴스, 연합뉴스 (코스피 7,100 돌파 시황, 2026-08-18)
-- S&P Dow Jones Indices (지수 산출 방법론)
-
 ## 마무리 및 핵심 요약
 
 주가지수는 시장 전체의 성적표가 아니라 상위 대형주들의 합산 점수일 뿐입니다. 지수의 급등락에 일희일비하며 군중 심리에 휩쓸리지 않고, 내가 보유한 기업의 실적과 배당, 그리고 안전마진을 묵묵히 추적하는 투자자만이 장기적인 복리의 결실을 누릴 수 있습니다.
@@ -158,3 +152,14 @@ ADR (%) = (상승 종목 수 ÷ 하락 종목 수) × 100
 - [제4강: 공포와 탐욕의 순환, 행동경제학 3대 함정 극복법](/posts/market-psychology-behavioral-economics-traps/)
 
 > 본 콘텐츠는 교육·정보 제공 목적이며 특정 종목의 매수·매도 추천이 아닙니다. 투자 판단의 책임은 투자자 본인에게 있습니다.
+
+---
+
+## 참고 자료
+
+- [KRX 정보데이터시스템 — 유가증권시장 상장·시가총액 현황](https://data.krx.co.kr/contents/MDC/MAIN/main/index.cmd?locale=ko)
+- [KRX 주가지수 공지 — 지수 구성종목·정기변경 안내](https://data.krx.co.kr/contents/MMC/NOTI/noti/MMCNOTI003.cmd)
+- [한국은행 경제통계시스템 (ECOS)](https://ecos.bok.or.kr/)
+- 한국거래소 KRX 정보데이터시스템 (시가총액 비중)
+- 라이센스뉴스, 연합뉴스 (코스피 7,100 돌파 시황, 2026-08-18)
+- S&P Dow Jones Indices (지수 산출 방법론)

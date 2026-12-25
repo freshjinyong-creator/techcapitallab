@@ -15,7 +15,7 @@ tags:
   - 대미투자
   - 가스복합화력
   - 증권사리포트
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "AI 데이터센터 전력난의 현실적 대안으로 대형 원전과 가스복합화력이 급부상하고 있습니다. 1,000억 달러 규모 대미 에너지 투자 협상과 국내 주요 건설사의 수주 계약 메커니즘을 정밀 분석합니다."
 ogImage: "../../assets/images/us-ai-datacenter-nuclear-power-100b-construction-re-rating-20260911-og.png"
 ---

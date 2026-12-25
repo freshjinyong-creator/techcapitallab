@@ -12,7 +12,7 @@ tags:
   - 3D낸드
   - 증권사리포트
   - IBK투자증권
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 ogImage: "../../assets/images/tes-nand-1000layer-hbm-backlog-ibk-report-20260910-og.png"
 description: "IBK투자증권이 신규 커버리지로 제시한 테스(095610)의 3D NAND 1,000단 로드맵 수혜, HBM 및 DRAM 전공정 장비(ACL·BSD) 침투, 사상 최대 수주잔고 2,069억 원의 정량적 근거와 밸류에이션을 심층 분석합니다."
 ---

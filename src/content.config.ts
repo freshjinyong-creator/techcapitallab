@@ -6,10 +6,9 @@ import config from "@/config";
 export const BLOG_PATH = "src/content/posts";
 
 export const CATEGORIES = [
-  "1. 경제 기초 지식",
-  "2. 뉴스 속 경제",
-  "3. 증권사 리포트 읽기",
-  "4. 실전 차트 분석",
+  "생활경제·제도",
+  "뉴스·거시경제",
+  "산업·테크",
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];
@@ -26,7 +25,7 @@ const posts = defineCollection({
       draft: z.boolean().optional(),
       noindex: z.boolean().optional(),
       tags: z.array(z.string()).default(["others"]),
-      category: z.enum(CATEGORIES).optional().default("1. 경제 기초 지식"),
+      category: z.enum(CATEGORIES).optional().default("생활경제·제도"),
       ogImage: image().or(z.string()).optional(),
       description: z.string(),
       canonicalURL: z.string().optional(),

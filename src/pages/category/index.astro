@@ -9,11 +9,14 @@ import { CATEGORIES } from "@/content.config";
 import { CATEGORY_MAP } from "@/utils/getCategorySlug";
 import config from "@/config";
 
-const posts = await getCollection("posts", ({ data }) => !data.draft);
+const posts = await getCollection(
+  "posts",
+  ({ data }) => !data.draft && !data.noindex
+);
 
 const categoriesWithCount = CATEGORIES.map(categoryKey => {
   const count = posts.filter(
-    post => (post.data.category || "1. 경제 기초 지식") === categoryKey
+    post => (post.data.category || "생활경제·제도") === categoryKey
   ).length;
   const info = CATEGORY_MAP[categoryKey] || {
     name: categoryKey,
@@ -21,7 +24,7 @@ const categoriesWithCount = CATEGORIES.map(categoryKey => {
     desc: "",
   };
   return { key: categoryKey, count, ...info };
-});
+}).filter(({ count }) => count > 0);
 ---
 
 <Layout title={`카테고리 | ${config.site.title}`} robots="noindex, follow" disableAds={true}>
@@ -29,7 +32,7 @@ const categoriesWithCount = CATEGORIES.map(categoryKey => {
 
   <Breadcrumb />
 
-  <Main pageTitle="카테고리" pageDesc="TechCapitalLab 주제별 카테고리">
+  <Main pageTitle="카테고리" pageDesc="주제별 글 모음">
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
       {
         categoriesWithCount.map(({ name, slug, desc, count }) => (

@@ -5,7 +5,7 @@ modDatetime: 2026-09-14T03:00:00Z
 featured: false
 draft: true
 tags: ["아모레퍼시픽", "인베스터데이", "증권사리포트", "K뷰티", "에스트라", "일리윤", "주가전망"]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "아모레퍼시픽이 2026 인베스터데이에서 발표한 BY27 중장기 목표와 더마·헤어 2조 원 성장 로드맵을 분석합니다. 국내 6개 증권사의 목표주가와 턴어라운드 전략을 정리했습니다."
 ogImage: "../../assets/images/amorepacific-investor-day-by27-derma-hair-growth-20260914-og.png"
 ---

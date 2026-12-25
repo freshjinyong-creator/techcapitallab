@@ -6,7 +6,7 @@ author: "TechCapitalLab"
 featured: false
 draft: true
 tags: [K방산, 드론, 유무인복합체계, 한화에어로스페이스, LIG넥스원, 한국항공우주, 한화시스템, 방산주, 증권사리포트]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "DS투자증권의 방산 심층 리포트('드론, 너 내 동료가 돼라')를 바탕으로 러-우 및 중동 전쟁이 촉발한 무인기 혁명, 2027년 국방예산 속 유무인 복합체계(MUM-T)와 대드론 방공망 수혜주를 분석합니다."
 ogImage: "../../assets/images/drone-warfare-k-defense-mum-t-ds-report-20260908-og.png"
 ---

@@ -5,7 +5,7 @@ modDatetime: 2026-09-14T14:40:00Z
 featured: false
 draft: true
 tags: [SK이노베이션, 정유주, 정제마진, 유안타증권, 증권사리포트, 기업분석, 주가전망]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "유안타증권이 SK이노베이션의 2026년 영업이익을 10조 원으로 추정하며 목표주가를 20만 원으로 상향했습니다. 글로벌 공급 차질 14%와 정제마진 초호황, 구조조정 분석."
 ogImage: "../../assets/images/sk-innovation-2026-operating-profit-10trillion-yuanta-report-og.png"
 ---

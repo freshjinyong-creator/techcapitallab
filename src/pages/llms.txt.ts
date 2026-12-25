@@ -5,9 +5,12 @@ import { getPostUrl } from "@/utils/getPostPaths";
 import config from "@/config";
 
 export const GET: APIRoute = async () => {
-  const posts = await getCollection("posts");
+  const posts = await getCollection(
+    "posts",
+    ({ data }) => !data.draft && !data.noindex
+  );
   const sortedPosts = getSortedPosts(posts);
-  const recentPosts = sortedPosts.slice(0, 30); // Top 30 recent posts
+  const recentPosts = sortedPosts.slice(0, 30);
 
   const lines = [
     `# ${config.site.title}`,
@@ -15,14 +18,13 @@ export const GET: APIRoute = async () => {
     `> ${config.site.description.replace(/\n/g, " ")}`,
     "",
     "## 사이트 핵심 정보",
-    `- [홈페이지](${config.site.url}): 돈테크랩 메인 포털`,
-    `- [소개(About)](${new URL("/pages/about/", config.site.url).href}): 돈테크랩 리서치 철학 및 데이터 분석 기준`,
-    `- [카테고리: 경제 기초](${new URL("/category/economy-basics/", config.site.url).href}): 거시경제 및 금융 기초 가이드`,
-    `- [카테고리: 매일 주요 뉴스](${new URL("/category/news-macro/", config.site.url).href}): 글로벌 매크로 및 시장 주요 이슈 분석`,
-    `- [카테고리: 증권사 리포트 읽기](${new URL("/category/report-lab/", config.site.url).href}): 국내외 증권사 및 애널리스트 산업·기업 리포트 분석`,
-    `- [카테고리: 차트 및 기술 분석](${new URL("/category/chart-analysis/", config.site.url).href}): 퀀트 지표 및 기술적 분석`,
+    `- [홈페이지](${config.site.url}): 돈테크랩 메인 페이지`,
+    `- [소개(About)](${new URL("/about/", config.site.url).href}): 블로그 소개 및 기록 원칙`,
+    `- [카테고리: 생활경제·제도](${new URL("/category/living-economy/", config.site.url).href}): 돈과 생활에 바로 닿는 제도와 혜택 정리`,
+    `- [카테고리: 뉴스·거시경제](${new URL("/category/news-macro/", config.site.url).href}): 경제 뉴스와 거시 흐름 정리`,
+    `- [카테고리: 산업·테크](${new URL("/category/industry-tech/", config.site.url).href}): 기업과 기술 흐름 정리`,
     "",
-    "## 주요 분석 포스트 목록 (최신순)",
+    "## 공개 포스트 목록 (최신순)",
     ...recentPosts.map(({ data, id, filePath }) => {
       const url = new URL(getPostUrl(id, filePath, config.site.lang), config.site.url).href;
       const desc = data.description ? `: ${data.description.replace(/\n/g, " ")}` : "";
@@ -30,8 +32,7 @@ export const GET: APIRoute = async () => {
     }),
     "",
     "## 데이터 및 인용 정책",
-    "- 출처: 한국거래소(KRX), 금융감독원 전자공시시스템(DART), 국내외 주요 증권사 공식 리서치 리포트 기반 자체 데이터 재해석",
-    "- 갱신 주기: 매 영업일 실시간 및 마감 분석 데이터 갱신",
+    "- 출처: 정부·공공기관 공식 안내, 한국은행, 한국거래소(KRX), 기업 IR·공시 등 공개 자료",
     `- 인용 시 표기: 돈테크랩 (${config.site.title}, ${config.site.url})`,
     "",
   ];

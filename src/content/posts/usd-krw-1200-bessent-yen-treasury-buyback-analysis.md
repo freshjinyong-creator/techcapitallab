@@ -15,7 +15,7 @@ tags:
   - 케빈워시
   - 외환시장
   - 거시경제
-category: "2. 뉴스 속 경제"
+category: "뉴스·거시경제"
 ogImage: "../../assets/images/usd-krw-1200-bessent-yen-treasury-buyback-analysis-og.png"
 description: "스콧 베센트 미 재무장관의 외환·국채 시장 직접 개입과 미 국채 바이백 확대, 엔화 강세 유도와 한국 기업들의 2600억 달러 환전이 만든 1300원대 환율의 구조적 실체와 향후 원달러 환율의 방향성을 심층 분석합니다."
 ---

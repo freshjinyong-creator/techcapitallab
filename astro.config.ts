@@ -44,9 +44,9 @@ export default defineConfig({
   trailingSlash: "always",
   redirects: {
     "/news-macro": "/category/news-macro/",
-    "/economy-basics": "/category/economy-basics/",
-    "/report-lab": "/category/report-lab/",
-    "/chart-analysis": "/category/chart-analysis/",
+    "/economy-basics": "/category/living-economy/",
+    "/report-lab": "/category/industry-tech/",
+    "/chart-analysis": "/category/living-economy/",
     "/rss.xml/": "/rss.xml",
     "/fed-rate-cut-2026-global-liquidity": "/posts/us-interest-rate-yen-carry-china-supply-chain-kospi/",
     "/bigtech-fcf-shareholder-return": "/posts/ai-datacenter-power-demand-2040-utility-grid/",

@@ -5,7 +5,7 @@ modDatetime: 2026-09-22T08:00:00Z
 featured: true
 draft: true
 tags: ["삼성전자", "반도체", "대신증권", "류형근", "HBM", "주주환원", "증권사리포트"]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "대신증권 류형근 연구원의 삼성전자 'Beyond the cycle' 분석 리포트를 기반으로 반도체 업사이클 지속력, 선수금 구조, HBM 경쟁력, 150조 원 규모 주주환원 재원 분석까지 팩트 중심으로 심층 요약합니다."
 ogImage: "../../assets/images/samsung-electronics-beyond-the-cycle-daeshin-report-20260922-og.png"
 ---

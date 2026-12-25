@@ -11,7 +11,7 @@ tags:
   - 보조지표
   - 백테스팅
   - 차트분석
-category: "4. 실전 차트 분석"
+category: "생활경제·제도"
 ogImage: "../../assets/images/technical-indicators-ma-rsi-macd-backtest-guide.png"
 description: "이동평균선 정배열 눌림목, RSI 과매도 다이버전스, MACD 0선 돌파 등 핵심 보조지표의 매커니즘과 속임수(False Signal) 탈출 전략을 정밀하게 다룹니다."
 author: "FreshJinyong"

@@ -5,7 +5,7 @@ modDatetime: 2026-09-21T03:00:00Z
 featured: false
 draft: true
 tags: [2차전지, ESS, 플루언스에너지, LG에너지솔루션, 삼성SDI, 세방리튬배터리, 테슬라메가팩, AI데이터센터, 증권사리포트, 하나증권]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "하나증권이 글로벌 1위 ESS SI 기업 플루언스 에너지의 연간 가이던스 20% 하향의 실체와 미국 현지 용접·조립 병목 현상을 심층 분석했습니다. 수요 둔화가 아닌 공급 병목에 따른 LG엔솔·삼성SDI 수혜 구조를 정리합니다."
 ogImage: "../../assets/images/us-ess-welding-bottleneck-fluence-lges-samsungsdi-hana-report-20260921-og.png"
 ---

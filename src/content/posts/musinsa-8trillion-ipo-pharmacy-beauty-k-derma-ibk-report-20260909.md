@@ -15,7 +15,7 @@ tags:
   - 동국제약
   - 증권사리포트
   - IBK투자증권
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 ogImage: "../../assets/images/musinsa-8trillion-ipo-pharmacy-beauty-k-derma-ibk-report-20260909-og.png"
 description: "IBK투자증권이 분석한 무신사 코스피 상장 예비심사 청구(기업가치 8조-10조 원)와 9월 11일 오픈하는 400평 규모 '무신사 뷰티 홍대' 파머시 뷰티 전략. 올리브영 독점 구도 균열과 5조 원 규모 K-더마 코스메틱 밸류체인 수혜주를 정밀 분석합니다."
 ---

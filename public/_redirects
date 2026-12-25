@@ -2,6 +2,8 @@
 /sitemap.xml /sitemap-index.xml 301
 
 # Removed broker report summaries (draft: true)
+/posts/ai-datacenter-power-distribution-transformer-supercycle-20261007/ /posts/ 301
+/posts/ai-datacenter-power-distribution-transformer-supercycle-20261007 /posts/ 301
 /posts/ai-productivity-paradox-labor-inflation-shinhan-analysis/ /posts/ 301
 /posts/ai-productivity-paradox-labor-inflation-shinhan-analysis /posts/ 301
 /posts/construction-204t-backlog-cash-conversion-speed-yuanta-report-20260921/ /posts/ 301
@@ -16,3 +18,14 @@
 /posts/kiwoom-etf-pension-strategy-irp-isa-guide /posts/ 301
 /posts/semiconductor-supply-channel-separation-sk-report-20260909/ /posts/ 301
 /posts/semiconductor-supply-channel-separation-sk-report-20260909 /posts/ 301
+
+# Legacy category redirects (3-category reorganization)
+/category/economy-basics/ /category/living-economy/ 301
+/category/economy-basics /category/living-economy/ 301
+/category/economy-basics/* /category/living-economy/ 301
+/category/report-lab/ /category/industry-tech/ 301
+/category/report-lab /category/industry-tech/ 301
+/category/report-lab/* /category/industry-tech/ 301
+/category/chart-analysis/ /category/living-economy/ 301
+/category/chart-analysis /category/living-economy/ 301
+/category/chart-analysis/* /category/living-economy/ 301

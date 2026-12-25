@@ -7,7 +7,7 @@ author: "TechCapitalLab"
 featured: false
 draft: true
 tags: ["한화에어로스페이스", "012450", "현대로템", "064350", "한국항공우주", "047810", "K방산", "증권사리포트", "미래에셋증권"]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 ogImage: "../../assets/images/k-defense-big3-hanwha-aerospace-hyundai-rotem-kai-miraeasset-report-20261001-og.png"
 ---
 

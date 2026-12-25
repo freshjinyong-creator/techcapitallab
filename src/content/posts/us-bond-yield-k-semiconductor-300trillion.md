@@ -5,7 +5,7 @@ modDatetime: 2026-08-21T01:30:00Z
 featured: true
 draft: true
 tags: [삼성전자, SK하이닉스, 주주환원, 미국국채금리, 코스피, HBM, 잉여현금흐름]
-category: "2. 뉴스 속 경제"
+category: "뉴스·거시경제"
 ogImage: "../../assets/images/us-bond-yield-k-semiconductor-300trillion.jpg"
 description: "미국 빅테크의 AI 투자용 회사채 발행과 국채금리 상승으로 코스피가 변동성을 보이는 가운데, 삼성전자와 SK하이닉스의 2년 FCF 720조 원 전망과 300조 원 주주환원 시나리오를 정밀 분석합니다."
 ---

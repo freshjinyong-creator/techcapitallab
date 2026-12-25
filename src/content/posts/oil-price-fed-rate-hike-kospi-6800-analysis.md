@@ -11,7 +11,7 @@ tags:
   - 환율
   - 방산
   - 현대차
-category: "2. 뉴스 속 경제"
+category: "뉴스·거시경제"
 description: "중동발 유가 90달러 돌파와 연준의 금리 인상 시사, 1360원대 원화 강세와 K-방산 수주가 맞부딪히는 코스피 6800선 분기점의 투자 전략을 분석합니다."
 ogImage: "../../assets/images/oil-price-fed-rate-hike-kospi-6800-analysis.png"
 ---

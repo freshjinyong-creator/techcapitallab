@@ -13,7 +13,7 @@ tags:
   - 롯데렌탈
   - MLCC
   - 방산
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 ogImage: "../../assets/images/broker-report-roundup-2026-09-02.png"
 description: "2026년 9월 2일 여의도 증권가 핵심 리포트를 종합 분석하여 삼성전기 1조 원 AI MLCC 수주, RFHIC 어닝 서프라이즈, 티씨머티리얼즈 3배 증설, 셀트리온제약 및 롯데렌탈의 주가 전망을 정리합니다."
 ---

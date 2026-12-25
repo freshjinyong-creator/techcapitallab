@@ -3,7 +3,7 @@ title: "휴머노이드 로봇 양산 임박인데 어떤 주식이 뜰까? 디�
 pubDatetime: 2026-09-06T23:00:00.000Z
 ogImage: "../../assets/images/humanoid-robot-us-supply-chain-dkt-hallacast-analysis.png"
 description: "미국의 첨단 로봇 탈중국 규제와 2035년 41만 대 한국 공급망 전망 속에서 디케이티와 한라캐스트의 증권사 리포트 핵심 실증 데이터와 밸류에이션을 심층 분석합니다."
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 tags:
   - "증권사리포트"
   - "휴머노이드"

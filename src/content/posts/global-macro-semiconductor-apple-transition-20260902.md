@@ -11,7 +11,7 @@ tags:
   - SK하이닉스
   - CXMT
   - 애플
-category: "2. 뉴스 속 경제"
+category: "뉴스·거시경제"
 ogImage: "../../assets/images/global-macro-semiconductor-20260902.png"
 description: "미 국채금리 4.8% 급등과 유가 반등 속에서 한국의 8월 수출이 982억 5,000만 달러를 기록했습니다. 삼성전자와 SK하이닉스의 13조 원 자사주 수비와 중국 CXMT의 HBM3E 양산 추격, 애플의 존 터너스 신임 CEO 체제 전환을 심층 해부합니다."
 ---

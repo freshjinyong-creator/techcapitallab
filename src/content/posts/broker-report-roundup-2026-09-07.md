@@ -5,7 +5,7 @@ modDatetime: 2026-09-07T09:15:00Z
 featured: true
 draft: true
 tags: [증권사리포트, 코스피반등, 9월FOMC, 금리동결, 반도체소부장, 로봇주, 로보티즈, GPT6, 장마감시황]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "2026년 9월 7일 국내 주요 증권사(KB·신한·유안타·대신) 장마감 시황 및 마켓 다이제스트 분석. 코스피 6,687pt 반등 원인, 연준 월러 이사 금리 동결 발언, 반도체 소부장·로봇주 수급 쏠림 및 주요 종목 분석."
 ogImage: "../../assets/images/broker-report-roundup-2026-09-07.png"
 ---

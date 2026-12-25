@@ -5,7 +5,7 @@ modDatetime: 2026-09-30T00:30:00Z
 featured: true
 draft: true
 tags: ["파크시스템스", "140860", "원자현미경", "어드밴스드패키징", "SK증권", "증권사리포트"]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "SK증권이 파크시스템스(140860) 목표주가를 39만 원으로 상향했습니다. 고가 AI 패키징 불량 비용 폭증, 하이브리드 본딩 Cu Dishing 나노 계측 독점, 2분기 역대급 수주잔고 1,125억 분석."
 ogImage: "../../assets/images/park-systems-afm-advanced-packaging-sk-report-og.png"
 ---

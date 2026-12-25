@@ -14,7 +14,10 @@ import { CATEGORY_MAP, getCategorySlug } from "@/utils/getCategorySlug";
 import config from "@/config";
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
-  const posts = await getCollection("posts", ({ data }) => !data.draft);
+  const posts = await getCollection(
+    "posts",
+    ({ data }) => !data.draft && !data.noindex
+  );
 
   return CATEGORIES.flatMap(categoryKey => {
     const slug = getCategorySlug(categoryKey);
@@ -26,9 +29,13 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
 
     const categoryPosts = getSortedPosts(
       posts.filter(
-        post => (post.data.category || "1. 경제 기초 지식") === categoryKey
+        post => (post.data.category || "생활경제·제도") === categoryKey
       )
     );
+
+    if (categoryPosts.length === 0) {
+      return [];
+    }
 
     return paginate(categoryPosts, {
       params: { category: slug },

@@ -13,7 +13,7 @@ tags:
   - 반도체소부장
   - 하나증권
   - 증권사리포트
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 ogImage: "../../assets/images/psk-holdings-3q26-preview-cowos-hbm-hana-report-20260911-og.png"
 description: "하나증권이 목표주가를 220,000원으로 상향한 피에스케이홀딩스(031980)의 3Q26 실적 퀀텀점프(영업익 +154% QoQ), TSMC·ASE CoWoS 증설, 리플로우·디스컴 장비 독점력과 2027년 실적 전망을 심층 분석합니다."
 ---

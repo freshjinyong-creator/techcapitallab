@@ -5,7 +5,7 @@ modDatetime: 2026-09-14T11:00:00Z
 featured: false
 draft: false
 tags: ["AI데이터센터", "인공지능", "전력인프라", "액체냉각", "현장발전", "SMR", "빅테크"]
-category: "2. 뉴스 속 경제"
+category: "산업·테크"
 description: "미국 전역에서 1,500개 데이터센터 신설이 추진되는 가운데, 주민 70% 반대와 75개소 건설 중단(모라토리엄) 사태가 발생했습니다. 전력·냉각수 부족 문제와 차세대 액체냉각, 현장발전(SMR/연료전지) 수혜 인프라를 정밀 분석합니다."
 ogImage: "../../assets/images/ai-datacenter-nimby-moratorium-liquid-cooling-onsite-power-20260914-og.png"
 author: "FreshJinyong"
@@ -130,3 +130,11 @@ GPU 수만 장이 뿜어내는 극심한 열을 식히기 위해 전통적인 �
 ---
 
 *본 포스트는 KBS 크랩(KLAB) 심층 보도, 미국 에너지정보청(EIA) 전력 통계, 블룸버그 인프라 리포트, 미국 각 주 의회 입법 데이터를 바탕으로 작성된 기술 및 산업 분석 자료입니다. 본 자료는 객관적인 사실 전달과 인프라 구조 분석을 목적으로 하며, 특정 종목이나 자산의 매수 또는 매도를 권유하지 않습니다. 모든 투자 판단과 책임은 투자자 본인에게 있습니다.*
+
+---
+
+## 참고 자료
+
+- [Orange County(NC) — 데이터센터 1년 모라토리엄 조례 원문(전력·소음·용수 사유 명시)](https://weblink.orangecountync.gov/WebLink/DocView.aspx?id=78385&dbid=0&repo=OrangeCountyNC)
+- [U.S. DOE — COOLERCHIPS 액체냉각 등 고효율 냉각 15개 과제](https://www.energy.gov/articles/doe-announces-40-million-more-efficient-cooling-data-centers)
+- [FERC — PJM co-location(현장 발전 직접연결) 명령에 대한 위원 의견](https://www.ferc.gov/news-events/news/e-1-commissioner-rosners-concurrence-pjm-co-location)

@@ -14,7 +14,7 @@ tags:
   - HBM
   - CXMT
   - 증권사리포트
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "엔비디아 차세대 아키텍처 Vera Rubin의 SoCAMM2 채택과 중국 CXMT 증설로 본딩와이어 수요가 급증하고 있습니다. 글로벌 점유율 1위 엠케이전자 2026년 실적 턴어라운드와 기술적 수혜 구조를 정밀 분석합니다."
 ogImage: "../../assets/images/socamm2-vera-rubin-mkelectron-bonding-wire-turnaround-20260911-og.png"
 ---

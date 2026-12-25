@@ -5,7 +5,7 @@ modDatetime: 2026-09-14T13:00:00Z
 featured: false
 draft: false
 tags: ["나이키", "나이키주가", "DTC전략", "호카", "온러닝", "안타스포츠", "기업분석"]
-category: "2. 뉴스 속 경제"
+category: "산업·테크"
 description: "글로벌 스포츠 브랜드의 제왕 나이키가 18년 만에 S&P100 지수에서 퇴출당하고 주가가 고점 대비 50% 이상 폭락했습니다. DTC 맹신, 기능성 러닝 혁신 실종, 중국 로컬 브랜드의 추격이라는 3대 패착과 신임 CEO 엘리엇 힐의 부활 과제를 정밀 분석합니다."
 ogImage: "../../assets/images/nike-stock-crash-dtc-failure-hoka-on-running-20260914-og.png"
 author: "FreshJinyong"
@@ -136,3 +136,12 @@ author: "FreshJinyong"
 ---
 
 *본 포스트는 유튜브 언더스탠딩 백종훈 기자의 심층 보도, 나이키(Nike Inc.) 공식 분기 실적 보고서(10-Q/10-K), 블룸버그 인텔리전스 리서치, 팩트셋(FactSet) 재무 데이터를 바탕으로 작성된 기업 분석 자료입니다. 본 자료는 객관적인 사실 전달과 경영 전략 분석을 목적으로 하며, 특정 주식의 매수 또는 매도를 추천하지 않습니다. 모든 투자 결정에 대한 책임은 투자자 본인에게 있습니다.*
+
+---
+
+## 참고 자료
+
+- [NIKE, Inc. — FY2025 Q4·연간 실적 보도자료(Direct -13% / Wholesale -7%)](https://investors.nike.com/news-events/press-releases/detail/551/nike-inc-reports-fiscal-2025-fourth-quarter-and-full-year-results)
+- [NIKE, Inc. — FY2026 Q1 실적 보도자료(2025-09-30)](https://investors.nike.com/news-events/press-releases/detail/555/nike-inc-reports-fiscal-2026-first-quarter-results)
+- [Deckers Brands — FY2025 실적 보도자료(SEC EDGAR EX-99.1, HOKA +23.6%)](https://www.sec.gov/Archives/edgar/data/910521/000091052125000013/deckex991pressrelease-3312.htm)
+- [On Holding — FY2025 연간 실적 및 Form 20-F 공시(순매출 +30.0%)](https://investors.on-running.com/news/news-details/2026/On-Announces-Fourth-Quarter-and-Full-Year-Results-and-the-Filing-of-its-Annual-Report-on-Form-20-F-for-2025/)

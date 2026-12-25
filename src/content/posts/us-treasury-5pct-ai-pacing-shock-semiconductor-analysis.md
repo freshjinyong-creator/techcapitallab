@@ -5,7 +5,7 @@ modDatetime: 2026-09-14T14:40:00Z
 featured: false
 draft: true
 tags: [미국국채금리, 인플레이션, FOMC, 반도체, AI, 빅테크, 거시경제]
-category: "2. 뉴스 속 경제"
+category: "뉴스·거시경제"
 description: "미국 10년물 국채금리가 장중 5.0%를 돌파하고 AI 속도조절론이 대두되며 글로벌 반도체 및 테크주가 급락했습니다. 금리 충격과 AI Capex의 실질적 전망 분석."
 ogImage: "../../assets/images/us-treasury-5pct-ai-pacing-shock-semiconductor-analysis-og.png"
 ---

@@ -11,7 +11,7 @@ tags:
   - YMTC
   - 삼성전자
   - SK하이닉스
-category: "2. 뉴스 속 경제"
+category: "산업·테크"
 ogImage: "../../assets/images/china-semiconductor.svg"
 description: CXMT·YMTC가 키옥시아를 제치고 삼성전자·SK하이닉스 턱밑까지 추격했다. 중국 메모리 점유율 확대가 한국 반도체에 미치는 장기 위협과 투자 시사점을 분석한다.
 author: "FreshJinyong"
@@ -116,16 +116,9 @@ author: "FreshJinyong"
 
 ---
 
-## 출처 및 참고 자료
-
-- TrendForce, Omdia 글로벌 메모리 시장 분석 (2026)
-- 연합뉴스, 서울경제 (중국 반도체 추격 관련 보도)
-- 산업통상자원부 반도체 수출 통계
-
 ## 마무리 및 핵심 요약
 
 중국 반도체(YMTC·CXMT)의 추격은 이제 '위협 가능성'이 아니라 '현재 진행형'입니다. 낸드에서는 마이크론 추월이 전망되고, D램에서도 키옥시아를 제치며 삼전닉스 턱밑까지 올라왔습니다. 하지만 메모리 반도체는 LCD와 달리 <strong>기술 해자</strong>(수율·HBM·고객 인증)가 깊고, 한국은 여전히 HBM에서 압도적 우위를 지키고 있습니다. 결국 관건은 <strong>한국이 첨단 공정으로 얼마나 빠르게 이동하느냐이</strong>며, 투자자는 점유율보다 <strong>수익성과 HBM 수주를</strong> 기준으로 판단해야 합니다.
-
 
 ---
 
@@ -133,8 +126,18 @@ author: "FreshJinyong"
 
 > 본 콘텐츠는 교육·정보 제공 목적이며 특정 종목의 매수·매도 추천이 아닙니다. 투자 판단의 책임은 투자자 본인에게 있습니다.
 
-
 ---
 
 ### 💡 함께 읽으면 좋은 연관 칼럼
 * [엔비디아 호실적인데 삼성전자·SK하이닉스는 왜 하락? 반도체주 디커플링 원인 3가지](/posts/semiconductor-decoupling-nvidia-samsung-sk-hynix/)
+
+---
+
+## 참고 자료
+
+- [CXMT 공식 — DDR5/LPDDR5X 등 제품 라인업](https://www.cxmt.com/en/product.html)
+- [YMTC 공식 — Xtacking 3.0 3D NAND 적용 PC411 사양서 (PDF)](https://website-cdn.ymtc.com/en/resources/file/20241210/a559542c10373b90440294d02fa9fc57.pdf)
+- [U.S. BIS / Federal Register — YMTC Entity List 등재 최종규칙 원문 (PDF)](https://public-inspection.federalregister.gov/2022-27151.pdf)
+- TrendForce, Omdia 글로벌 메모리 시장 분석 (2026)
+- 연합뉴스, 서울경제 (중국 반도체 추격 관련 보도)
+- 산업통상자원부 반도체 수출 통계

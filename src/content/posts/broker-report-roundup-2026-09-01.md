@@ -12,7 +12,7 @@ tags:
   - 한화에어로스페이스
   - 한국토지신탁
   - ESS
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 ogImage: "../../assets/images/broker-report-roundup-2026-09-01.png"
 description: "2026년 9월 1일 여의도 증권가 핵심 리포트를 종합 분석하여 통신 3사 AI 과금화, 북미 1.5조 LFP ESS 수주, 삼성전자 온양 외주화 수혜주 및 목표주가를 정리합니다."
 ---

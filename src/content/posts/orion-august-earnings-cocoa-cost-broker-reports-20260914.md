@@ -5,7 +5,7 @@ modDatetime: 2026-09-14T03:00:00Z
 featured: false
 draft: true
 tags: ["오리온", "음식료주", "증권사리포트", "실적분석", "코코아원가", "주가전망"]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "오리온이 2026년 8월 4개국 합산 영업이익 505억 원을 기록했습니다. 코코아 가격 급락과 글로벌 채널 확대에 따른 국내 5개 증권사의 목표주가(최대 22만 원)와 턴어라운드 포인트를 정밀 분석합니다."
 ogImage: "../../assets/images/orion-august-earnings-cocoa-cost-broker-reports-20260914-og.png"
 ---

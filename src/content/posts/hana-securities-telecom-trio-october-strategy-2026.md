@@ -6,7 +6,7 @@ modDatetime: 2026-09-30T04:00:00Z
 featured: true
 draft: true
 tags: ["SK텔레콤", "017670", "KT", "030200", "LG유플러스", "032640", "하나증권", "통신주", "10월전략", "AIDC"]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 ogImage: "../../assets/images/hana-securities-telecom-trio-october-strategy-2026-og.png"
 ---
 

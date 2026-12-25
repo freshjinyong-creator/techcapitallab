@@ -5,7 +5,7 @@ modDatetime: 2026-08-21T00:30:00Z
 featured: false
 draft: false
 tags: [전력망, AI데이터센터, 전력수요, 증권사리포트, ESS배터리, 전기요금]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 ogImage: "../../assets/images/ai-datacenter-power-demand-2040.jpg"
 description: "하나증권 8월 21일 유틸리티 및 ESS 리포트 분석. 2040년 대한민국 전력소비량 전망치가 최대 885TWh로 대폭 상향된 배경과 AI 데이터센터, 반도체 클러스터, 지역별 도매가격제(LMP) 영향 및 전력망 관련주 투자 체크포인트를 정리합니다."
 author: "FreshJinyong"
@@ -144,14 +144,21 @@ author: "FreshJinyong"
 
 관련 산업의 세부 리포트 분석과 기업별 가치평가에 대한 추가 정보는 블로그의 다른 리서치 포스트를 참조하시기 바랍니다.
 
-- [증권사 리포트 읽기 카테고리 바로가기](/category/report-lab/)
+- [산업·테크 카테고리 바로가기](/category/industry-tech/)
 
 ---
 
 > <strong>면책 고지 (Disclaimer):</strong> 본 글은 하나증권 유틸리티 및 ESS 산업 리포트(2026.08.21) 등 공개된 금융 시장 자료를 바탕으로 작성된 분석 콘텐츠이며, 특정 종목에 대한 투자 추천이나 권유가 아닙니다. 모든 투자의 최종 책임은 투자자 본인에게 있습니다.
 
-
 --- 
 
 ### 💡 함께 읽으면 좋은 연관 칼럼
 * [누가 이 많은 GPU를 다 쓸까? 국내 AI 데이터센터 수요 4단계 레이어와 수익화 전략 분석](/posts/who-uses-all-these-gpus-korean-ai-dc-monetization/)
+
+---
+
+## 참고 자료
+
+- [EIA — AEO2026 데이터센터 서버 전력 전망(2040년 이후 효율 가정 포함)](https://www.eia.gov/todayinenergy/detail.php?id=67704)
+- [IEA — Energy and AI, 데이터센터 전력수요 전망](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai)
+- [기후에너지환경부 — 제12차 전력수급기본계획 2040년 수요 재전망 토론회 공지 (수치 원표 아닌 공지 참고)](https://www.mcee.go.kr/home/web/board/read.do?menuId=10598&boardMasterId=939&boardCategoryId=&boardId=1884280)

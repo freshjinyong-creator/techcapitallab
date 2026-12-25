@@ -14,7 +14,7 @@ tags:
   - 게임스컴
   - 증권사리포트
   - 키움증권
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 ogImage: "../../assets/images/gamescom-2026-china-aaa-games-capcom-model-kiwoom-report-20260910-og.png"
 description: "키움증권 게임 산업 인뎁스 리포트를 바탕으로 게임스컴 2026에서 확인된 중국 게임사의 AAA급 공습, P2W 한계와 캡콤(Capcom)의 멀티 IP PER 리레이팅 모델, 국내 주요 3사(시프트업·크래프톤·엔씨소프트)의 생존 전략을 심층 분석합니다."
 noindex: true

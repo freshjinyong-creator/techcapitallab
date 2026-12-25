@@ -14,7 +14,7 @@ tags:
   - 마벨
   - AI데이터센터
   - 증권사리포트
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "스마트폰과 전장 부품에 머물던 아모텍이 AI 서버 및 광네트워크용 고부가 MLCC 공급사로 체질을 개선하고 있습니다. 2027년 영업이익 350억 원(+274% YoY) 턴어라운드와 글로벌 공급망 구조를 분석합니다."
 ogImage: "../../assets/images/amotech-ai-server-mlacc-coherent-turnaround-20260911-og.png"
 ---

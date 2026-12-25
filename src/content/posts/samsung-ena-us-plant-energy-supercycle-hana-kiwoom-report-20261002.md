@@ -7,7 +7,7 @@ author: "TechCapitalLab"
 featured: false
 draft: true
 tags: ["삼성E&A", "028050", "하나증권", "키움증권", "대미투자", "플랜트", "EPC", "증권사리포트"]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 ogImage: "../../assets/images/samsung-ena-us-plant-energy-supercycle-hana-kiwoom-report-20261002-og.png"
 ---
 

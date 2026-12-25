@@ -5,7 +5,7 @@ modDatetime: 2026-09-21T11:50:00Z
 featured: false
 draft: true
 tags: [알테오젠, 에스티팜, 휴젤, SC제형, 올리고뉴클레오타이드, 보톡스, 미국직판, 증권사리포트, 바이오]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "알테오젠의 SC제형 기술 수출, 에스티팜의 올리고뉴클레오타이드 수주 폭증, 휴젤의 미국 보톡스 직판 체제 가동 등 국내 대표 바이오·제약 3사의 글로벌 영토 확장 로드맵과 2027년까지의 실적 가시성을 증권사 최신 리포트를 바탕으로 계량 분석합니다."
 ogImage: "../../assets/images/bigpharma-sc-transition-botox-us-direct-sales-alteogen-stpharm-hugel-2026-og.png"
 ---

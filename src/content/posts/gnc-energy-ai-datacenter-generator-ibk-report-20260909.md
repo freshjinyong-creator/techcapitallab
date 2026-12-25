@@ -13,7 +13,7 @@ tags:
   - 증권사리포트
   - IBK투자증권
   - 테크투자
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 ogImage: "../../assets/images/gnc-energy-ai-datacenter-generator-ibk-report-20260909-og.png"
 description: "IBK투자증권이 지엔씨에너지(119850)에 대해 투자의견 Buy와 목표주가 70,000원을 신규 제시했습니다. 국내 8.4GW AI 데이터센터 증설과 4.2조 비상발전기 시장 70% 독점, 가스터빈 고마진 믹스 개선 및 2028년 영업이익 1,000억 원 돌파 로드맵을 정밀 분석합니다."
 ---

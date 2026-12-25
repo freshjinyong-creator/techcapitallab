@@ -5,7 +5,7 @@ modDatetime: 2026-09-22T01:30:00Z
 featured: false
 draft: true
 tags: [하이브, 에스엠, JYP, 와이지엔터, KPOP, 방탄소년단, 블랙핑크, 스트레이키즈, 엔터주, 증권사리포트]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "반도체에 가려져 연초 대비 PER 15배까지 추락했던 K-엔터 4사가 방탄소년단 전원 군 전역 완전체 컴백, 빅뱅 20주년 투어, 스트레이키즈 스타디움 랠리로 역대급 실적 턴어라운드를 시작합니다. SK증권 4사 동시 커버리지 리포트를 바탕으로 핵심 모멘텀을 심층 분석합니다."
 ogImage: "../../assets/images/kpop-4-entertainment-turnaround-bts-bigbang-sk-report-20260922-og.png"
 ---

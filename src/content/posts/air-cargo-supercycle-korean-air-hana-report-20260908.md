@@ -6,7 +6,7 @@ author: "TechCapitalLab"
 featured: false
 draft: true
 tags: [대한항공, 항공화물, 화물운임, C커머스, 반도체수출, 광동체화물기, 물류대란, 증권사리포트]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "하나증권의 항공화물 산업 분석 리포트('Air Cargo SuperCycle')를 바탕으로 미주 장거리 노선 믹스 개선, 중국 C-커머스 환적 물량과 AI 반도체 수출 급증, 광동체 공급 부족 속 대한항공의 실적 퀀텀점프를 분석합니다."
 ogImage: "../../assets/images/air-cargo-supercycle-korean-air-hana-report-20260908-og.png"
 ---

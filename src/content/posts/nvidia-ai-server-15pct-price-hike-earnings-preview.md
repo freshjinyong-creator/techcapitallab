@@ -2,7 +2,7 @@
 title: "엔비디아 AI 서버 15% 전격 인상과 실적 발표, 반도체 공급망의 향방은? 메모리 품귀의 역습과 차세대 루빈 아키텍처 관전 포인트"
 description: "엔비디아의 AI 서버 공급 가격 15% 이상 인상 추진 배경과 이번 주 예정된 실적 발표, 차세대 루빈 아키텍처 로드맵이 반도체 공급망과 빅테크 투자에 미칠 영향을 심층 분석합니다."
 pubDatetime: 2026-08-23T22:30:00.000Z
-category: "2. 뉴스 속 경제"
+category: "뉴스·거시경제"
 ogImage: "../../assets/images/nvidia-ai-server-15pct-price-hike.jpg"
 tags:
   - 엔비디아

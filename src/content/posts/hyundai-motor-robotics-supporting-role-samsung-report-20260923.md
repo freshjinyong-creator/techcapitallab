@@ -5,7 +5,7 @@ modDatetime: 2026-09-23T02:00:00Z
 featured: false
 draft: true
 tags: ["현대차", "005380", "보스턴다이내믹스", "로봇", "삼성증권", "임은영", "피지컬AI"]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "삼성증권 보고서를 통해 테슬라 옵티머스와의 정면 승부를 피하고 로봇 사업의 조연과 계열사 분담을 선택한 현대차의 냉혹한 자금 조달 현실과 밸류에이션을 분석합니다."
 ogImage: "../../assets/images/hyundai-motor-robotics-supporting-role-samsung-report-20260923-og.png"
 author: "FreshJinyong"

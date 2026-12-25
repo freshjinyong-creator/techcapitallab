@@ -5,7 +5,7 @@ modDatetime: 2026-09-03T23:30:00Z
 featured: true
 draft: true
 tags: [증권사리포트, BCI지수, 팬오션, DB손해보험, 롯데이노베이트, 밸류업]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 description: "2026년 9월 4일 자 국내 주요 증권사(한화·대신·미래에셋·하나·한국투자·메리츠) 보고서 28건 분석. 벌크선 운임 급등 수혜주, 밸류업 2.0 주주환원주, 데이터센터 DBO 및 K-뷰티 ODM 실적주 정밀 진단."
 ogImage: "../../assets/images/broker-report-roundup-2026-09-04.png"
 ---

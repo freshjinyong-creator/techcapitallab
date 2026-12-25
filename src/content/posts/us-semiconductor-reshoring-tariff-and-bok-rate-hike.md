@@ -3,7 +3,7 @@ title: "미국 반도체 리쇼어링 관세 압박과 한국은행 연속 금�
 description: "백악관의 완제품 타깃 신규 관세 도입 예고와 한국은행의 기준금리 3.0% 깜짝 추가 인상이 초래할 한국 반도체 공급망 및 자금 조달 충격과 대응 전략을 심층 분석합니다."
 pubDatetime: 2026-08-28T01:15:00Z
 ogImage: "../../assets/images/us-semiconductor-reshoring-tariff-and-bok-rate-hike.jpg"
-category: "2. 뉴스 속 경제"
+category: "뉴스·거시경제"
 featured: true
 draft: true
 tags: [반도체, 미국관세, 한국은행, 기준금리, SK하이닉스, 삼성전자, 거시경제, 리쇼어링]

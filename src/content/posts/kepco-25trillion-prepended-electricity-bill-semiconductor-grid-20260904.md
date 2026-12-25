@@ -5,7 +5,7 @@ modDatetime: 2026-09-03T23:10:00Z
 featured: true
 draft: true
 tags: [한국전력, 삼성전자, SK하이닉스, 반도체클러스터, 전력망, 재무분석]
-category: "2. 뉴스 속 경제"
+category: "뉴스·거시경제"
 description: "한전이 삼성전자와 SK하이닉스에 25조 원 규모의 5년치 전기요금 선납을 제안했습니다. 210조 원 누적 부채와 용인 반도체 클러스터 전력망 투자 재원 마련의 정량적 배경 및 기회비용을 분석합니다."
 ogImage: "../../assets/images/kepco-25trillion-prepended-electricity-bill-semiconductor-grid-20260904.png"
 ---

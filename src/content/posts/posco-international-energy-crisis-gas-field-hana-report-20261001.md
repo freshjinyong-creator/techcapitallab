@@ -7,7 +7,7 @@ author: "TechCapitalLab"
 featured: false
 draft: true
 tags: ["포스코인터내셔널", "047050", "하나증권", "가스전", "에너지", "증권사리포트"]
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 ogImage: "../../assets/images/posco-international-energy-crisis-gas-field-hana-report-20261001-og.png"
 ---
 

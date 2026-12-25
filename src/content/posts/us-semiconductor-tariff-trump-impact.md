@@ -4,7 +4,7 @@ description: "미 트럼프 행정부가 서버·노트북 등 완제품 반도�
 pubDatetime: 2026-08-28T13:00:00Z
 modDatetime: 2026-08-28T13:00:00Z
 ogImage: "../../assets/images/us-semiconductor-tariff-trump-impact.png"
-category: "2. 뉴스 속 경제"
+category: "뉴스·거시경제"
 featured: false
 draft: true
 tags: [트럼프, 반도체관세, 삼성전자, SK하이닉스, 완제품관세, AI서버, 리쇼어링, 통상정책]

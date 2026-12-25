@@ -13,7 +13,7 @@ tags:
   - 하이엑시엄
   - 증권사리포트
   - SK증권
-category: "3. 증권사 리포트 읽기"
+category: "산업·테크"
 ogImage: "../../assets/images/doosan-fuel-cell-us-ai-datacenter-pafc-sk-report-20260909-og.png"
 description: "SK증권이 두산퓨얼셀(336260)에 대해 목표주가를 74,000원으로 대폭 상향했습니다. 미국 자회사 하이엑시엄향 5,014억 원 규모 PAFC 연료전지 공급계약의 실체, 미국 AI 데이터센터 인허가 규제의 정치적 본질과 2027년 흑자전환 로드맵을 심층 분석합니다."
 ---
