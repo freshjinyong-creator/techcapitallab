@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import {
   defineConfig,
   envField,
@@ -19,6 +21,23 @@ import {
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { quantAdvisorVitePlugin } from "./src/utils/quantDevMiddleware";
 import config from "./astro-paper.config";
+
+function getNoindexSlugs(): Set<string> {
+  const postsDir = path.resolve("./src/content/posts");
+  const slugs = new Set<string>();
+  if (!fs.existsSync(postsDir)) return slugs;
+  for (const file of fs.readdirSync(postsDir)) {
+    if (!file.endsWith(".md") && !file.endsWith(".mdx")) continue;
+    const raw = fs.readFileSync(path.join(postsDir, file), "utf-8");
+    const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (match && /^\s*noindex\s*:\s*true\s*$/m.test(match[1])) {
+      slugs.add(file.replace(/\.(md|mdx)$/, ""));
+    }
+  }
+  return slugs;
+}
+
+const NOINDEX_SLUGS = getNoindexSlugs();
 
 export default defineConfig({
   site: config.site.url,
@@ -45,6 +64,8 @@ export default defineConfig({
         if (page.includes("/advisor/") || page.endsWith("/advisor") || page.endsWith("/advisor/")) return false;
         if (page.includes("/crypto-bot/") || page.endsWith("/crypto-bot") || page.endsWith("/crypto-bot/")) return false;
         if (/\/posts\/\d+\/?$/.test(page)) return false;
+        const postMatch = page.match(/\/posts\/([^/]+)\/?$/);
+        if (postMatch && NOINDEX_SLUGS.has(postMatch[1])) return false;
         if (config.features?.showArchives === false && page.endsWith("/archives/")) return false;
         return true;
       },

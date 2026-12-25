@@ -24,6 +24,7 @@ const posts = defineCollection({
       title: z.string(),
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),
+      noindex: z.boolean().optional(),
       tags: z.array(z.string()).default(["others"]),
       category: z.enum(CATEGORIES).optional().default("1. 경제 기초 지식"),
       ogImage: image().or(z.string()).optional(),

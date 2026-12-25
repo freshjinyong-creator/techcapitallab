@@ -13,8 +13,9 @@ tags:
   - 키움증권
   - 자산배분
 ogImage: "../../assets/images/kiwoom-etf-pension-strategy-irp-isa-guide-og.png"
-draft: false
+draft: true
 author: "FreshJinyong"
+noindex: true
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

@@ -12,8 +12,9 @@ tags:
   - 디스인플레이션
   - 거시경제
 ogImage: "../../assets/images/ai-productivity-paradox-labor-inflation-shinhan-analysis-og.png"
-draft: false
+draft: true
 author: "FreshJinyong"
+noindex: true
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

@@ -7,13 +7,14 @@ type Props = {
   description?: string;
   ogImage?: string;
   canonicalURL?: string;
+  robots?: string;
   pubDatetime?: Date;
   modDatetime?: Date | null;
 };
 
 const { site } = config;
 
-const { title, description, ogImage, canonicalURL, pubDatetime, modDatetime } =
+const { title, description, ogImage, canonicalURL, robots, pubDatetime, modDatetime } =
   Astro.props;
 
 const structuredData = {
@@ -47,7 +48,7 @@ const structuredData = {
 };
 ---
 
-<Layout {title} {description} {ogImage} {canonicalURL}>
+<Layout {title} {description} {ogImage} {canonicalURL} {robots}>
   <Fragment slot="head">
     <!-- Override og:type for article pages -->
     <meta property="og:type" content="article" />

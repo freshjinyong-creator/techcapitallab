@@ -15,6 +15,7 @@ tags:
 ogImage: "../../assets/images/bubble-history-dotcom-japan-financial-crisis.jpg"
 draft: false
 author: "FreshJinyong"
+noindex: true
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

@@ -4,7 +4,7 @@ pubDatetime: 2026-09-10T00:48:00Z
 modDatetime: 2026-09-10T00:48:00Z
 author: "TechCapitalLab"
 featured: false
-draft: false
+draft: true
 tags:
   - GA산업
   - 인카금융서비스
@@ -17,6 +17,7 @@ tags:
 category: "3. 증권사 리포트 읽기"
 ogImage: "../../assets/images/ga-insurance-cash-is-king-1200rule-incar-aplus-im-report-20260910-og.png"
 description: "iM증권 55페이지 대형 인뎁스 리포트를 토대로 금융당국의 GA 설계사 1200% 룰 확대 적용, 4년 내지 7년 수수료 분급 의무화가 부를 중소형 GA 구조조정과 상장 대형 GA(인카금융서비스·에이플러스에셋)의 구조적 승자독식 메커니즘을 심층 분석합니다."
+noindex: true
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

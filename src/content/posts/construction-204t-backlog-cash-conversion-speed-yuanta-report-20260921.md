@@ -3,12 +3,13 @@ title: "수주잔고 204조원인데 왜 건설주는 안 오를까? 유안타�
 pubDatetime: 2026-09-21T03:30:00Z
 modDatetime: 2026-09-21T03:30:00Z
 featured: false
-draft: false
+draft: true
 tags: [건설주, 삼성물산, 현대건설, 삼성EA, GS건설, DLEnC, 대우건설, AI데이터센터, 원전관련주, 증권사리포트, 유안타증권]
 category: "3. 증권사 리포트 읽기"
 description: "유안타증권이 132페이지 인뎁스 리포트를 통해 7대 대형 건설사의 수주잔고 203.98조 원과 2027년까지의 실적·현금 전환율을 심층 분석했습니다. 반도체·AI 데이터센터와 원전의 현금화 속도 차이와 최선호주를 정리합니다."
 ogImage: "../../assets/images/construction-204t-backlog-cash-conversion-speed-yuanta-report-20260921-og.png"
 author: "FreshJinyong"
+noindex: true
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>

@@ -3,7 +3,7 @@ title: "반도체 수급 해석의 변화: '현물 가격'과 '수급 채널'은
 pubDatetime: 2026-09-08T23:50:00Z
 modDatetime: 2026-09-08T23:50:00Z
 featured: true
-draft: false
+draft: true
 tags:
   - 반도체
   - 수급분석
@@ -18,6 +18,7 @@ category: "3. 증권사 리포트 읽기"
 ogImage: "../../assets/images/semiconductor-supply-channel-separation-sk-report-20260909-og.png"
 description: "SK증권이 분석한 반도체 섹터의 새로운 수급 구조. 전통적인 '현물 가격' 논리에서 벗어나 역외 선물/ETF의 '수급 채널'과 국내 시초가 갭으로 전이되는 2채널 메커니즘을 심층 분석합니다. 반도체 대형주 대량 매매를 위한 최적의 창구 선정 전략과 정량적 데이터를 확인하세요."
 author: "FreshJinyong"
+noindex: true
 ---
 
 > <strong>핵심 직답 (Direct Answer)</strong><br>
